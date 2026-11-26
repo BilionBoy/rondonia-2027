@@ -20,3 +20,6 @@ maquina/sipre/
 
 # cópia integral do Geoportal do DER (grande; refazer com maquina/coleta_estradas.py)
 dados-fonte/der/
+
+# notas de empenho de diárias (o credor pode ser o servidor; refazer com diarometro/coleta_empenhos.py)
+dados-fonte/s9_empenhos_diarias_*.json

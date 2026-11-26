@@ -176,3 +176,26 @@ Quanto custa manter o Executivo funcionando, em 12 etapas: o que decidir, folha,
 - `maquina/custeio.py` é a classificação das notas de 2023 a 2026 pelo histórico. Ficou como conferência; a tela usa os pagamentos por subelemento.
 
 Cada número abre a própria prova com o link oficial (a etapa "Fontes" saiu em 15/11). Regras em [FONTES.md](FONTES.md), seção 2f.
+## Diarômetro (26/11/2026, protótipo)
+
+Painel em abas das diárias de 2026, de todos os Poderes, com contador ao vivo (estilo Impostômetro). As abas são Agora, Quem paga, Mês a mês, As viagens, Por órgão, Achados e Fontes. É um arquivo único: `diarometro/diarometro.html`, com ECharts 5.5.0 e a fonte Inter.
+
+- **Para gerar:**
+  ```
+  python3 diarometro/coleta.py 2026
+  python3 diarometro/coleta_empenhos.py 2026
+  python3 diarometro/coleta_siglas.py 2026
+  python3 -c "import coleta_s3; coleta_s3.main('msc_mensal')"
+  python3 diarometro/build_dados.py
+  python3 diarometro/estatisticas.py
+  python3 diarometro/build.py
+  ```
+- **Fontes:**
+  - O pago por órgão vem das notas de empenho dos elementos 33901400 e 33901500 (Portal, `s9_empenhos_diarias_2026.json`).
+  - O mês a mês vem da MSC do Siconfi.
+  - Viagens, servidores e órgão do servidor vêm da consulta de diárias do Portal, mês a mês e sem repetição.
+- **Regras:**
+  - A quantidade de diárias digitada errada é recalculada pelo valor pago (`diarometro/limpeza.py`).
+  - O Portal do Executivo não traz diárias dos outros Poderes, por isso a comparação "pago × detalhado" é só do Executivo.
+  - Nenhum nome de servidor sai do script.
+- **No ar:** `site/diarometro.html` (cópia de `diarometro/diarometro.html`, decisão do Dhiogo em 26/11/2026).

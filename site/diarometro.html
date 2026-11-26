@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Diarômetro de Rondônia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.5.0/echarts.min.js"></script>
+<style>
+:root{--navy:#0b2545;--navy2:#123a6b;--azul:#1351b4;--azul-claro:#e8f0fc;--ouro:#c99a2e;--verde:#168821;--vermelho:#c1121f;--laranja:#b25d00;--texto:#111827;--suave:#374151;--linha:#e5e7eb;--fundo:#f3f6fa}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--texto);background:var(--fundo);-webkit-font-smoothing:antialiased;display:flex;flex-direction:column}
+a{color:var(--vermelho);font-weight:600;text-decoration:none}a:hover{text-decoration:underline}
+.faixa{height:5px;background:linear-gradient(90deg,var(--navy) 0 33%,var(--ouro) 33% 66%,var(--verde) 66%);flex:none}
+header{background:var(--navy);color:#fff;flex:none}
+header .in{max-width:1320px;margin:0 auto;padding:0 20px;display:flex;align-items:center;gap:24px;height:64px}
+.marca b{display:block;font-size:16px;letter-spacing:.1em}.marca span{font-size:12px;opacity:.8}
+nav.abas{display:flex;gap:4px;margin-left:auto;overflow-x:auto}
+nav.abas button{border:0;background:transparent;color:#cfd8e6;font:600 14px Inter;padding:10px 14px;border-radius:10px;cursor:pointer;white-space:nowrap}
+nav.abas button:hover{background:rgba(255,255,255,.08);color:#fff}
+nav.abas button.on{background:#fff;color:var(--navy)}
+main{flex:1;min-height:0;max-width:1320px;width:100%;margin:0 auto;padding:18px 20px 20px}
+.aba{display:none;height:100%;min-height:0}
+.aba.on{display:flex;flex-direction:column;gap:14px}
+.titulo{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.titulo h2{margin:0;font-size:24px;letter-spacing:-.01em}
+.titulo p{margin:0;color:var(--suave);font-size:15px}
+.cartao{background:#fff;border:1px solid var(--linha);border-radius:18px;padding:16px 18px;min-height:0}
+.cartao h3{margin:0 0 4px;font-size:16px}.cartao .leg{margin:0 0 8px;color:var(--suave);font-size:13px}
+.grade{display:grid;gap:14px;min-height:0;flex:1}
+.g2{grid-template-columns:1fr 1fr}.g4{grid-template-columns:repeat(4,1fr)}.g12{grid-template-columns:1.25fr 1fr}
+.grafico{width:100%;height:100%;min-height:220px}
+.hero{background:linear-gradient(150deg,var(--navy),var(--navy2));color:#fff;border-radius:22px;padding:26px 24px;text-align:center}
+.hero h1{margin:0;font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#f3d98b}
+.hero .rotulo{margin:8px 0 14px;font-size:18px;opacity:.92}
+.contador{font-family:"JetBrains Mono",monospace;font-weight:700;font-size:clamp(34px,6.4vw,76px);letter-spacing:-.02em;display:inline-flex;align-items:baseline;gap:8px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);border-radius:16px;padding:10px 24px}
+.contador small{font-size:.4em;opacity:.8}
+.alternar{display:inline-flex;background:rgba(255,255,255,.1);border-radius:999px;padding:4px;margin-top:16px}
+.alternar button{border:0;background:transparent;color:#fff;font:600 13.5px Inter;padding:8px 16px;border-radius:999px;cursor:pointer}
+.alternar button.on{background:#fff;color:var(--navy)}
+.ritmo{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:16px}
+.ritmo div{background:rgba(255,255,255,.08);border-radius:12px;padding:10px 16px;min-width:160px}
+.ritmo b{display:block;font-size:20px;font-weight:800}.ritmo span{font-size:12.5px;opacity:.85}
+.nota{font-size:12px;opacity:.72;margin:12px 0 0}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.kpi{background:#fff;border:1px solid var(--linha);border-radius:16px;padding:14px 16px}
+.kpi b{display:block;font-size:24px;font-weight:800;letter-spacing:-.01em}.kpi span{font-size:13.5px;color:var(--suave)}
+.kpi.azul{background:var(--azul-claro);border-color:#bcd0f3}.kpi.ouro{background:#fbf3df;border-color:#ecd9a5}
+.proj{display:grid;grid-template-columns:1.4fr 1fr;gap:14px}
+.faixa-proj{position:relative;height:46px;margin:18px 8px 6px;background:#eef2f7;border-radius:10px}
+.faixa-proj .int{position:absolute;top:0;bottom:0;background:linear-gradient(90deg,#bcd0f3,#1351b4,#bcd0f3);border-radius:10px;opacity:.85}
+.faixa-proj .pt{position:absolute;top:-6px;bottom:-6px;width:4px;background:var(--navy);border-radius:2px}
+.faixa-proj .ja{position:absolute;top:0;bottom:0;left:0;background:repeating-linear-gradient(45deg,#cbd5e1,#cbd5e1 6px,#e2e8f0 6px,#e2e8f0 12px);border-radius:10px 0 0 10px}
+.escala{display:flex;justify-content:space-between;font-size:12px;color:var(--suave);padding:0 8px}
+.probs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.prob{border:1px solid var(--linha);border-radius:14px;padding:12px;text-align:center}
+.prob b{display:block;font-size:28px;font-weight:800;color:var(--azul)}.prob span{font-size:12.5px;color:var(--suave)}
+.filtros{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.chip{border:1px solid var(--linha);background:#fff;border-radius:999px;padding:6px 12px;font:600 12.5px Inter;color:var(--suave);cursor:pointer}
+.chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.busca{flex:1;min-width:180px;border:1px solid var(--linha);border-radius:999px;padding:8px 14px;font:14px Inter}
+select.sel{border:1px solid var(--linha);border-radius:999px;padding:7px 12px;font:600 13px Inter;background:#fff}
+.linha{display:grid;grid-template-columns:30px minmax(0,1.4fr) minmax(0,1.6fr) 130px;gap:12px;align-items:center;padding:8px 4px;border-bottom:1px solid var(--linha)}
+.pos{font-weight:800;color:#9ca3af;text-align:right}
+.org b{display:block;font-size:14.5px}.org span{font-size:12.5px;color:var(--suave);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.barra{height:12px;background:#eef2f7;border-radius:6px;overflow:hidden;display:flex}.barra .c{background:var(--azul)}.barra .m{background:var(--ouro)}
+.valor{text-align:right;font-weight:800;font-size:14.5px}.valor span{display:block;font-weight:500;font-size:12px;color:var(--suave)}
+.paginas{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:13px;color:var(--suave)}
+.paginas button{border:1px solid var(--linha);background:#fff;border-radius:10px;padding:6px 12px;font:600 13px Inter;cursor:pointer}
+.paginas button:disabled{opacity:.4;cursor:default}
+.tabela{width:100%;border-collapse:collapse;font-size:13.5px}
+.tabela th{text-align:left;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--suave);padding:8px;border-bottom:2px solid var(--linha);cursor:pointer;user-select:none;white-space:nowrap}
+.tabela th.n,.tabela td.n{text-align:right}
+.tabela th.ord::after{content:" ▾"}.tabela th.ord.asc::after{content:" ▴"}
+.tabela td{padding:8px;border-bottom:1px solid var(--linha);white-space:nowrap}
+.tabela td.nome{white-space:normal}
+.tabela tr:hover td{background:#f9fafb}
+.achados{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;overflow:auto;padding-bottom:4px}
+.achado{background:#fff;border:1px solid var(--linha);border-radius:18px;padding:16px 18px;border-top:5px solid var(--azul);display:flex;flex-direction:column;gap:8px}
+.achado.alerta{border-top-color:var(--laranja)}.achado.vermelho{border-top-color:var(--vermelho)}.achado.verde{border-top-color:var(--verde)}
+.achado .tag{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--suave)}
+.achado h3{margin:0;font-size:17px;line-height:1.3}
+.achado .grande{font-size:28px;font-weight:800;letter-spacing:-.01em}
+.achado p{margin:0;font-size:14px;color:var(--suave);line-height:1.45}
+.achado ul{margin:0;padding-left:18px;font-size:13.5px;color:var(--suave)}
+.fontes{font-size:15px;line-height:1.55;overflow:auto}
+.fontes li{margin:10px 0}
+.est{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.est div{background:#fff;border:1px solid var(--linha);border-radius:12px;padding:10px 12px}.est b{display:block;font-size:20px;font-weight:800}.est span{font-size:12.5px;color:var(--suave)}
+@media(max-width:980px){body{display:block}main{padding-bottom:40px}.aba.on{height:auto}.g2,.g4,.g12,.proj,.achados,.kpis,.est{grid-template-columns:1fr}.grafico{height:300px}header .in{height:auto;flex-wrap:wrap;padding:10px 16px}.linha{grid-template-columns:24px 1fr 110px}.linha .barra{display:none}}
+</style>
+</head>
+<body>
+<div class="faixa"></div>
+<header><div class="in">
+  <div class="marca"><b>DIARÔMETRO</b><span>Equipe de Transição · Governo de Rondônia</span></div>
+  <nav class="abas" id="abas">
+    <button data-aba="agora" class="on">Agora</button>
+    <button data-aba="orgaos">Quem paga</button>
+    <button data-aba="tempo">Mês a mês</button>
+    <button data-aba="viagens">As viagens</button>
+    <button data-aba="tabela">Por órgão</button>
+    <button data-aba="achados">Achados</button>
+    <button data-aba="fontes">Fontes</button>
+  </nav>
+</div></header>
+<main>
+  <section class="aba on" id="agora">
+    <div class="hero">
+      <h1>Diárias de viagem · <span class="ano"></span></h1>
+      <p class="rotulo" id="rotulo"></p>
+      <div class="contador"><small>R$</small><span id="valor">0</span></div>
+      <div><div class="alternar"><button class="on" data-escopo="estado">Estado inteiro</button><button data-escopo="executivo">Só o Executivo</button></div></div>
+      <div class="ritmo">
+        <div><b id="por-dia"></b><span>por dia</span></div>
+        <div><b id="por-hora"></b><span>por hora</span></div>
+        <div><b id="a-cada"></b><span>para pagar uma diária média</span></div>
+      </div>
+      <p class="nota" id="nota"></p>
+    </div>
+    <div class="kpis" id="kpis"></div>
+    <div class="proj">
+      <div class="cartao">
+        <h3>Onde o Executivo deve fechar <span class="ano"></span></h3>
+        <p class="leg" id="proj-leg"></p>
+        <div class="faixa-proj" id="faixa-proj"></div>
+        <div class="escala" id="escala"></div>
+      </div>
+      <div class="cartao">
+        <h3>Qual a chance de passar de…</h3>
+        <p class="leg">Probabilidade no ritmo dos meses já fechados.</p>
+        <div class="probs" id="probs"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="aba" id="orgaos">
+    <div class="titulo"><h2>Quem paga as diárias</h2><p id="pareto"></p></div>
+    <div class="grade g12">
+      <div class="cartao" style="display:flex;flex-direction:column">
+        <h3>O tamanho de cada órgão</h3><p class="leg">Cada bloco é um órgão ou fundo; a cor é o Poder. Clique num Poder para abrir.</p>
+        <div class="grafico" id="g-treemap" style="flex:1"></div>
+      </div>
+      <div class="cartao" style="display:flex;flex-direction:column">
+        <div class="filtros" id="filtros-poder"></div>
+        <div class="filtros">
+          <input class="busca" id="busca" placeholder="Buscar órgão">
+          <select class="sel" id="tipo"><option value="pago">Total</option><option value="civil">Só civis</option><option value="militar">Só militares</option></select>
+        </div>
+        <div id="ranking" style="flex:1"></div>
+        <div class="paginas"><button id="ant">‹ Anterior</button><span id="pag"></span><button id="prox">Próxima ›</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="aba" id="tempo">
+    <div class="titulo"><h2>Mês a mês no Executivo</h2><p>Contabilidade oficial enviada ao Tesouro (pago no mês) e projeção dos meses que faltam.</p></div>
+    <div class="est" id="est-tempo"></div>
+    <div class="cartao" style="flex:1;display:flex;flex-direction:column"><div class="grafico" id="g-meses" style="flex:1"></div></div>
+  </section>
+
+  <section class="aba" id="viagens">
+    <div class="titulo"><h2>Como são as viagens</h2><p id="viagens-sub"></p></div>
+    <div class="est" id="est-viagens"></div>
+    <div class="grade g4">
+      <div class="cartao" style="display:flex;flex-direction:column"><h3>Quanto dura</h3><p class="leg">Viagens pelo número de dias</p><div class="grafico" id="g-duracao" style="flex:1"></div></div>
+      <div class="cartao" style="display:flex;flex-direction:column"><h3>Dia em que começa</h3><p class="leg">Início da viagem por dia da semana</p><div class="grafico" id="g-semana" style="flex:1"></div></div>
+      <div class="cartao" style="display:flex;flex-direction:column"><h3>Dias fora no ano</h3><p class="leg">Servidores pela soma de diárias em <span class="ano"></span></p><div class="grafico" id="g-faixas" style="flex:1"></div></div>
+      <div class="cartao" style="display:flex;flex-direction:column"><h3>Quem recebe quanto</h3><p class="leg" id="lorenz-leg"></p><div class="grafico" id="g-lorenz" style="flex:1"></div></div>
+    </div>
+  </section>
+
+  <section class="aba" id="tabela">
+    <div class="titulo"><h2>Por órgão do servidor</h2><p>O que a consulta de diárias do Portal detalha. Clique no título de uma coluna para ordenar.</p></div>
+    <div class="cartao" style="flex:1;display:flex;flex-direction:column;overflow:auto">
+      <div class="filtros"><input class="busca" id="busca2" placeholder="Buscar órgão"></div>
+      <table class="tabela"><thead><tr id="cab"></tr></thead><tbody id="corpo"></tbody></table>
+      <div class="paginas"><button id="ant2">‹ Anterior</button><span id="pag2"></span><button id="prox2">Próxima ›</button></div>
+    </div>
+  </section>
+
+  <section class="aba" id="achados">
+    <div class="titulo"><h2>Achados</h2><p>O que os números mostram, cada um com a sua prova.</p></div>
+    <div class="achados" id="lista-achados"></div>
+  </section>
+
+  <section class="aba" id="fontes">
+    <div class="titulo"><h2>Fontes e método</h2><p>Tudo é dado público. Cada número pode ser conferido na fonte.</p></div>
+    <div class="cartao fontes"><ul id="lista-fontes"></ul></div>
+  </section>
+</main>
+<script>
+const D = {"ano": 2026, "coletado_em": "2026-11-26 11:36", "pago": 223986384.92000005, "empenhado": 129610021.04000002, "civil": 164023810.47000003, "militar": 59962574.45, "executivo": 180970678.59, "outros_poderes": 43015706.33000004, "poderes": [["Executivo", 180970678.59], ["Assembleia Legislativa", 18155400.0], ["Tribunal de Justiça", 12799764.230000002], ["Ministério Público", 6357871.549999999], ["Tribunal de Contas", 4091159.0500000184], ["Defensoria Pública", 1611511.5]], "orgaos_pagadores": 68, "pagadores": [{"sigla": "DER", "pago": 24151285.28, "empenhado": 10443274.0, "notas": 12, "civil": 24151285.28, "militar": 0.0, "poder": "Executivo", "codigo": "110025", "nome": "Departamento Estadual de Estradas de Rodagem e Transportes"}, {"sigla": "PM", "pago": 23921184.110000007, "empenhado": 10676861.75, "notas": 36, "civil": 52609.1, "militar": 23868575.010000005, "poder": "Executivo", "codigo": "150005", "nome": "Polícia Militar"}, {"sigla": "ALE", "pago": 18155400.0, "empenhado": 10200000.0, "notas": 16, "civil": 18155400.0, "militar": 0.0, "poder": "Assembleia Legislativa", "codigo": "010001", "nome": "Assembleia Legislativa do Estado de Rondônia"}, {"sigla": "SEDUC", "pago": 16426054.050000027, "empenhado": 11892304.400000002, "notas": 433, "civil": 16075580.260000028, "militar": 350473.79, "poder": "Executivo", "codigo": "160001", "nome": "Secretaria de Estado da Educação"}, {"sigla": "CBOMB", "pago": 15204080.2, "empenhado": 16004551.879999999, "notas": 23, "civil": 472243.0, "militar": 14731837.2, "poder": "Executivo", "codigo": "150004", "nome": "Corpo de Bombeiros Militar"}, {"sigla": "FUJU", "pago": 12799764.230000002, "empenhado": 7426131.670000001, "notas": 50, "civil": 9693865.59, "militar": 3105898.6399999997, "poder": "Tribunal de Justiça", "codigo": "030011", "nome": "Fundo de Aperfeiçoamento dos Serviços Judiciários"}, {"sigla": "SEDAM", "pago": 11049608.379999995, "empenhado": 3210585.7300000014, "notas": 670, "civil": 3167590.679999995, "militar": 7882017.7, "poder": "Executivo", "codigo": "180001", "nome": "Secretaria de Estado de Desenvolvimento Ambiental"}, {"sigla": "FEPRAM", "pago": 10162773.909999989, "empenhado": 4336285.800000001, "notas": 893, "civil": 5595355.609999988, "militar": 4567418.3, "poder": "Executivo", "codigo": "180011", "nome": "Fundo Especial de Proteção Ambiental"}, {"sigla": "SEJUS", "pago": 10024732.000000002, "empenhado": 1355922.0699999998, "notas": 13, "civil": 10024732.000000002, "militar": 0.0, "poder": "Executivo", "codigo": "210001", "nome": "Secretaria de Estado de Justiça"}, {"sigla": "FITHA", "pago": 7969594.5, "empenhado": 2000000.0, "notas": 1, "civil": 7969594.5, "militar": 0.0, "poder": "Executivo", "codigo": "140011", "nome": "Fundo de Infraestrutura, Transporte e Habitação"}, {"sigla": "DETRAN", "pago": 7443327.0, "empenhado": 4831000.0, "notas": 12, "civil": 7443327.0, "militar": 0.0, "poder": "Executivo", "codigo": "150020", "nome": "Departamento Estadual de Trânsito"}, {"sigla": "FES", "pago": 4865305.499999999, "empenhado": 2389019.36, "notas": 40, "civil": 4865305.499999999, "militar": 0.0, "poder": "Executivo", "codigo": "170012", "nome": "Fundo Estadual de Saúde"}, {"sigla": "AGEVISA", "pago": 4776669.8, "empenhado": 2540939.8200000003, "notas": 36, "civil": 4776669.8, "militar": 0.0, "poder": "Executivo", "codigo": "170034", "nome": "Agência Estadual de Vigilância e Saúde"}, {"sigla": "TCE", "pago": 4091159.0500000184, "empenhado": 4593188.900000016, "notas": 1122, "civil": 4091159.0500000184, "militar": 0.0, "poder": "Tribunal de Contas", "codigo": "020001", "nome": "Tribunal de Contas do Estado de Rondônia"}, {"sigla": "SUGESP", "pago": 3800985.9099999997, "empenhado": 350000.0, "notas": 7, "civil": 1843793.1, "militar": 1957192.81, "poder": "Executivo", "codigo": "110009", "nome": "Superintendência de Gestão dos Gastos Públicos Administrativos"}, {"sigla": "SEAS", "pago": 3349605.9, "empenhado": 902667.0, "notas": 18, "civil": 3349605.9, "militar": 0.0, "poder": "Executivo", "codigo": "230001", "nome": "Secretaria de Estado da Mulher, da Familia, da Assistência e do Desenvolvimento Social"}, {"sigla": "FUNDIMPER", "pago": 3314980.9299999997, "empenhado": 735439.69, "notas": 19, "civil": 3267749.7099999995, "militar": 47231.22, "poder": "Ministério Público", "codigo": "290012", "nome": "Fundo de Desenvolvimento Institucional do Ministério Público de Rondônia"}, {"sigla": "MP", "pago": 3042890.619999999, "empenhado": 321289.0200000001, "notas": 28, "civil": 2777646.519999999, "militar": 265244.10000000003, "poder": "Ministério Público", "codigo": "290001", "nome": "Ministério Público do Estado de Rondônia"}, {"sigla": "Idaron", "pago": 2996621.6999999983, "empenhado": 3085405.999999998, "notas": 2746, "civil": 2914964.6999999983, "militar": 81657.0, "poder": "Executivo", "codigo": "190023", "nome": "Agência de Defesa Sanitária Agrossilvipastoril do Estado de Rondônia"}, {"sigla": "SEPAT", "pago": 2774344.9000000004, "empenhado": 896268.7, "notas": 37, "civil": 2774344.9000000004, "militar": 0.0, "poder": "Executivo", "codigo": "310001", "nome": "Secretaria de Estado de Patrimônio e Regularização Fundiária"}, {"sigla": "PC", "pago": 2734167.5999999978, "empenhado": 1767190.400000001, "notas": 59, "civil": 2734167.5999999978, "militar": 0.0, "poder": "Executivo", "codigo": "150003", "nome": "Polícia Civil"}, {"sigla": "SESDEC", "pago": 2672739.78, "empenhado": 4328905.56, "notas": 33, "civil": 1101447.82, "militar": 1571291.9600000004, "poder": "Executivo", "codigo": "150001", "nome": "Secretaria de Estado de Seguranca, Defesa e Cidadania"}, {"sigla": "SEJUCEL", "pago": 2437939.590000001, "empenhado": 1863937.2200000018, "notas": 598, "civil": 2373909.2000000007, "militar": 64030.39, "poder": "Executivo", "codigo": "320001", "nome": "Secretaria de Estado da Juventude, Cultura, Esporte e Lazer"}, {"sigla": "SEAGRI", "pago": 1972273.4100000004, "empenhado": 2384539.33, "notas": 61, "civil": 1972273.4100000004, "militar": 0.0, "poder": "Executivo", "codigo": "190001", "nome": "Secretaria de Estado da Agricultura"}, {"sigla": "FHEMERON", "pago": 1947429.2, "empenhado": 1958448.0000000002, "notas": 1536, "civil": 1947429.2, "militar": 0.0, "poder": "Executivo", "codigo": "170032", "nome": "Fundação de Hematologia e Hemoterapia do Estado de Rondônia"}, {"sigla": "EMATER", "pago": 1405990.6, "empenhado": 1455898.6, "notas": 1058, "civil": 1405990.6, "militar": 0.0, "poder": "Executivo", "codigo": "190025", "nome": "Entidade Autárquica de Assistência Técnica e Extensão Rural do Estado de Rondônia"}, {"sigla": "FUNESBOM", "pago": 1360881.55, "empenhado": 3210723.48, "notas": 16, "civil": 125280.6, "militar": 1235600.9500000002, "poder": "Executivo", "codigo": "150014", "nome": "Fundo Especial do Corpo de Bombeiros Militar do Estado de Rondônia"}, {"sigla": "FUNDEP", "pago": 1296259.5, "empenhado": 1365483.5, "notas": 888, "civil": 1296259.5, "militar": 0.0, "poder": "Defensoria Pública", "codigo": "300011", "nome": "Fundo Especial da Defensoria Pública do Estado de Rondônia"}, {"sigla": "Iperon", "pago": 1275025.900000004, "empenhado": 1303226.0000000042, "notas": 359, "civil": 1275025.900000004, "militar": 0.0, "poder": "Executivo", "codigo": "140023", "nome": "Instituto de Previdência dos Servidores Públicos do Estado de Rondônia"}, {"sigla": "FIDER", "pago": 1117349.9000000015, "empenhado": 1127211.7000000016, "notas": 458, "civil": 1117349.9000000015, "militar": 0.0, "poder": "Executivo", "codigo": "110013", "nome": "Fundo de Investimento e Desenvolvimento Industrial do Estado de Rondônia"}, {"sigla": "CAERD", "pago": 1108203.07, "empenhado": 878551.98, "notas": 9, "civil": 1108203.07, "militar": 0.0, "poder": "Executivo", "codigo": "110050", "nome": "Companhia de Águas e Esgoto de Rondônia"}, {"sigla": "SEOSP", "pago": 1107534.0, "empenhado": 700000.0, "notas": 2, "civil": 1107534.0, "militar": 0.0, "poder": "Executivo", "codigo": "270001", "nome": "Secretaria de Estado de Obras e Serviços Públicos"}, {"sigla": "FEAS", "pago": 1072858.4000000004, "empenhado": 481398.8, "notas": 29, "civil": 1072858.4000000004, "militar": 0.0, "poder": "Executivo", "codigo": "230012", "nome": "Fundo Estadual de Assistência Social"}, {"sigla": "SETUR", "pago": 917343.71, "empenhado": 140086.51, "notas": 3, "civil": 917343.71, "militar": 0.0, "poder": "Executivo", "codigo": "110004", "nome": "Superintendência Estadual de Turismo"}, {"sigla": "FEASE", "pago": 889729.7000000001, "empenhado": 342005.0, "notas": 7, "civil": 889729.7000000001, "militar": 0.0, "poder": "Executivo", "codigo": "230030", "nome": "Fundação Estadual de Atendimento Socioeducativo do Estado de Rondônia - Fease"}, {"sigla": "IDEP", "pago": 825855.1500000007, "empenhado": 891138.850000001, "notas": 460, "civil": 825855.1500000007, "militar": 0.0, "poder": "Executivo", "codigo": "160020", "nome": "Instituto Estadual de Desenvolvimento da Educação Profissional"}, {"sigla": "IPEM", "pago": 711609.6, "empenhado": 71400.0, "notas": 5, "civil": 711609.6, "militar": 0.0, "poder": "Executivo", "codigo": "110023", "nome": "Instituto de Pesos e Medidas do Estado de Rondônia"}, {"sigla": "SEFIN", "pago": 706196.7, "empenhado": 577080.4, "notas": 9, "civil": 706196.7, "militar": 0.0, "poder": "Executivo", "codigo": "140001", "nome": "Secretaria de Estado de Finanças"}, {"sigla": "SEGEP", "pago": 682484.1499999999, "empenhado": 152116.6, "notas": 4, "civil": 682484.1499999999, "militar": 0.0, "poder": "Executivo", "codigo": "130006", "nome": "Superintendência Estadual de Gestão de Pessoas"}, {"sigla": "IESPRO", "pago": 654076.0800000002, "empenhado": 718424.3800000005, "notas": 99, "civil": 654076.0800000002, "militar": 0.0, "poder": "Executivo", "codigo": "170033", "nome": "Instituto Estadual de Educação em Saúde Pública de Rondônia"}, {"sigla": "AGERO", "pago": 601920.9, "empenhado": 170000.0, "notas": 4, "civil": 601920.9, "militar": 0.0, "poder": "Executivo", "codigo": "110026", "nome": "Agência de Regulação de Serviços Públicos Delegados do Estado de Rondônia"}, {"sigla": "SEPOG", "pago": 526393.4299999995, "empenhado": 526393.4299999995, "notas": 119, "civil": 499957.42999999947, "militar": 26436.0, "poder": "Executivo", "codigo": "130001", "nome": "Secretaria de Estado do Planejamento, Orçamento e Gestão"}, {"sigla": "SEDEC", "pago": 501893.1899999996, "empenhado": 555471.1899999997, "notas": 172, "civil": 447425.28999999963, "militar": 54467.90000000001, "poder": "Executivo", "codigo": "110006", "nome": "Secretaria de Estado do Desenvolvimento Econômico"}, {"sigla": "POLITEC", "pago": 498720.5, "empenhado": 50503.66000000001, "notas": 5, "civil": 486483.0, "militar": 12237.5, "poder": "Executivo", "codigo": "150006", "nome": "Superintendência de Polícia Técnico-Científica"}, {"sigla": "SI", "pago": 423839.19999999995, "empenhado": 441240.69999999995, "notas": 187, "civil": 421169.19999999995, "militar": 2670.0, "poder": "Executivo", "codigo": "230002", "nome": "Superintendência Estadual do Indígena"}, {"sigla": "FUNCER", "pago": 399083.8999999998, "empenhado": 415059.3999999998, "notas": 216, "civil": 399083.8999999998, "militar": 0.0, "poder": "Executivo", "codigo": "160031", "nome": "Fundação Cultural do Estado de Rondônia"}, {"sigla": "FUNDAT", "pago": 364132.0, "empenhado": 56852.35, "notas": 2, "civil": 364132.0, "militar": 0.0, "poder": "Executivo", "codigo": "140012", "nome": "Fundo de Desenvolvimento e Aperfeiçoamento da Administração Tributária"}, {"sigla": "JUCER", "pago": 359319.99999999977, "empenhado": 371745.2999999997, "notas": 143, "civil": 359319.99999999977, "militar": 0.0, "poder": "Executivo", "codigo": "110022", "nome": "Junta Comercial do Estado de Rondônia"}, {"sigla": "FERHRO", "pago": 343491.39999999997, "empenhado": 325447.0, "notas": 110, "civil": 343491.39999999997, "militar": 0.0, "poder": "Executivo", "codigo": "180012", "nome": "Fundo Estadual de Recursos Hídricos"}, {"sigla": "DPE", "pago": 315252.0, "empenhado": 328586.5, "notas": 377, "civil": 315252.0, "militar": 0.0, "poder": "Defensoria Pública", "codigo": "300001", "nome": "Defensoria Pública do Estado de Rondônia"}, {"sigla": "FUNESP", "pago": 298048.22, "empenhado": 512043.31999999995, "notas": 32, "civil": 159754.24, "militar": 138293.97999999998, "poder": "Executivo", "codigo": "150017", "nome": "Fundo Estadual de Segurança Pública"}, {"sigla": "CGE", "pago": 288548.89999999985, "empenhado": 288548.89999999985, "notas": 92, "civil": 288548.89999999985, "militar": 0.0, "poder": "Executivo", "codigo": "110005", "nome": "Controladoria Geral do Estado"}, {"sigla": "PGE", "pago": 284245.06999999995, "empenhado": 296731.7699999999, "notas": 46, "civil": 284245.06999999995, "militar": 0.0, "poder": "Executivo", "codigo": "110003", "nome": "Procuradoria Geral do Estado"}, {"sigla": "FRFUR", "pago": 268335.0, "empenhado": 204482.5, "notas": 5, "civil": 268335.0, "militar": 0.0, "poder": "Executivo", "codigo": "310010", "nome": "Fundo Especial de Regularização Fundiária Urbana e Rural do Estado de Rondônia"}, {"sigla": "SUPEL", "pago": 245534.39999999997, "empenhado": 203968.29999999996, "notas": 38, "civil": 245534.39999999997, "militar": 0.0, "poder": "Executivo", "codigo": "110008", "nome": "Superintendência Estadual de Compras e Licitações"}, {"sigla": "SETIC", "pago": 171915.91000000003, "empenhado": 173829.41000000003, "notas": 45, "civil": 171915.91000000003, "militar": 0.0, "poder": "Executivo", "codigo": "110007", "nome": "Superintendência Estadual de Tecnologia da Informação e Comunicação"}, {"sigla": "FUPEN", "pago": 156521.50000000003, "empenhado": 156521.50000000003, "notas": 18, "civil": 156521.50000000003, "militar": 0.0, "poder": "Executivo", "codigo": "210011", "nome": "Fundo Penitenciário do Estado de Rondônia"}, {"sigla": "FUNEDCA", "pago": 135584.4, "empenhado": 75650.53, "notas": 5, "civil": 135584.4, "militar": 0.0, "poder": "Executivo", "codigo": "230013", "nome": "Fundo Estadual dos Direitos da Criança e do Adolescente"}, {"sigla": "FEDEC", "pago": 103195.5, "empenhado": 108001.5, "notas": 46, "civil": 103195.5, "militar": 0.0, "poder": "Executivo", "codigo": "320013", "nome": "Fundo Estadual de Desenvolvimento da Cultura"}, {"sigla": "FESA", "pago": 83838.0, "empenhado": 84283.0, "notas": 36, "civil": 83838.0, "militar": 0.0, "poder": "Executivo", "codigo": "190014", "nome": "Fundo Estadual de Sanidade Animal"}, {"sigla": "FESPREN", "pago": 77388.5, "empenhado": 77388.5, "notas": 27, "civil": 77388.5, "militar": 0.0, "poder": "Executivo", "codigo": "170010", "nome": "Fundo Estadual de Prevencao, Fiscalização e Repressão de Entorpecentes"}, {"sigla": "Fapero", "pago": 72780.7, "empenhado": 86000.0, "notas": 5, "civil": 72780.7, "militar": 0.0, "poder": "Executivo", "codigo": "110033", "nome": "Fundação Rondônia de Amparo ao Desenvolvimento das Ações Científicas e Tecnológicas e a Pesquisa do Estado de Ro"}, {"sigla": "COGES", "pago": 60220.64, "empenhado": 60220.64, "notas": 10, "civil": 60220.64, "militar": 0.0, "poder": "Executivo", "codigo": "110020", "nome": "Contabilidade Geral do Estado"}, {"sigla": "FEDIPI", "pago": 53009.6, "empenhado": 41308.34, "notas": 2, "civil": 53009.6, "militar": 0.0, "poder": "Executivo", "codigo": "230015", "nome": "Fundo Estadual dos Direitos da Pessoa Idosa"}, {"sigla": "FUNEDM", "pago": 49983.6, "empenhado": 22000.0, "notas": 2, "civil": 49983.6, "militar": 0.0, "poder": "Executivo", "codigo": "230016", "nome": "Fundo Estadual dos Direitos da Mulher"}, {"sigla": "FUNRESPOL", "pago": 44277.5, "empenhado": 18023.0, "notas": 1, "civil": 44277.5, "militar": 0.0, "poder": "Executivo", "codigo": "150011", "nome": "Fundo Especial de Reequipamento Policial"}, {"sigla": "FUNDEC", "pago": 25721.0, "empenhado": 25721.0, "notas": 12, "civil": 25721.0, "militar": 0.0, "poder": "Executivo", "codigo": "110016", "nome": "Fundo Estadual de Defesa do Consumidor"}, {"sigla": "SOPH", "pago": 16874.399999999998, "empenhado": 25097.199999999997, "notas": 6, "civil": 16874.399999999998, "militar": 0.0, "poder": "Executivo", "codigo": "110051", "nome": "Sociedade de Portos e Hidrovias do Estado de Rondônia"}], "contabilidade": {"mensal": [{"mes": 1, "civil": 652569.9000000001, "militar": 139706.05}, {"mes": 2, "civil": 6238904.509999999, "militar": 2074056.3}, {"mes": 3, "civil": 10555204.310000002, "militar": 3607197.94}, {"mes": 4, "civil": 10584198.989999998, "militar": 4833780.420000001}, {"mes": 5, "civil": 15787097.319999993, "militar": 4842265.229999997}, {"mes": 6, "civil": 13282187.879999995, "militar": 6131982.359999999}, {"mes": 7, "civil": 13619962.219999976, "militar": 6970690.339999996}, {"mes": 8, "civil": 13627283.200000033, "militar": 5302266.620000012}, {"mes": 9, "civil": 14057125.659999996, "militar": 7569810.839999996}, {"mes": 10, "civil": 13077593.899999976, "militar": 8364457.439999998}], "ate": {"mes": 10, "civil": 111482127.88999997, "militar": 49836213.54}, "coletado_em": "2026-11-26 11:35"}, "portal": {"valor": 81571251.88999997, "diarias": 168875.0, "viagens": 15388, "pessoas": 14394, "orgaos": 50, "por_mes": [1063229.5000000019, 4555953.089999985, 8079252.989999958, 7237477.529999971, 10577540.770000074, 8459649.389999952, 7015058.510000001, 9721831.84, 8104425.13, 7140792.129999999, 9307211.010000005, 308830.0], "coletado_em": "2026-11-26 11:33"}, "viajou": [{"sigla": "SEDUC", "nome": "Secretaria de Estado da Educação", "valor": 17379883.459999986, "diarias": 40253.5, "viagens": 3476, "pessoas": 3252, "codigo_portal": "SEDUC"}, {"sigla": "SEDAM", "nome": "Secretaria de Estado do Desenvolvimento Ambiental", "valor": 9630353.589999994, "diarias": 22862.5, "viagens": 1337, "pessoas": 835, "codigo_portal": "SEDAM"}, {"sigla": "SEJUS", "nome": "Secretaria de Estado da Justiça", "valor": 8230430.599999991, "diarias": 12775.5, "viagens": 1219, "pessoas": 1643, "codigo_portal": "SEJUS"}, {"sigla": "SESAU", "nome": "Secretaria de Estado da Saúde", "valor": 5155621.8999999985, "diarias": 10878.0, "viagens": 1778, "pessoas": 1257, "codigo_portal": "SESAU"}, {"sigla": "AGEVISA", "nome": "Agência Estadual de Vigilância em Saúde de Rondônia", "valor": 4733840.730000001, "diarias": 10328.0, "viagens": 610, "pessoas": 511, "codigo_portal": "AGEVISA"}, {"sigla": "SEAS", "nome": "Secretaria de Estado da Assistência e do Desenvolvimento Social", "valor": 3784541.250000001, "diarias": 8189.0, "viagens": 891, "pessoas": 785, "codigo_portal": "SEAS"}, {"sigla": "SEPAT", "nome": "Secretaria de Estado de Patrimônio e Regularização Fundiária", "valor": 2969977.200000001, "diarias": 5702.0, "viagens": 253, "pessoas": 311, "codigo_portal": "SEPAT"}, {"sigla": "SEJUCEL", "nome": "Secretaria de Estado da Juventude, Cultura, Esporte e Lazer", "valor": 2310919.4100000006, "diarias": 9024.5, "viagens": 533, "pessoas": 944, "codigo_portal": "SEJUCEL"}, {"sigla": "CBM", "nome": "Corpo de Bombeiros Militar", "valor": 2117222.7100000023, "diarias": 2387.5, "viagens": 186, "pessoas": 223, "codigo_portal": "CBM"}, {"sigla": "IDARON", "nome": "Agência de Defesa Sanitária Agrosilvopastoril do Estado de Rondônia", "valor": 2085328.5500000003, "diarias": 4549.0, "viagens": 837, "pessoas": 627, "codigo_portal": "IDARON"}, {"sigla": "PM", "nome": "Polícia Militar", "valor": 1995946.1899999995, "diarias": 2575.5, "viagens": 190, "pessoas": 227, "codigo_portal": "PM"}, {"sigla": "FHEMERON", "nome": "Fundação de Hematologia e Hemoterapia de Rondônia", "valor": 1603238.9, "diarias": 3841.0, "viagens": 213, "pessoas": 355, "codigo_portal": "FHEMERON"}, {"sigla": "SEOSP", "nome": "Secretaria de Estado de Obras e Serviços Públicos", "valor": 1538127.6999999997, "diarias": 3007.0, "viagens": 258, "pessoas": 237, "codigo_portal": "SEOSP"}, {"sigla": "SEDEC", "nome": "Secretaria de Estado do Desenvolvimento Econômico", "valor": 1500896.5600000005, "diarias": 2739.0, "viagens": 239, "pessoas": 238, "codigo_portal": "SEDEC"}, {"sigla": "SEAGRI", "nome": "Secretaria de Estado da Agricultura", "valor": 1335494.61, "diarias": 2674.0, "viagens": 158, "pessoas": 146, "codigo_portal": "SEAGRI"}, {"sigla": "IPERON", "nome": "Instituto de Previdência dos Servidores Públicos do Estado de Rondônia", "valor": 1223661.200000001, "diarias": 1451.0, "viagens": 113, "pessoas": 139, "codigo_portal": "IPERON"}, {"sigla": "SEFIN", "nome": "Secretaria de Estado de Finanças", "valor": 1072617.6, "diarias": 1448.5, "viagens": 299, "pessoas": 248, "codigo_portal": "SEFIN"}, {"sigla": "EMATER", "nome": "Entidade Autárquica de Assistência Técnica e Extensão Rural do Estado de Rondônia", "valor": 1012440.1, "diarias": 4662.0, "viagens": 701, "pessoas": 656, "codigo_portal": "EMATER"}, {"sigla": "SETUR", "nome": "Superintendência Estadual de Turismo", "valor": 953326.2299999996, "diarias": 1467.5, "viagens": 115, "pessoas": 100, "codigo_portal": "SETUR"}, {"sigla": "FEASE", "nome": "Fundação Estadual de Atendimento Socioeducativo", "valor": 842417.2, "diarias": 1562.5, "viagens": 233, "pessoas": 257, "codigo_portal": "FEASE"}, {"sigla": "SESDEC", "nome": "Secretaria de Estado da Segurança, Defesa e Cidadania", "valor": 785463.1099999994, "diarias": 1480.0, "viagens": 127, "pessoas": 153, "codigo_portal": "SESDEC"}, {"sigla": "IPEM", "nome": "Instituto de Pesos e Medidas do Estado de Rondônia", "valor": 758618.8, "diarias": 1512.5, "viagens": 135, "pessoas": 72, "codigo_portal": "IPEM"}, {"sigla": "IDEP", "nome": "Instituto Estadual de Desenvolvimento da Educação Profissional de Rondônia", "valor": 736934.9999999998, "diarias": 1375.0, "viagens": 187, "pessoas": 132, "codigo_portal": "IDEP"}, {"sigla": "DETRAN", "nome": "Departamento Estadual de Trânsito", "valor": 694733.9999999998, "diarias": 557.5, "viagens": 41, "pessoas": 72, "codigo_portal": "DETRAN"}, {"sigla": "SEGEP", "nome": "Superintendência Estadual de Gestão de Pessoas", "valor": 665809.0, "diarias": 1137.5, "viagens": 86, "pessoas": 107, "codigo_portal": "SEGEP"}, {"sigla": "SEPOG", "nome": "Secretaria de Estado do Planejamento, Orçamento e Gestão", "valor": 554425.4299999995, "diarias": 657.5, "viagens": 56, "pessoas": 75, "codigo_portal": "SEPOG"}, {"sigla": "IESPRO", "nome": "Instituto Estadual de Educação em Saúde Pública", "valor": 510613.2, "diarias": 1193.0, "viagens": 83, "pessoas": 115, "codigo_portal": "IESPRO"}, {"sigla": "AGERO", "nome": "Agência de Regulação de Serviços Públicos Delegados do Estado de Rondônia", "valor": 499705.4999999998, "diarias": 857.5, "viagens": 69, "pessoas": 71, "codigo_portal": "AGERO"}, {"sigla": "DER", "nome": "Departamento de Estradas de Rodagem e Transportes", "valor": 480707.0, "diarias": 477.0, "viagens": 66, "pessoas": 89, "codigo_portal": "DER"}, {"sigla": "SUPEL", "nome": "Superintendência Estadual de Compras e Licitações", "valor": 457954.39999999997, "diarias": 480.0, "viagens": 33, "pessoas": 37, "codigo_portal": "SUPEL"}, {"sigla": "SI", "nome": "Superintendência Estadual do Indígena", "valor": 448617.6, "diarias": 843.5, "viagens": 83, "pessoas": 59, "codigo_portal": "SI"}, {"sigla": "JUCER", "nome": "Junta Comercial do Estado de Rondônia", "valor": 384306.9, "diarias": 572.0, "viagens": 62, "pessoas": 81, "codigo_portal": "JUCER"}, {"sigla": "GOVERNADORIA", "nome": "Governadoria", "valor": 358746.76, "diarias": 563.5, "viagens": 119, "pessoas": 81, "codigo_portal": "GOVERNADORIA"}, {"sigla": "CASA CIVIL", "nome": "Casa Civil", "valor": 327183.3699999999, "diarias": 563.5, "viagens": 63, "pessoas": 51, "codigo_portal": "CASA CIVIL"}, {"sigla": "SUGESP", "nome": "Superintendência de Gestão dos Gastos Públicos Administrativos", "valor": 310064.8, "diarias": 572.0, "viagens": 61, "pessoas": 76, "codigo_portal": "SUGESP"}, {"sigla": "CGE", "nome": "Controladoria-Geral do Estado", "valor": 287810.69999999995, "diarias": 455.5, "viagens": 34, "pessoas": 54, "codigo_portal": "CGE"}, {"sigla": "FUNCER", "nome": "Fundação Cultural do Estado de Rondônia", "valor": 271517.7, "diarias": 458.0, "viagens": 47, "pessoas": 48, "codigo_portal": "FUNCER"}, {"sigla": "PC", "nome": "Polícia Civil", "valor": 263708.60000000003, "diarias": 765.5, "viagens": 116, "pessoas": 107, "codigo_portal": "PC"}, {"sigla": "SETIC", "nome": "Superintendência Estadual de Tecnologia da Informação e Comunicação", "valor": 231319.95, "diarias": 263.0, "viagens": 33, "pessoas": 35, "codigo_portal": "SETIC"}, {"sigla": "PGE", "nome": "Procuradoria-Geral do Estado", "valor": 181688.92, "diarias": 175.5, "viagens": 38, "pessoas": 31, "codigo_portal": "PGE"}, {"sigla": "COOREG", "nome": "Coordenadoria de Regionalização", "valor": 160912.0, "diarias": 310.5, "viagens": 56, "pessoas": 31, "codigo_portal": "COOREG"}, {"sigla": "SECOM", "nome": "Secretaria de Estado de Comunicação", "valor": 147300.72, "diarias": 239.0, "viagens": 29, "pessoas": 29, "codigo_portal": "SECOM"}, {"sigla": "CASA MILITAR", "nome": "Casa Militar", "valor": 129131.27, "diarias": 253.5, "viagens": 38, "pessoas": 32, "codigo_portal": "CASA MILITAR"}, {"sigla": "SIBRA", "nome": "Secretaria Especial de Integração do Estado de Rondônia em Brasília", "valor": 117359.41000000002, "diarias": 97.5, "viagens": 11, "pessoas": 7, "codigo_portal": "SIBRA"}, {"sigla": "POLITEC", "nome": "Superintendência de Polícia Técnico-Científica", "valor": 92057.5, "diarias": 297.5, "viagens": 42, "pessoas": 40, "codigo_portal": "POLITEC"}, {"sigla": "FAPERO", "nome": "Fundação de Amparo ao Desenvolvimento das Ações Científicas e Tecnológicas e À Pesquisa do Estado de Rondônia", "valor": 83608.4, "diarias": 90.5, "viagens": 14, "pessoas": 15, "codigo_portal": "FAPERO"}, {"sigla": "CERIMONIAL", "nome": "Cerimonial", "valor": 72535.0, "diarias": 153.5, "viagens": 6, "pessoas": 15, "codigo_portal": "CERIMONIAL"}, {"sigla": "COGES", "nome": "Contabilidade Geral do Estado", "valor": 43351.46, "diarias": 42.5, "viagens": 6, "pessoas": 7, "codigo_portal": "COGES"}, {"sigla": "CONEPOD", "nome": "Conselho Estadual de Políticas sobre Drogas", "valor": 32238.2, "diarias": 43.0, "viagens": 5, "pessoas": 6, "codigo_portal": "CONEPOD"}, {"sigla": "OGE", "nome": "Ouvidoria-Geral do Estado", "valor": 6541.5, "diarias": 10.5, "viagens": 3, "pessoas": 1, "codigo_portal": "OGE"}], "lacunas": [{"sigla": "DER", "nome": "Departamento Estadual de Estradas de Rodagem e Transportes", "pago": 24151285.28, "detalhado": 480707.0}, {"sigla": "PM", "nome": "Polícia Militar", "pago": 23921184.110000007, "detalhado": 1995946.1899999995}, {"sigla": "CBOMB", "nome": "Corpo de Bombeiros Militar", "pago": 15204080.2, "detalhado": 2117222.7100000023}, {"sigla": "DETRAN", "nome": "Departamento Estadual de Trânsito", "pago": 7443327.0, "detalhado": 694733.9999999998}, {"sigla": "PC", "nome": "Polícia Civil", "pago": 2734167.5999999978, "detalhado": 263708.60000000003}, {"sigla": "SESDEC", "nome": "Secretaria de Estado de Seguranca, Defesa e Cidadania", "pago": 2672739.78, "detalhado": 785463.1099999994}, {"sigla": "SEJUS", "nome": "Secretaria de Estado de Justiça", "pago": 10024732.000000002, "detalhado": 8230430.599999991}], "estatisticas": {"pessoas": 14394, "gini": 0.606, "top1": 9.7, "top10": 42.0, "metade_de_baixo": 9.2, "mediana_valor": 3115, "p90_valor": 14151, "max_valor": 517375, "mediana_dias": 6.5, "p90_dias": 27.5, "max_dias": 239.5, "mais_de_100_dias": 54, "mais_de_60_dias": 278, "faixas_dias": [{"faixa": "até 5", "pessoas": 5609}, {"faixa": "5 a 15", "pessoas": 5403}, {"faixa": "15 a 30", "pessoas": 2143}, {"faixa": "30 a 60", "pessoas": 958}, {"faixa": "60 a 100", "pessoas": 224}, {"faixa": "mais de 100", "pessoas": 54}], "lorenz": [[0, 0.0], [5, 0.0], [10, 0.0], [15, 0.0], [20, 0.1], [25, 0.6], [30, 1.5], [35, 2.9], [40, 4.6], [45, 6.7], [50, 9.2], [55, 12.4], [60, 16.2], [65, 20.6], [70, 25.7], [75, 31.7], [80, 38.6], [85, 47.1], [90, 58.0], [95, 72.6], [100, 100.0]], "duracao": [["1 dia", 9770], ["2 a 3 dias", 11084], ["4 a 7 dias", 20175], ["8 a 15 dias", 3357], ["mais de 15 dias", 548]], "semana": [["segunda", 13638], ["terça", 7116], ["quarta", 6126], ["quinta", 5970], ["sexta", 4276], ["sábado", 1742], ["domingo", 6066]], "fim_de_semana": 17.4, "valores_diaria": [[445, 27605], [534, 4700], [890, 2126], [1068, 1130], [623, 889], [1246, 698], [250, 204], [110, 112]], "corrigidas": 78, "sem_onus": 7141, "projecao": {"ate": 161318341.42999998, "meses": 10, "media": 17836229.497777775, "dp": 4422706.783376135, "proj": 196990800.42555553, "min": 184731682.6712735, "max": 209249918.17983755, "probabilidades": [[190000000.0, 87], [200000000.0, 32], [210000000.0, 2]]}, "fora_do_padrao": [{"orgao": "SEDUC", "periodo": "26/07/2026 a 10/08/2026", "diarias": 15.5, "valor_diaria": 31630.62, "total": 490274.61, "erro_de_digitacao": false, "link": "https://transparencia.ro.gov.br/diarias/detalhes?solicitacao=232033&chave=CfDJ8P28UJ_Y8clKj75w5_umO6oLMacOBEccbBNy89K0e6PgcflHM3nV6P_aXaU70fNwc3fkUqhVVnAQo3nLO21C_M4eiLw342Aqrr_BRvaPbdBGlTn-KFHPsxI3TZdIgnIDkQ&origem=Neofrota", "cargo": "Secretário de estado da educação", "itinerario": "Porto Velho / Brasília / Roswell, Novo México / Porto Velho", "motivo": "Realizar o deslocamento de servidores da Secretaria de Estado da Educação (SEDUC) e do Colégio Tiradentes da Polícia Militar à cidade de Brasília/DF para participação nos procedimentos consulares destinados à emissão do "}, {"orgao": "SEDUC", "periodo": "26/07/2026 a 10/08/2026", "diarias": 15.5, "valor_diaria": 25283.16, "total": 391888.98, "erro_de_digitacao": false, "link": "https://transparencia.ro.gov.br/diarias/detalhes?solicitacao=232033&chave=CfDJ8P28UJ_Y8clKj75w5_umO6omkzIZOu1Bl8GLY00wDMNlldRKhacsIHNOyJqM1l8f7X0b1K9JkOeEfb3VziVee_7Ig7IZfgPBX5qKr_gAJ7Md95PrxKFVluLdZUBuv2obRQ&origem=Neofrota", "cargo": "Diretor-geral de ctpm", "itinerario": "Porto Velho / Brasília / Roswell, Novo México / Porto Velho", "motivo": "Realizar o deslocamento de servidores da Secretaria de Estado da Educação (SEDUC) e do Colégio Tiradentes da Polícia Militar à cidade de Brasília/DF para participação nos procedimentos consulares destinados à emissão do "}, {"orgao": "SEDUC", "periodo": "26/07/2026 a 10/08/2026", "diarias": 15.5, "valor_diaria": 25283.16, "total": 391888.98, "erro_de_digitacao": false, "link": "https://transparencia.ro.gov.br/diarias/detalhes?solicitacao=232033&chave=CfDJ8P28UJ_Y8clKj75w5_umO6oGbf-7BdSyZIUX7Z4QunyU03hkyA8hCHpvSgG3DEz6eoflGBnbPAmvoLQBKcDAHT3vgHKwc8NcnKSQ8okjFTl020_fCbuoGau03sN4yTmD3Q&origem=Neofrota", "cargo": "Gerente de ensino médio", "itinerario": "Porto Velho / Brasília / Roswell, Novo México / Porto Velho", "motivo": "Realizar o deslocamento de servidores da Secretaria de Estado da Educação (SEDUC) e do Colégio Tiradentes da Polícia Militar à cidade de Brasília/DF para participação nos procedimentos consulares destinados à emissão do "}, {"orgao": "SEDUC", "periodo": "26/07/2026 a 10/08/2026", "diarias": 15.5, "valor_diaria": 25283.16, "total": 391888.98, "erro_de_digitacao": false, "link": "https://transparencia.ro.gov.br/diarias/detalhes?solicitacao=232033&chave=CfDJ8P28UJ_Y8clKj75w5_umO6rpIWyP0hxwriRNswl75djMAdWM3gBThqPsdJXTbQF9NIpee6B5ZyamnVelIqEeAib3EVevR-UVbALew6C414_GWV5DQr_tEpNVqVdMPcOzog&origem=Neofrota", "cargo": "Gerente de temas contemporâneos transversais - gtct", "itinerario": "Porto Velho / Brasília / Roswell, Novo México / Porto Velho", "motivo": "Realizar o deslocamento de servidores da Secretaria de Estado da Educação (SEDUC) e do Colégio Tiradentes da Polícia Militar à cidade de Brasília/DF para participação nos procedimentos consulares destinados à emissão do "}, {"orgao": "SEOSP", "periodo": "17/05/2026 a 23/05/2026", "diarias": 6.5, "valor_diaria": 534005.34, "total": 3471.0, "erro_de_digitacao": true, "link": "https://transparencia.ro.gov.br/diarias/detalhes?solicitacao=228199&chave=CfDJ8P28UJ_Y8clKj75w5_umO6qVW3a_1eNirrje2ZvfehYHkuW24EtONLXLVuQ7Y2qWGwejIAmzxMLdTamYLMAgS3m1OxrRyVgu8kGwSZTwmxa-0M0ZuaMTgUANdZ2EqMqbqA&origem=Frota", "cargo": "Assessora/direção superior", "itinerario": "De Porto Velho a Cacoal", "motivo": "A REFERIDA VIAGEM TEM COMO OBJETIVO SUPERVISÃO, MONITORAMENTO E ASSESSORAMENTO DE PROCESSOS PELOS SERIVORES DO CONTROLE INTERNO. QUANTO A ASPECTOS RELACIONADOS AOS RISCOS E CONTROLES INTERNOS DA GESTÃO DO ÓRGÃO OU ENTIDA"}]}};
+const E = D.estatisticas;
+const fmt = (v, c = 0) => Number(v).toLocaleString("pt-BR", { minimumFractionDigits: c, maximumFractionDigits: c });
+const mi = v => Math.abs(v) >= 1e6 ? `R$ ${fmt(v / 1e6, 1)} milhões` : `R$ ${fmt(v)}`;
+const MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
+const COR = { "Executivo": "#1351b4", "Assembleia Legislativa": "#0b2545", "Tribunal de Justiça": "#7c3aed", "Ministério Público": "#168821", "Tribunal de Contas": "#c99a2e", "Defensoria Pública": "#b25d00" };
+const PORTAL = "https://transparencia.ro.gov.br";
+const SIGLA = s => s === "CBOMB" ? "CBM" : s === "FUJU" ? "TJ (FUJU)" : s.toUpperCase();
+document.querySelectorAll(".ano").forEach(e => e.textContent = D.ano);
+const coleta = new Date(D.coletado_em.replace(" ", "T") + ":00-04:00");
+const segundos = (coleta - new Date(`${D.ano}-01-01T00:00:00-04:00`)) / 1000;
+const mediaDiaria = D.portal.valor / D.portal.diarias;
+const P = E.projecao;
+const graficos = {};
+const g = (id, op) => { const el = document.getElementById(id); if (!el.offsetParent) return; (graficos[id] ||= echarts.init(el)).setOption(op, true); };
+window.addEventListener("resize", () => Object.values(graficos).forEach(c => c.resize()));
+const semAc = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+
+/* 1. agora */
+let escopo = "estado";
+const total = () => escopo === "estado" ? D.pago : D.executivo;
+function agora() {
+  const ps = total() / segundos;
+  document.getElementById("rotulo").textContent = escopo === "estado" ? "Quanto o Estado de Rondônia já pagou em diárias, todos os Poderes" : "Quanto o Poder Executivo de Rondônia já pagou em diárias";
+  document.getElementById("por-dia").textContent = "R$ " + fmt(ps * 86400);
+  document.getElementById("por-hora").textContent = "R$ " + fmt(ps * 3600);
+  const s = mediaDiaria / ps; document.getElementById("a-cada").textContent = s < 60 ? `${fmt(s)} segundos` : `${fmt(s / 60, 1)} min`;
+  document.getElementById("nota").textContent = `Conferido nas notas de empenho do Portal da Transparência em ${coleta.toLocaleDateString("pt-BR")}: ${mi(total())}. Depois disso, o contador avança no ritmo médio do ano (estimativa até a próxima coleta).`;
+}
+(function tique() { const v = total() + (total() / segundos) * Math.max(0, (Date.now() - coleta) / 1000); document.getElementById("valor").textContent = fmt(v, 2); requestAnimationFrame(tique); })();
+document.querySelectorAll(".alternar button").forEach(b => b.onclick = () => { document.querySelectorAll(".alternar button").forEach(x => x.classList.toggle("on", x === b)); escopo = b.dataset.escopo; agora(); });
+document.getElementById("kpis").innerHTML = [
+  ["azul", mi(D.executivo), `pagos pelo Executivo (${fmt(100 * D.executivo / D.pago)}% do Estado)`],
+  ["ouro", mi(D.militar), `em diárias de militares (${fmt(100 * D.militar / D.pago)}%)`],
+  ["", fmt(D.portal.pessoas), `servidores do Executivo viajaram com diária`],
+  ["", "R$ " + fmt(mediaDiaria), `é a diária média (a mais comum é R$ ${fmt(E.valores_diaria[0][0])})`],
+].map(([c, b, s]) => `<div class="kpi ${c}"><b>${b}</b><span>${s}</span></div>`).join("");
+const lo = Math.floor(Math.min(P.ate, P.min) / 1e7) * 1e7, hi = Math.ceil(P.max / 1e7) * 1e7 + 1e7, px = v => 100 * (v - lo) / (hi - lo);
+document.getElementById("proj-leg").innerHTML = `Pago até ${MESES[P.meses - 1]}: <b>${mi(P.ate)}</b>. No ritmo de fevereiro a ${MESES[P.meses - 1]} (média de ${mi(P.media)} por mês), o ano deve fechar em <b>${mi(P.proj)}</b>, com 95% de chance entre ${mi(P.min)} e ${mi(P.max)}.`;
+document.getElementById("faixa-proj").innerHTML = `<div class="ja" style="width:${px(P.ate)}%" title="Já pago"></div><div class="int" style="left:${px(P.min)}%;width:${px(P.max) - px(P.min)}%"></div><div class="pt" style="left:${px(P.proj)}%"></div>`;
+document.getElementById("escala").innerHTML = [lo, (lo + hi) / 2, hi].map(v => `<span>${mi(v)}</span>`).join("");
+document.getElementById("probs").innerHTML = P.probabilidades.map(([v, p]) => `<div class="prob"><b>${p}%</b><span>de passar de ${mi(v)}</span></div>`).join("");
+
+/* 2. quem paga */
+let filtroPoder = "Todos", pagina = 0; const POR_PAG = 10;
+const top10 = D.pagadores.slice(0, 10).reduce((s, p) => s + p.pago, 0);
+document.getElementById("pareto").textContent = `${D.orgaos_pagadores} órgãos e fundos pagaram diárias. Os 10 maiores somam ${fmt(100 * top10 / D.pago)}% de tudo.`;
+document.getElementById("filtros-poder").innerHTML = ["Todos", ...D.poderes.map(p => p[0])].map(p => `<button class="chip ${p === "Todos" ? "on" : ""}" data-p="${p}">${p}</button>`).join("");
+document.querySelectorAll("#filtros-poder .chip").forEach(c => c.onclick = () => { filtroPoder = c.dataset.p; pagina = 0; document.querySelectorAll("#filtros-poder .chip").forEach(x => x.classList.toggle("on", x === c)); ranking(); });
+document.getElementById("busca").oninput = () => { pagina = 0; ranking(); };
+document.getElementById("tipo").onchange = () => { pagina = 0; ranking(); };
+function ranking() {
+  const q = semAc(document.getElementById("busca").value), campo = document.getElementById("tipo").value;
+  const lista = D.pagadores.filter(p => (filtroPoder === "Todos" || p.poder === filtroPoder) && (!q || semAc(p.sigla + " " + p.nome).includes(q)) && p[campo] > 0).sort((a, b) => b[campo] - a[campo]);
+  const max = lista[0]?.[campo] || 1, base = lista.reduce((s, p) => s + p[campo], 0), paginas = Math.max(1, Math.ceil(lista.length / POR_PAG));
+  pagina = Math.min(pagina, paginas - 1);
+  document.getElementById("ranking").innerHTML = lista.slice(pagina * POR_PAG, (pagina + 1) * POR_PAG).map((p, i) => `
+    <div class="linha"><div class="pos">${pagina * POR_PAG + i + 1}</div>
+    <div class="org"><b>${SIGLA(p.sigla)}</b><span title="${p.nome}">${p.nome}</span></div>
+    <div class="barra" style="width:${Math.max(2, 100 * p[campo] / max)}%">${campo === "pago" ? `<div class="c" style="flex:${p.civil}"></div><div class="m" style="flex:${p.militar}"></div>` : `<div class="${campo === "civil" ? "c" : "m"}" style="flex:1"></div>`}</div>
+    <div class="valor">${mi(p[campo])}<span>${fmt(100 * p[campo] / base, 1)}% · ${fmt(p.notas)} ${p.notas === 1 ? "nota" : "notas"}</span></div></div>`).join("") || `<p>Nenhum órgão.</p>`;
+  document.getElementById("pag").textContent = `Página ${pagina + 1} de ${paginas} · ${lista.length} órgãos`;
+  document.getElementById("ant").disabled = pagina === 0; document.getElementById("prox").disabled = pagina >= paginas - 1;
+}
+document.getElementById("ant").onclick = () => { pagina--; ranking(); };
+document.getElementById("prox").onclick = () => { pagina++; ranking(); };
+function orgaos() {
+  ranking();
+  g("g-treemap", { tooltip: { formatter: i => `<b>${i.name}</b><br>${mi(i.value)}<br>${fmt(100 * i.value / D.pago, 1)}% do Estado` },
+    series: [{ type: "treemap", roam: false, nodeClick: "zoomToNode", breadcrumb: { bottom: 0 }, top: 0, left: 0, right: 0, bottom: 30,
+      label: { formatter: i => `${i.name}\n${mi(i.value)}`, fontFamily: "Inter", fontWeight: 600, fontSize: 12 }, upperLabel: { show: true, height: 24, color: "#fff", fontWeight: 700 },
+      levels: [{ itemStyle: { gapWidth: 3, borderColor: "#fff" } }, { itemStyle: { gapWidth: 1, borderColor: "#fff" } }],
+      data: D.poderes.map(([poder, v]) => ({ name: poder, value: v, itemStyle: { color: COR[poder] },
+        children: D.pagadores.filter(p => p.poder === poder).map(p => ({ name: SIGLA(p.sigla), value: p.pago })) })) }] });
+}
+
+/* 3. mês a mês */
+function tempo() {
+  const M = D.contabilidade.mensal, vals = M.map(m => m.civil + m.militar), pico = M[vals.indexOf(Math.max(...vals))];
+  document.getElementById("est-tempo").innerHTML = [
+    [mi(P.media), "média por mês (fevereiro em diante)"], [MESES[pico.mes - 1] + " · " + mi(pico.civil + pico.militar), "mês de maior pagamento"],
+    [fmt(100 * P.dp / P.media) + "%", "de variação típica de um mês para outro (coeficiente de variação)"], [mi(P.proj), `projeção do ano (95%: ${mi(P.min)} a ${mi(P.max)})`]
+  ].map(([b, s]) => `<div><b>${b}</b><span>${s}</span></div>`).join("");
+  g("g-meses", { grid: { left: 60, right: 20, top: 40, bottom: 40 }, legend: { top: 0, textStyle: { fontFamily: "Inter" } },
+    tooltip: { trigger: "axis", valueFormatter: v => v == null ? "–" : mi(v) },
+    xAxis: { type: "category", data: MESES }, yAxis: { type: "value", axisLabel: { formatter: v => fmt(v / 1e6) + " mi" } },
+    series: [
+      { name: "Civis", type: "bar", stack: "p", data: MESES.map((_, i) => M[i]?.civil ?? null), itemStyle: { color: "#1351b4" } },
+      { name: "Militares", type: "bar", stack: "p", data: MESES.map((_, i) => M[i]?.militar ?? null), itemStyle: { color: "#c99a2e", borderRadius: [6, 6, 0, 0] } },
+      { name: "Projeção", type: "bar", stack: "p", data: MESES.map((_, i) => i < M.length ? null : P.media), itemStyle: { color: "rgba(19,81,180,.15)", borderColor: "#1351b4", borderType: "dashed", borderWidth: 1.5, borderRadius: [6, 6, 0, 0] } },
+      { name: "Portal (pelo início da viagem)", type: "line", data: D.portal.por_mes.map((v, i) => i < 11 ? v : null), smooth: true, symbolSize: 7, itemStyle: { color: "#c1121f" }, lineStyle: { width: 2.5 } },
+      { name: "Média", type: "line", data: MESES.map(() => P.media), symbol: "none", lineStyle: { type: "dotted", color: "#0b2545" } },
+    ] });
+}
+
+/* 4. viagens */
+function viagens() {
+  const totV = E.duracao.reduce((s, d) => s + d[1], 0);
+  document.getElementById("viagens-sub").textContent = `${fmt(totV)} deslocamentos de ${fmt(D.portal.pessoas)} servidores do Executivo, detalhados no Portal.`;
+  document.getElementById("est-viagens").innerHTML = [
+    ["R$ " + fmt(E.mediana_valor), "metade dos servidores recebeu até isso no ano (mediana)"],
+    ["R$ " + fmt(E.p90_valor), "é o limite dos 10% que mais receberam (percentil 90)"],
+    [fmt(E.mais_de_100_dias), "servidores somam mais de 100 diárias no ano"],
+    [fmt(E.fim_de_semana, 1) + "%", "das viagens começam no sábado ou no domingo"],
+  ].map(([b, s]) => `<div><b>${b}</b><span>${s}</span></div>`).join("");
+  const bar = (id, dados, destaque) => g(id, { grid: { left: 8, right: 8, top: 16, bottom: 8, containLabel: true }, tooltip: { trigger: "axis" },
+    xAxis: { type: "category", data: dados.map(d => d[0]), axisLabel: { interval: 0, fontSize: 11, rotate: dados.length > 4 ? 30 : 0 } }, yAxis: { type: "value", axisLabel: { formatter: v => fmt(v) } },
+    series: [{ type: "bar", data: dados.map(d => ({ value: d[1], itemStyle: { color: destaque && destaque(d) ? "#c99a2e" : "#1351b4", borderRadius: [6, 6, 0, 0] } })), label: { show: true, position: "top", formatter: p => fmt(p.value), fontSize: 11 } }] });
+  bar("g-duracao", E.duracao);
+  bar("g-semana", E.semana.map(([d, v]) => [d.slice(0, 3), v]), d => d[0] === "sáb" || d[0] === "dom");
+  bar("g-faixas", E.faixas_dias.map(f => [f.faixa, f.pessoas]), d => d[0] === "mais de 100" || d[0] === "60 a 100");
+  document.getElementById("lorenz-leg").textContent = `Os 10% que mais recebem ficam com ${fmt(E.top10)}% do valor (Gini ${fmt(E.gini, 2)})`;
+  g("g-lorenz", { grid: { left: 40, right: 14, top: 10, bottom: 34 }, tooltip: { trigger: "axis", formatter: p => `${fmt(p[p.length - 1].value[0])}% dos servidores (dos que menos recebem)<br>ficam com ${fmt(p[p.length - 1].value[1], 1)}% do valor` },
+    xAxis: { type: "value", max: 100, name: "% dos servidores", nameLocation: "middle", nameGap: 22, axisLabel: { formatter: "{value}%" } }, yAxis: { type: "value", max: 100, axisLabel: { formatter: "{value}%" } },
+    series: [{ type: "line", data: [[0, 0], [100, 100]], symbol: "none", lineStyle: { type: "dashed", color: "#9ca3af" } },
+      { type: "line", data: E.lorenz, smooth: true, symbol: "none", areaStyle: { color: "rgba(19,81,180,.12)" }, lineStyle: { color: "#1351b4", width: 3 } }] });
+}
+
+/* 5. tabela */
+const COLS = [["sigla", "Órgão", false], ["valor", "Valor", true], ["diarias", "Diárias", true], ["viagens", "Viagens", true], ["pessoas", "Servidores", true], ["por_pessoa", "R$ por servidor", true], ["dias_pessoa", "Diárias por servidor", true], ["prova", "Prova", false]];
+const linhasT = D.viajou.map(v => ({ ...v, por_pessoa: v.pessoas ? v.valor / v.pessoas : 0, dias_pessoa: v.pessoas ? v.diarias / v.pessoas : 0 }));
+let ord = "valor", asc = false, pag2 = 0;
+function tabela() {
+  document.getElementById("cab").innerHTML = COLS.map(([k, t, n]) => `<th class="${n ? "n" : ""} ${k === ord ? "ord" + (asc ? " asc" : "") : ""}" data-k="${k}">${t}</th>`).join("");
+  document.querySelectorAll("#cab th").forEach(th => th.onclick = () => { const k = th.dataset.k; if (k === "prova") return; asc = ord === k ? !asc : k === "sigla"; ord = k; pag2 = 0; tabela(); });
+  const q = semAc(document.getElementById("busca2").value);
+  const l = linhasT.filter(v => !q || semAc(v.sigla + " " + v.nome).includes(q)).sort((a, b) => (asc ? 1 : -1) * (typeof a[ord] === "string" ? a[ord].localeCompare(b[ord]) : a[ord] - b[ord]));
+  const paginas = Math.max(1, Math.ceil(l.length / 12)); pag2 = Math.min(pag2, paginas - 1);
+  const link = v => `${PORTAL}/diarias?Exercicio=${D.ano}&MesInicial=1&MesFinal=12&Orgao=${encodeURIComponent(v.codigo_portal)}`;
+  document.getElementById("corpo").innerHTML = l.slice(pag2 * 12, pag2 * 12 + 12).map(v => `<tr><td class="nome"><b>${v.sigla}</b> <span style="color:var(--suave)">${v.nome}</span></td><td class="n"><b>${mi(v.valor)}</b></td><td class="n">${fmt(v.diarias)}</td><td class="n">${fmt(v.viagens)}</td><td class="n">${fmt(v.pessoas)}</td><td class="n">R$ ${fmt(v.por_pessoa)}</td><td class="n">${fmt(v.dias_pessoa, 1)}</td><td><a href="${link(v)}" target="_blank" rel="noopener">ver no Portal</a></td></tr>`).join("");
+  document.getElementById("pag2").textContent = `Página ${pag2 + 1} de ${paginas} · ${l.length} órgãos`;
+  document.getElementById("ant2").disabled = pag2 === 0; document.getElementById("prox2").disabled = pag2 >= paginas - 1;
+}
+document.getElementById("busca2").oninput = () => { pag2 = 0; tabela(); };
+document.getElementById("ant2").onclick = () => { pag2--; tabela(); };
+document.getElementById("prox2").onclick = () => { pag2++; tabela(); };
+
+/* 6. achados */
+const pctPortal = 100 * D.portal.valor / D.executivo;
+const NOME_CURTO = { CBOMB: "Corpo de Bombeiros", PM: "Polícia Militar", DER: "DER", DETRAN: "Detran", SEJUS: "Sejus", PC: "Polícia Civil", SESDEC: "Sesdec", SEDUC: "Seduc" };
+const viagemEUA = E.fora_do_padrao.filter(f => !f.erro_de_digitacao), erros = E.fora_do_padrao.filter(f => f.erro_de_digitacao);
+const totalEUA = viagemEUA.reduce((s, f) => s + f.total, 0);
+const pagoDe = s => D.pagadores.find(p => p.sigla === s)?.pago || 0;
+const totViagens = E.duracao.reduce((s, d) => s + d[1], 0);
+const ACHADOS = [
+  ["vermelho", "Transparência", `O Portal detalha só ${fmt(pctPortal)}% das diárias do Executivo`, mi(D.executivo - D.portal.valor),
+    `foram pagos em ${D.ano} sem a viagem aparecer na consulta pública de diárias (de ${mi(D.executivo)} pagos, ${mi(D.portal.valor)} estão detalhados).`,
+    D.lacunas.slice(0, 5).map(l => `<li><b>${NOME_CURTO[l.sigla] || l.sigla}</b>: pagou ${mi(l.pago)}, detalha ${mi(l.detalhado)}</li>`).join("")],
+  ...(viagemEUA.length ? [["alerta", "Pede conferência", `Viagem da SEDUC a Brasília e Roswell (EUA): ${mi(totalEUA)} em diárias`, `até R$ ${fmt(viagemEUA[0].valor_diaria)} por dia`,
+    `${viagemEUA.length} servidores, de ${viagemEUA[0].periodo}, com ${fmt(viagemEUA[0].diarias, 1)} diárias cada. A diária publicada é dezenas de vezes a comum (R$ ${fmt(E.valores_diaria[0][0])}); pode ser erro de conversão de moeda. É o que o Portal publica.`,
+    viagemEUA.map(f => `<li>${f.cargo}: ${mi(f.total)} · <a href="${f.link}" target="_blank" rel="noopener">ver no Portal</a></li>`).join("")]] : []),
+  ["", "Concentração", `10% dos servidores ficam com ${fmt(E.top10)}% do valor`, `Gini ${fmt(E.gini, 2)}`,
+    `Metade dos servidores que viajaram recebeu até R$ ${fmt(E.mediana_valor)} no ano. A metade de baixo, somada, fica com ${fmt(E.metade_de_baixo)}% do valor; o 1% do topo, com ${fmt(E.top1)}%.`, ""],
+  ["alerta", "Dias fora", `${fmt(E.mais_de_100_dias)} servidores somam mais de 100 diárias no ano`, `${fmt(E.mais_de_60_dias)} com mais de 60`,
+    `A maioria viaja pouco (mediana de ${fmt(E.mediana_dias, 1)} diárias no ano). Mais de 100 diárias é tempo longe do posto de trabalho e pede olhar o motivo.`, ""],
+  ["", "Militares", `${fmt(100 * D.militar / D.pago)}% das diárias são de militares`, mi(D.militar),
+    `Polícia Militar e Bombeiros pagaram ${mi(pagoDe("PM") + pagoDe("CBOMB"))} em diárias, e só ${mi((D.lacunas.find(l => l.sigla === "PM")?.detalhado || 0) + (D.lacunas.find(l => l.sigla === "CBOMB")?.detalhado || 0))} aparecem detalhados no Portal.`, ""],
+  ["verde", "Projeção", `O Executivo deve fechar ${D.ano} em cerca de ${mi(P.proj)}`, `${P.probabilidades[1][1]}% de chance de passar de ${mi(P.probabilidades[1][0])}`,
+    `No ritmo de fevereiro a ${MESES[P.meses - 1]}, com 95% de chance entre ${mi(P.min)} e ${mi(P.max)}. Média de ${mi(P.media)} por mês.`, ""],
+  ["alerta", "Qualidade do dado", `${fmt(E.corrigidas)} registros com quantidade de diárias impossível`, "corrigidos no painel",
+    `Viagens de poucos dias com "1.101,50 diárias", período até 2029${erros.length ? ` e uma diária publicada de R$ ${fmt(erros[0].valor_diaria, 2)}` : ""}. O painel recalcula pelo valor pago.`, ""],
+  ["", "Calendário", `Segunda é o dia em que mais viagens começam`, `${fmt(100 * E.semana[0][1] / totViagens)}% das viagens`,
+    `${fmt(E.semana[0][1])} começam na segunda e ${fmt(E.semana[6][1])} no domingo, quase sempre para chegar ao destino no começo da semana. Sábado é o dia com menos (${fmt(E.semana[5][1])}).`, ""],
+  ["", "Valor da diária", `A diária mais comum é de R$ ${fmt(E.valores_diaria[0][0])}`, `${fmt(100 * E.valores_diaria[0][1] / totViagens)}% das viagens`,
+    `Depois vêm R$ ${fmt(E.valores_diaria[1][0])}, R$ ${fmt(E.valores_diaria[2][0])} e R$ ${fmt(E.valores_diaria[3][0])}. O valor muda com o cargo e o destino.`, ""],
+];
+document.getElementById("lista-achados").innerHTML = ACHADOS.map(([c, tag, h, grande, p, ul]) => `<div class="achado ${c}"><span class="tag">${tag}</span><h3>${h}</h3><div class="grande">${grande}</div><p>${p}</p>${ul ? `<ul>${ul}</ul>` : ""}</div>`).join("");
+
+/* 7. fontes */
+const C = D.contabilidade;
+document.getElementById("lista-fontes").innerHTML = [
+  `<b>Pago por órgão (o contador e "Quem paga"):</b> todas as notas de empenho de ${D.ano} dos elementos 3.3.90.14 (diárias civis) e 3.3.90.15 (diárias militares), consultadas mês a mês no <a href="${PORTAL}/despesa/despesa-estadual" target="_blank" rel="noopener">Portal da Transparência de Rondônia</a> (Despesas por empenho, filtro Elemento de Despesa), em ${coleta.toLocaleDateString("pt-BR")}. Vale o pago, que inclui os reforços das notas estimativas. O Poder vem da Unidade Gestora.`,
+  `<b>Mês a mês:</b> Matriz de Saldos Contábeis (MSC) do Estado no <a href="https://siconfi.tesouro.gov.br/siconfi/pages/public/consulta_msc/consulta_msc.jsf" target="_blank" rel="noopener">Siconfi, do Tesouro Nacional</a>, conta 6.2.2.1.3.04 (pago), Poder Executivo, até ${MESES[C.ate.mes - 1]}: ${mi(C.ate.civil + C.ate.militar)}. A contabilidade conta o mês do pagamento.`,
+  `<b>Viagens, servidores e órgão do servidor:</b> <a href="${PORTAL}/diarias?Exercicio=${D.ano}&MesInicial=1&MesFinal=12" target="_blank" rel="noopener">consulta de Diárias do Portal</a>, mês a mês, sem as linhas que a consulta repete. O Portal conta o mês de início da viagem. Nenhum nome de servidor aparece aqui.`,
+  `<b>Correções:</b> quando a quantidade de diárias não cabe no período da viagem, vale o valor pago dividido pelo valor da diária (${fmt(E.corrigidas)} registros).`,
+  `<b>Projeção e probabilidade:</b> média e desvio-padrão dos meses de fevereiro a ${MESES[P.meses - 1]} (janeiro é atípico), somados aos meses que faltam; intervalo de 95% e probabilidades pela distribuição normal. É estatística, não previsão oficial.`,
+  `<b>Desigualdade:</b> curva de Lorenz e índice de Gini do valor recebido por servidor no ano (0 = todos iguais; 1 = um só recebe tudo).`,
+  `<b>O contador:</b> parte do valor conferido na coleta e avança no ritmo médio do ano (pago ÷ segundos desde 1º de janeiro).`,
+].map(t => `<li>${t}</li>`).join("");
+
+/* abas */
+const desenhar = { agora, orgaos, tempo, viagens, tabela, achados: () => {}, fontes: () => {} };
+function abrir(id) {
+  document.querySelectorAll("#abas button").forEach(b => b.classList.toggle("on", b.dataset.aba === id));
+  document.querySelectorAll(".aba").forEach(s => s.classList.toggle("on", s.id === id));
+  history.replaceState(null, "", "#" + id); desenhar[id](); Object.values(graficos).forEach(c => c.resize());
+}
+document.querySelectorAll("#abas button").forEach(b => b.onclick = () => abrir(b.dataset.aba));
+agora();
+const inicial = location.hash.slice(1); if (desenhar[inicial]) abrir(inicial);
+</script>
+</body>
+</html>

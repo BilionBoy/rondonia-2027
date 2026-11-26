@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Diarômetro de Rondônia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.5.0/echarts.min.js"></script>
+<style>
+:root{--navy:#0b2545;--navy2:#123a6b;--azul:#1351b4;--azul-claro:#e8f0fc;--ouro:#c99a2e;--verde:#168821;--vermelho:#c1121f;--laranja:#b25d00;--texto:#111827;--suave:#374151;--linha:#e5e7eb;--fundo:#f3f6fa}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--texto);background:var(--fundo);-webkit-font-smoothing:antialiased;display:flex;flex-direction:column}
+a{color:var(--vermelho);font-weight:600;text-decoration:none}a:hover{text-decoration:underline}
+.faixa{height:5px;background:linear-gradient(90deg,var(--navy) 0 33%,var(--ouro) 33% 66%,var(--verde) 66%);flex:none}
+header{background:var(--navy);color:#fff;flex:none}
+header .in{max-width:1320px;margin:0 auto;padding:0 20px;display:flex;align-items:center;gap:24px;height:64px}
+.marca b{display:block;font-size:16px;letter-spacing:.1em}.marca span{font-size:12px;opacity:.8}
+nav.abas{display:flex;gap:4px;margin-left:auto;overflow-x:auto}
+nav.abas button{border:0;background:transparent;color:#cfd8e6;font:600 14px Inter;padding:10px 14px;border-radius:10px;cursor:pointer;white-space:nowrap}
+nav.abas button:hover{background:rgba(255,255,255,.08);color:#fff}
+nav.abas button.on{background:#fff;color:var(--navy)}
+main{flex:1;min-height:0;max-width:1320px;width:100%;margin:0 auto;padding:18px 20px 20px}
+.aba{display:none;height:100%;min-height:0}
+.aba.on{display:flex;flex-direction:column;gap:14px}
+.titulo{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.titulo h2{margin:0;font-size:24px;letter-spacing:-.01em}
+.titulo p{margin:0;color:var(--suave);font-size:15px}
+.cartao{background:#fff;border:1px solid var(--linha);border-radius:18px;padding:16px 18px;min-height:0}
+.cartao h3{margin:0 0 4px;font-size:16px}.cartao .leg{margin:0 0 8px;color:var(--suave);font-size:13px}
+.grade{display:grid;gap:14px;min-height:0;flex:1}
+.g2{grid-template-columns:1fr 1fr}.g4{grid-template-columns:repeat(4,1fr)}.g12{grid-template-columns:1.25fr 1fr}
+.grafico{width:100%;height:100%;min-height:220px}
+.hero{background:linear-gradient(150deg,var(--navy),var(--navy2));color:#fff;border-radius:22px;padding:26px 24px;text-align:center}
+.hero h1{margin:0;font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#f3d98b}
+.hero .rotulo{margin:8px 0 14px;font-size:18px;opacity:.92}
+.contador{font-family:"JetBrains Mono",monospace;font-weight:700;font-size:clamp(34px,6.4vw,76px);letter-spacing:-.02em;display:inline-flex;align-items:baseline;gap:8px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);border-radius:16px;padding:10px 24px}
+.contador small{font-size:.4em;opacity:.8}
+.alternar{display:inline-flex;background:rgba(255,255,255,.1);border-radius:999px;padding:4px;margin-top:16px}
+.alternar button{border:0;background:transparent;color:#fff;font:600 13.5px Inter;padding:8px 16px;border-radius:999px;cursor:pointer}
+.alternar button.on{background:#fff;color:var(--navy)}
+.ritmo{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:16px}
+.ritmo div{background:rgba(255,255,255,.08);border-radius:12px;padding:10px 16px;min-width:160px}
+.ritmo b{display:block;font-size:20px;font-weight:800}.ritmo span{font-size:12.5px;opacity:.85}
+.nota{font-size:12px;opacity:.72;margin:12px 0 0}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.kpi{background:#fff;border:1px solid var(--linha);border-radius:16px;padding:14px 16px}
+.kpi b{display:block;font-size:24px;font-weight:800;letter-spacing:-.01em}.kpi span{font-size:13.5px;color:var(--suave)}
+.kpi.azul{background:var(--azul-claro);border-color:#bcd0f3}.kpi.ouro{background:#fbf3df;border-color:#ecd9a5}
+.proj{display:grid;grid-template-columns:1.4fr 1fr;gap:14px}
+.faixa-proj{position:relative;height:46px;margin:18px 8px 6px;background:#eef2f7;border-radius:10px}
+.faixa-proj .int{position:absolute;top:0;bottom:0;background:linear-gradient(90deg,#bcd0f3,#1351b4,#bcd0f3);border-radius:10px;opacity:.85}
+.faixa-proj .pt{position:absolute;top:-6px;bottom:-6px;width:4px;background:var(--navy);border-radius:2px}
+.faixa-proj .ja{position:absolute;top:0;bottom:0;left:0;background:repeating-linear-gradient(45deg,#cbd5e1,#cbd5e1 6px,#e2e8f0 6px,#e2e8f0 12px);border-radius:10px 0 0 10px}
+.escala{display:flex;justify-content:space-between;font-size:12px;color:var(--suave);padding:0 8px}
+.probs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.prob{border:1px solid var(--linha);border-radius:14px;padding:12px;text-align:center}
+.prob b{display:block;font-size:28px;font-weight:800;color:var(--azul)}.prob span{font-size:12.5px;color:var(--suave)}
+.filtros{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.chip{border:1px solid var(--linha);background:#fff;border-radius:999px;padding:6px 12px;font:600 12.5px Inter;color:var(--suave);cursor:pointer}
+.chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.busca{flex:1;min-width:180px;border:1px solid var(--linha);border-radius:999px;padding:8px 14px;font:14px Inter}
+select.sel{border:1px solid var(--linha);border-radius:999px;padding:7px 12px;font:600 13px Inter;background:#fff}
+.linha{display:grid;grid-template-columns:30px minmax(0,1.4fr) minmax(0,1.6fr) 130px;gap:12px;align-items:center;padding:8px 4px;border-bottom:1px solid var(--linha)}
+.pos{font-weight:800;color:#9ca3af;text-align:right}
+.org b{display:block;font-size:14.5px}.org span{font-size:12.5px;color:var(--suave);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.barra{height:12px;background:#eef2f7;border-radius:6px;overflow:hidden;display:flex}.barra .c{background:var(--azul)}.barra .m{background:var(--ouro)}
+.valor{text-align:right;font-weight:800;font-size:14.5px}.valor span{display:block;font-weight:500;font-size:12px;color:var(--suave)}
+.paginas{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:13px;color:var(--suave)}
+.paginas button{border:1px solid var(--linha);background:#fff;border-radius:10px;padding:6px 12px;font:600 13px Inter;cursor:pointer}
+.paginas button:disabled{opacity:.4;cursor:default}
+.tabela{width:100%;border-collapse:collapse;font-size:13.5px}
+.tabela th{text-align:left;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--suave);padding:8px;border-bottom:2px solid var(--linha);cursor:pointer;user-select:none;white-space:nowrap}
+.tabela th.n,.tabela td.n{text-align:right}
+.tabela th.ord::after{content:" ▾"}.tabela th.ord.asc::after{content:" ▴"}
+.tabela td{padding:8px;border-bottom:1px solid var(--linha);white-space:nowrap}
+.tabela td.nome{white-space:normal}
+.tabela tr:hover td{background:#f9fafb}
+.achados{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;overflow:auto;padding-bottom:4px}
+.achado{background:#fff;border:1px solid var(--linha);border-radius:18px;padding:16px 18px;border-top:5px solid var(--azul);display:flex;flex-direction:column;gap:8px}
+.achado.alerta{border-top-color:var(--laranja)}.achado.vermelho{border-top-color:var(--vermelho)}.achado.verde{border-top-color:var(--verde)}
+.achado .tag{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--suave)}
+.achado h3{margin:0;font-size:17px;line-height:1.3}
+.achado .grande{font-size:28px;font-weight:800;letter-spacing:-.01em}
+.achado p{margin:0;font-size:14px;color:var(--suave);line-height:1.45}
+.achado ul{margin:0;padding-left:18px;font-size:13.5px;color:var(--suave)}
+.fontes{font-size:15px;line-height:1.55;overflow:auto}
+.fontes li{margin:10px 0}
+.est{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.est div{background:#fff;border:1px solid var(--linha);border-radius:12px;padding:10px 12px}.est b{display:block;font-size:20px;font-weight:800}.est span{font-size:12.5px;color:var(--suave)}
+@media(max-width:980px){body{display:block}main{padding-bottom:40px}.aba.on{height:auto}.g2,.g4,.g12,.proj,.achados,.kpis,.est{grid-template-columns:1fr}.grafico{height:300px}header .in{height:auto;flex-wrap:wrap;padding:10px 16px}.linha{grid-template-columns:24px 1fr 110px}.linha .barra{display:none}}
+</style>
+</head>
+<body>
+<div class="faixa"></div>
+<header><div class="in">
+  <div class="marca"><b>DIARÔMETRO</b><span>Equipe de Transição · Governo de Rondônia</span></div>
+  <nav class="abas" id="abas">
+    <button data-aba="agora" class="on">Agora</button>
+    <button data-aba="orgaos">Quem paga</button>
+    <button data-aba="tempo">Mês a mês</button>
+    <button data-aba="viagens">As viagens</button>
+    <button data-aba="tabela">Por órgão</button>
+    <button data-aba="achados">Achados</button>
+    <button data-aba="fontes">Fontes</button>
+  </nav>
+</div></header>
+<main>
+  <section class="aba on" id="agora">
+    <div class="hero">
+      <h1>Diárias de viagem · <span class="ano"></span></h1>
+      <p class="rotulo" id="rotulo"></p>
+      <div class="contador"><small>R$</small><span id="valor">0</span></div>
+      <div><div class="alternar"><button class="on" data-escopo="estado">Estado inteiro</button><button data-escopo="executivo">Só o Executivo</button></div></div>
+      <div class="ritmo">
+        <div><b id="por-dia"></b><span>por dia</span></div>
+        <div><b id="por-hora"></b><span>por hora</span></div>
+        <div><b id="a-cada"></b><span>para pagar uma diária média</span></div>
+      </div>
+      <p class="nota" id="nota"></p>
+    </div>
+    <div class="kpis" id="kpis"></div>
+    <div class="proj">
+      <div class="cartao">
+        <h3>Onde o Executivo deve fechar <span class="ano"></span></h3>
+        <p class="leg" id="proj-leg"></p>
+        <div class="faixa-proj" id="faixa-proj"></div>
+        <div class="escala" id="escala"></div>
+      </div>
+      <div class="cartao">
+        <h3>Qual a chance de passar de…</h3>
+        <p class="leg">Probabilidade no ritmo dos meses já fechados.</p>
+        <div class="probs" id="probs"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="aba" id="orgaos">
+    <div class="titulo"><h2>Quem paga as diárias</h2><p id="pareto"></p></div>
+    <div class="grade g12">
+      <div class="cartao" style="display:flex;flex-direction:column">
+        <h3>O tamanho de cada órgão</h3><p class="leg">Cada bloco é um órgão ou fundo; a cor é o Poder. Clique num Poder para abrir.</p>
+        <div class="grafico" id="g-treemap" style="flex:1"></div>
+      </div>
+      <div class="cartao" style="display:flex;flex-direction:column">
+        <div class="filtros" id="filtros-poder"></div>
+        <div class="filtros">
+          <input class="busca" id="busca" placeholder="Buscar órgão">
+          <select class="sel" id="tipo"><option value="pago">Total</option><option value="civil">Só civis</option><option value="militar">Só militares</option></select>
+        </div>
+        <div id="ranking" style="flex:1"></div>
+        <div class="paginas"><button id="ant">‹ Anterior</button><span id="pag"></span><button id="prox">Próxima ›</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="aba" id="tempo">
+    <div class="titulo"><h2>Mês a mês no Executivo</h2><p>Contabilidade oficial enviada ao Tesouro (pago no mês) e projeção dos meses que faltam.</p></div>
+    <div class="est" id="est-tempo"></div>
+    <div class="cartao" style="flex:1;display:flex;flex-direction:column"><div class="grafico" id="g-meses" style="flex:1"></div></div>
+  </section>
+
+  <section class="aba" id="viagens">
+    <div class="titulo"><h2>Como são as viagens</h2><p id="viagens-sub"></p></div>
+    <div class="est" id="est-viagens"></div>
+    <div class="grade g4">
+      <div class="cartao" style="display:flex;flex-direction:column"><h3>Quanto dura</h3><p class="leg">Viagens pelo número de dias</p><div class="grafico" id="g-duracao" style="flex:1"></div></div>
+      <div class="cartao" style="display:flex;flex-direction:column"><h3>Dia em que começa</h3><p class="leg">Início da viagem por dia da semana</p><div class="grafico" id="g-semana" style="flex:1"></div></div>
+      <div class="cartao" style="display:flex;flex-direction:column"><h3>Dias fora no ano</h3><p class="leg">Servidores pela soma de diárias em <span class="ano"></span></p><div class="grafico" id="g-faixas" style="flex:1"></div></div>
+      <div class="cartao" style="display:flex;flex-direction:column"><h3>Quem recebe quanto</h3><p class="leg" id="lorenz-leg"></p><div class="grafico" id="g-lorenz" style="flex:1"></div></div>
+    </div>
+  </section>
+
+  <section class="aba" id="tabela">
+    <div class="titulo"><h2>Por órgão do servidor</h2><p>O que a consulta de diárias do Portal detalha. Clique no título de uma coluna para ordenar.</p></div>
+    <div class="cartao" style="flex:1;display:flex;flex-direction:column;overflow:auto">
+      <div class="filtros"><input class="busca" id="busca2" placeholder="Buscar órgão"></div>
+      <table class="tabela"><thead><tr id="cab"></tr></thead><tbody id="corpo"></tbody></table>
+      <div class="paginas"><button id="ant2">‹ Anterior</button><span id="pag2"></span><button id="prox2">Próxima ›</button></div>
+    </div>
+  </section>
+
+  <section class="aba" id="achados">
+    <div class="titulo"><h2>Achados</h2><p>O que os números mostram, cada um com a sua prova.</p></div>
+    <div class="achados" id="lista-achados"></div>
+  </section>
+
+  <section class="aba" id="fontes">
+    <div class="titulo"><h2>Fontes e método</h2><p>Tudo é dado público. Cada número pode ser conferido na fonte.</p></div>
+    <div class="cartao fontes"><ul id="lista-fontes"></ul></div>
+  </section>
+</main>
+<script>
+const D = /*DADOS*/;
+const E = D.estatisticas;
+const fmt = (v, c = 0) => Number(v).toLocaleString("pt-BR", { minimumFractionDigits: c, maximumFractionDigits: c });
+const mi = v => Math.abs(v) >= 1e6 ? `R$ ${fmt(v / 1e6, 1)} milhões` : `R$ ${fmt(v)}`;
+const MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
+const COR = { "Executivo": "#1351b4", "Assembleia Legislativa": "#0b2545", "Tribunal de Justiça": "#7c3aed", "Ministério Público": "#168821", "Tribunal de Contas": "#c99a2e", "Defensoria Pública": "#b25d00" };
+const PORTAL = "https://transparencia.ro.gov.br";
+const SIGLA = s => s === "CBOMB" ? "CBM" : s === "FUJU" ? "TJ (FUJU)" : s.toUpperCase();
+document.querySelectorAll(".ano").forEach(e => e.textContent = D.ano);
+const coleta = new Date(D.coletado_em.replace(" ", "T") + ":00-04:00");
+const segundos = (coleta - new Date(`${D.ano}-01-01T00:00:00-04:00`)) / 1000;
+const mediaDiaria = D.portal.valor / D.portal.diarias;
+const P = E.projecao;
+const graficos = {};
+const g = (id, op) => { const el = document.getElementById(id); if (!el.offsetParent) return; (graficos[id] ||= echarts.init(el)).setOption(op, true); };
+window.addEventListener("resize", () => Object.values(graficos).forEach(c => c.resize()));
+const semAc = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+
+/* 1. agora */
+let escopo = "estado";
+const total = () => escopo === "estado" ? D.pago : D.executivo;
+function agora() {
+  const ps = total() / segundos;
+  document.getElementById("rotulo").textContent = escopo === "estado" ? "Quanto o Estado de Rondônia já pagou em diárias, todos os Poderes" : "Quanto o Poder Executivo de Rondônia já pagou em diárias";
+  document.getElementById("por-dia").textContent = "R$ " + fmt(ps * 86400);
+  document.getElementById("por-hora").textContent = "R$ " + fmt(ps * 3600);
+  const s = mediaDiaria / ps; document.getElementById("a-cada").textContent = s < 60 ? `${fmt(s)} segundos` : `${fmt(s / 60, 1)} min`;
+  document.getElementById("nota").textContent = `Conferido nas notas de empenho do Portal da Transparência em ${coleta.toLocaleDateString("pt-BR")}: ${mi(total())}. Depois disso, o contador avança no ritmo médio do ano (estimativa até a próxima coleta).`;
+}
+(function tique() { const v = total() + (total() / segundos) * Math.max(0, (Date.now() - coleta) / 1000); document.getElementById("valor").textContent = fmt(v, 2); requestAnimationFrame(tique); })();
+document.querySelectorAll(".alternar button").forEach(b => b.onclick = () => { document.querySelectorAll(".alternar button").forEach(x => x.classList.toggle("on", x === b)); escopo = b.dataset.escopo; agora(); });
+document.getElementById("kpis").innerHTML = [
+  ["azul", mi(D.executivo), `pagos pelo Executivo (${fmt(100 * D.executivo / D.pago)}% do Estado)`],
+  ["ouro", mi(D.militar), `em diárias de militares (${fmt(100 * D.militar / D.pago)}%)`],
+  ["", fmt(D.portal.pessoas), `servidores do Executivo viajaram com diária`],
+  ["", "R$ " + fmt(mediaDiaria), `é a diária média (a mais comum é R$ ${fmt(E.valores_diaria[0][0])})`],
+].map(([c, b, s]) => `<div class="kpi ${c}"><b>${b}</b><span>${s}</span></div>`).join("");
+const lo = Math.floor(Math.min(P.ate, P.min) / 1e7) * 1e7, hi = Math.ceil(P.max / 1e7) * 1e7 + 1e7, px = v => 100 * (v - lo) / (hi - lo);
+document.getElementById("proj-leg").innerHTML = `Pago até ${MESES[P.meses - 1]}: <b>${mi(P.ate)}</b>. No ritmo de fevereiro a ${MESES[P.meses - 1]} (média de ${mi(P.media)} por mês), o ano deve fechar em <b>${mi(P.proj)}</b>, com 95% de chance entre ${mi(P.min)} e ${mi(P.max)}.`;
+document.getElementById("faixa-proj").innerHTML = `<div class="ja" style="width:${px(P.ate)}%" title="Já pago"></div><div class="int" style="left:${px(P.min)}%;width:${px(P.max) - px(P.min)}%"></div><div class="pt" style="left:${px(P.proj)}%"></div>`;
+document.getElementById("escala").innerHTML = [lo, (lo + hi) / 2, hi].map(v => `<span>${mi(v)}</span>`).join("");
+document.getElementById("probs").innerHTML = P.probabilidades.map(([v, p]) => `<div class="prob"><b>${p}%</b><span>de passar de ${mi(v)}</span></div>`).join("");
+
+/* 2. quem paga */
+let filtroPoder = "Todos", pagina = 0; const POR_PAG = 10;
+const top10 = D.pagadores.slice(0, 10).reduce((s, p) => s + p.pago, 0);
+document.getElementById("pareto").textContent = `${D.orgaos_pagadores} órgãos e fundos pagaram diárias. Os 10 maiores somam ${fmt(100 * top10 / D.pago)}% de tudo.`;
+document.getElementById("filtros-poder").innerHTML = ["Todos", ...D.poderes.map(p => p[0])].map(p => `<button class="chip ${p === "Todos" ? "on" : ""}" data-p="${p}">${p}</button>`).join("");
+document.querySelectorAll("#filtros-poder .chip").forEach(c => c.onclick = () => { filtroPoder = c.dataset.p; pagina = 0; document.querySelectorAll("#filtros-poder .chip").forEach(x => x.classList.toggle("on", x === c)); ranking(); });
+document.getElementById("busca").oninput = () => { pagina = 0; ranking(); };
+document.getElementById("tipo").onchange = () => { pagina = 0; ranking(); };
+function ranking() {
+  const q = semAc(document.getElementById("busca").value), campo = document.getElementById("tipo").value;
+  const lista = D.pagadores.filter(p => (filtroPoder === "Todos" || p.poder === filtroPoder) && (!q || semAc(p.sigla + " " + p.nome).includes(q)) && p[campo] > 0).sort((a, b) => b[campo] - a[campo]);
+  const max = lista[0]?.[campo] || 1, base = lista.reduce((s, p) => s + p[campo], 0), paginas = Math.max(1, Math.ceil(lista.length / POR_PAG));
+  pagina = Math.min(pagina, paginas - 1);
+  document.getElementById("ranking").innerHTML = lista.slice(pagina * POR_PAG, (pagina + 1) * POR_PAG).map((p, i) => `
+    <div class="linha"><div class="pos">${pagina * POR_PAG + i + 1}</div>
+    <div class="org"><b>${SIGLA(p.sigla)}</b><span title="${p.nome}">${p.nome}</span></div>
+    <div class="barra" style="width:${Math.max(2, 100 * p[campo] / max)}%">${campo === "pago" ? `<div class="c" style="flex:${p.civil}"></div><div class="m" style="flex:${p.militar}"></div>` : `<div class="${campo === "civil" ? "c" : "m"}" style="flex:1"></div>`}</div>
+    <div class="valor">${mi(p[campo])}<span>${fmt(100 * p[campo] / base, 1)}% · ${fmt(p.notas)} ${p.notas === 1 ? "nota" : "notas"}</span></div></div>`).join("") || `<p>Nenhum órgão.</p>`;
+  document.getElementById("pag").textContent = `Página ${pagina + 1} de ${paginas} · ${lista.length} órgãos`;
+  document.getElementById("ant").disabled = pagina === 0; document.getElementById("prox").disabled = pagina >= paginas - 1;
+}
+document.getElementById("ant").onclick = () => { pagina--; ranking(); };
+document.getElementById("prox").onclick = () => { pagina++; ranking(); };
+function orgaos() {
+  ranking();
+  g("g-treemap", { tooltip: { formatter: i => `<b>${i.name}</b><br>${mi(i.value)}<br>${fmt(100 * i.value / D.pago, 1)}% do Estado` },
+    series: [{ type: "treemap", roam: false, nodeClick: "zoomToNode", breadcrumb: { bottom: 0 }, top: 0, left: 0, right: 0, bottom: 30,
+      label: { formatter: i => `${i.name}\n${mi(i.value)}`, fontFamily: "Inter", fontWeight: 600, fontSize: 12 }, upperLabel: { show: true, height: 24, color: "#fff", fontWeight: 700 },
+      levels: [{ itemStyle: { gapWidth: 3, borderColor: "#fff" } }, { itemStyle: { gapWidth: 1, borderColor: "#fff" } }],
+      data: D.poderes.map(([poder, v]) => ({ name: poder, value: v, itemStyle: { color: COR[poder] },
+        children: D.pagadores.filter(p => p.poder === poder).map(p => ({ name: SIGLA(p.sigla), value: p.pago })) })) }] });
+}
+
+/* 3. mês a mês */
+function tempo() {
+  const M = D.contabilidade.mensal, vals = M.map(m => m.civil + m.militar), pico = M[vals.indexOf(Math.max(...vals))];
+  document.getElementById("est-tempo").innerHTML = [
+    [mi(P.media), "média por mês (fevereiro em diante)"], [MESES[pico.mes - 1] + " · " + mi(pico.civil + pico.militar), "mês de maior pagamento"],
+    [fmt(100 * P.dp / P.media) + "%", "de variação típica de um mês para outro (coeficiente de variação)"], [mi(P.proj), `projeção do ano (95%: ${mi(P.min)} a ${mi(P.max)})`]
+  ].map(([b, s]) => `<div><b>${b}</b><span>${s}</span></div>`).join("");
+  g("g-meses", { grid: { left: 60, right: 20, top: 40, bottom: 40 }, legend: { top: 0, textStyle: { fontFamily: "Inter" } },
+    tooltip: { trigger: "axis", valueFormatter: v => v == null ? "–" : mi(v) },
+    xAxis: { type: "category", data: MESES }, yAxis: { type: "value", axisLabel: { formatter: v => fmt(v / 1e6) + " mi" } },
+    series: [
+      { name: "Civis", type: "bar", stack: "p", data: MESES.map((_, i) => M[i]?.civil ?? null), itemStyle: { color: "#1351b4" } },
+      { name: "Militares", type: "bar", stack: "p", data: MESES.map((_, i) => M[i]?.militar ?? null), itemStyle: { color: "#c99a2e", borderRadius: [6, 6, 0, 0] } },
+      { name: "Projeção", type: "bar", stack: "p", data: MESES.map((_, i) => i < M.length ? null : P.media), itemStyle: { color: "rgba(19,81,180,.15)", borderColor: "#1351b4", borderType: "dashed", borderWidth: 1.5, borderRadius: [6, 6, 0, 0] } },
+      { name: "Portal (pelo início da viagem)", type: "line", data: D.portal.por_mes.map((v, i) => i < 11 ? v : null), smooth: true, symbolSize: 7, itemStyle: { color: "#c1121f" }, lineStyle: { width: 2.5 } },
+      { name: "Média", type: "line", data: MESES.map(() => P.media), symbol: "none", lineStyle: { type: "dotted", color: "#0b2545" } },
+    ] });
+}
+
+/* 4. viagens */
+function viagens() {
+  const totV = E.duracao.reduce((s, d) => s + d[1], 0);
+  document.getElementById("viagens-sub").textContent = `${fmt(totV)} deslocamentos de ${fmt(D.portal.pessoas)} servidores do Executivo, detalhados no Portal.`;
+  document.getElementById("est-viagens").innerHTML = [
+    ["R$ " + fmt(E.mediana_valor), "metade dos servidores recebeu até isso no ano (mediana)"],
+    ["R$ " + fmt(E.p90_valor), "é o limite dos 10% que mais receberam (percentil 90)"],
+    [fmt(E.mais_de_100_dias), "servidores somam mais de 100 diárias no ano"],
+    [fmt(E.fim_de_semana, 1) + "%", "das viagens começam no sábado ou no domingo"],
+  ].map(([b, s]) => `<div><b>${b}</b><span>${s}</span></div>`).join("");
+  const bar = (id, dados, destaque) => g(id, { grid: { left: 8, right: 8, top: 16, bottom: 8, containLabel: true }, tooltip: { trigger: "axis" },
+    xAxis: { type: "category", data: dados.map(d => d[0]), axisLabel: { interval: 0, fontSize: 11, rotate: dados.length > 4 ? 30 : 0 } }, yAxis: { type: "value", axisLabel: { formatter: v => fmt(v) } },
+    series: [{ type: "bar", data: dados.map(d => ({ value: d[1], itemStyle: { color: destaque && destaque(d) ? "#c99a2e" : "#1351b4", borderRadius: [6, 6, 0, 0] } })), label: { show: true, position: "top", formatter: p => fmt(p.value), fontSize: 11 } }] });
+  bar("g-duracao", E.duracao);
+  bar("g-semana", E.semana.map(([d, v]) => [d.slice(0, 3), v]), d => d[0] === "sáb" || d[0] === "dom");
+  bar("g-faixas", E.faixas_dias.map(f => [f.faixa, f.pessoas]), d => d[0] === "mais de 100" || d[0] === "60 a 100");
+  document.getElementById("lorenz-leg").textContent = `Os 10% que mais recebem ficam com ${fmt(E.top10)}% do valor (Gini ${fmt(E.gini, 2)})`;
+  g("g-lorenz", { grid: { left: 40, right: 14, top: 10, bottom: 34 }, tooltip: { trigger: "axis", formatter: p => `${fmt(p[p.length - 1].value[0])}% dos servidores (dos que menos recebem)<br>ficam com ${fmt(p[p.length - 1].value[1], 1)}% do valor` },
+    xAxis: { type: "value", max: 100, name: "% dos servidores", nameLocation: "middle", nameGap: 22, axisLabel: { formatter: "{value}%" } }, yAxis: { type: "value", max: 100, axisLabel: { formatter: "{value}%" } },
+    series: [{ type: "line", data: [[0, 0], [100, 100]], symbol: "none", lineStyle: { type: "dashed", color: "#9ca3af" } },
+      { type: "line", data: E.lorenz, smooth: true, symbol: "none", areaStyle: { color: "rgba(19,81,180,.12)" }, lineStyle: { color: "#1351b4", width: 3 } }] });
+}
+
+/* 5. tabela */
+const COLS = [["sigla", "Órgão", false], ["valor", "Valor", true], ["diarias", "Diárias", true], ["viagens", "Viagens", true], ["pessoas", "Servidores", true], ["por_pessoa", "R$ por servidor", true], ["dias_pessoa", "Diárias por servidor", true], ["prova", "Prova", false]];
+const linhasT = D.viajou.map(v => ({ ...v, por_pessoa: v.pessoas ? v.valor / v.pessoas : 0, dias_pessoa: v.pessoas ? v.diarias / v.pessoas : 0 }));
+let ord = "valor", asc = false, pag2 = 0;
+function tabela() {
+  document.getElementById("cab").innerHTML = COLS.map(([k, t, n]) => `<th class="${n ? "n" : ""} ${k === ord ? "ord" + (asc ? " asc" : "") : ""}" data-k="${k}">${t}</th>`).join("");
+  document.querySelectorAll("#cab th").forEach(th => th.onclick = () => { const k = th.dataset.k; if (k === "prova") return; asc = ord === k ? !asc : k === "sigla"; ord = k; pag2 = 0; tabela(); });
+  const q = semAc(document.getElementById("busca2").value);
+  const l = linhasT.filter(v => !q || semAc(v.sigla + " " + v.nome).includes(q)).sort((a, b) => (asc ? 1 : -1) * (typeof a[ord] === "string" ? a[ord].localeCompare(b[ord]) : a[ord] - b[ord]));
+  const paginas = Math.max(1, Math.ceil(l.length / 12)); pag2 = Math.min(pag2, paginas - 1);
+  const link = v => `${PORTAL}/diarias?Exercicio=${D.ano}&MesInicial=1&MesFinal=12&Orgao=${encodeURIComponent(v.codigo_portal)}`;
+  document.getElementById("corpo").innerHTML = l.slice(pag2 * 12, pag2 * 12 + 12).map(v => `<tr><td class="nome"><b>${v.sigla}</b> <span style="color:var(--suave)">${v.nome}</span></td><td class="n"><b>${mi(v.valor)}</b></td><td class="n">${fmt(v.diarias)}</td><td class="n">${fmt(v.viagens)}</td><td class="n">${fmt(v.pessoas)}</td><td class="n">R$ ${fmt(v.por_pessoa)}</td><td class="n">${fmt(v.dias_pessoa, 1)}</td><td><a href="${link(v)}" target="_blank" rel="noopener">ver no Portal</a></td></tr>`).join("");
+  document.getElementById("pag2").textContent = `Página ${pag2 + 1} de ${paginas} · ${l.length} órgãos`;
+  document.getElementById("ant2").disabled = pag2 === 0; document.getElementById("prox2").disabled = pag2 >= paginas - 1;
+}
+document.getElementById("busca2").oninput = () => { pag2 = 0; tabela(); };
+document.getElementById("ant2").onclick = () => { pag2--; tabela(); };
+document.getElementById("prox2").onclick = () => { pag2++; tabela(); };
+
+/* 6. achados */
+const pctPortal = 100 * D.portal.valor / D.executivo;
+const NOME_CURTO = { CBOMB: "Corpo de Bombeiros", PM: "Polícia Militar", DER: "DER", DETRAN: "Detran", SEJUS: "Sejus", PC: "Polícia Civil", SESDEC: "Sesdec", SEDUC: "Seduc" };
+const viagemEUA = E.fora_do_padrao.filter(f => !f.erro_de_digitacao), erros = E.fora_do_padrao.filter(f => f.erro_de_digitacao);
+const totalEUA = viagemEUA.reduce((s, f) => s + f.total, 0);
+const pagoDe = s => D.pagadores.find(p => p.sigla === s)?.pago || 0;
+const totViagens = E.duracao.reduce((s, d) => s + d[1], 0);
+const ACHADOS = [
+  ["vermelho", "Transparência", `O Portal detalha só ${fmt(pctPortal)}% das diárias do Executivo`, mi(D.executivo - D.portal.valor),
+    `foram pagos em ${D.ano} sem a viagem aparecer na consulta pública de diárias (de ${mi(D.executivo)} pagos, ${mi(D.portal.valor)} estão detalhados).`,
+    D.lacunas.slice(0, 5).map(l => `<li><b>${NOME_CURTO[l.sigla] || l.sigla}</b>: pagou ${mi(l.pago)}, detalha ${mi(l.detalhado)}</li>`).join("")],
+  ...(viagemEUA.length ? [["alerta", "Pede conferência", `Viagem da SEDUC a Brasília e Roswell (EUA): ${mi(totalEUA)} em diárias`, `até R$ ${fmt(viagemEUA[0].valor_diaria)} por dia`,
+    `${viagemEUA.length} servidores, de ${viagemEUA[0].periodo}, com ${fmt(viagemEUA[0].diarias, 1)} diárias cada. A diária publicada é dezenas de vezes a comum (R$ ${fmt(E.valores_diaria[0][0])}); pode ser erro de conversão de moeda. É o que o Portal publica.`,
+    viagemEUA.map(f => `<li>${f.cargo}: ${mi(f.total)} · <a href="${f.link}" target="_blank" rel="noopener">ver no Portal</a></li>`).join("")]] : []),
+  ["", "Concentração", `10% dos servidores ficam com ${fmt(E.top10)}% do valor`, `Gini ${fmt(E.gini, 2)}`,
+    `Metade dos servidores que viajaram recebeu até R$ ${fmt(E.mediana_valor)} no ano. A metade de baixo, somada, fica com ${fmt(E.metade_de_baixo)}% do valor; o 1% do topo, com ${fmt(E.top1)}%.`, ""],
+  ["alerta", "Dias fora", `${fmt(E.mais_de_100_dias)} servidores somam mais de 100 diárias no ano`, `${fmt(E.mais_de_60_dias)} com mais de 60`,
+    `A maioria viaja pouco (mediana de ${fmt(E.mediana_dias, 1)} diárias no ano). Mais de 100 diárias é tempo longe do posto de trabalho e pede olhar o motivo.`, ""],
+  ["", "Militares", `${fmt(100 * D.militar / D.pago)}% das diárias são de militares`, mi(D.militar),
+    `Polícia Militar e Bombeiros pagaram ${mi(pagoDe("PM") + pagoDe("CBOMB"))} em diárias, e só ${mi((D.lacunas.find(l => l.sigla === "PM")?.detalhado || 0) + (D.lacunas.find(l => l.sigla === "CBOMB")?.detalhado || 0))} aparecem detalhados no Portal.`, ""],
+  ["verde", "Projeção", `O Executivo deve fechar ${D.ano} em cerca de ${mi(P.proj)}`, `${P.probabilidades[1][1]}% de chance de passar de ${mi(P.probabilidades[1][0])}`,
+    `No ritmo de fevereiro a ${MESES[P.meses - 1]}, com 95% de chance entre ${mi(P.min)} e ${mi(P.max)}. Média de ${mi(P.media)} por mês.`, ""],
+  ["alerta", "Qualidade do dado", `${fmt(E.corrigidas)} registros com quantidade de diárias impossível`, "corrigidos no painel",
+    `Viagens de poucos dias com "1.101,50 diárias", período até 2029${erros.length ? ` e uma diária publicada de R$ ${fmt(erros[0].valor_diaria, 2)}` : ""}. O painel recalcula pelo valor pago.`, ""],
+  ["", "Calendário", `Segunda é o dia em que mais viagens começam`, `${fmt(100 * E.semana[0][1] / totViagens)}% das viagens`,
+    `${fmt(E.semana[0][1])} começam na segunda e ${fmt(E.semana[6][1])} no domingo, quase sempre para chegar ao destino no começo da semana. Sábado é o dia com menos (${fmt(E.semana[5][1])}).`, ""],
+  ["", "Valor da diária", `A diária mais comum é de R$ ${fmt(E.valores_diaria[0][0])}`, `${fmt(100 * E.valores_diaria[0][1] / totViagens)}% das viagens`,
+    `Depois vêm R$ ${fmt(E.valores_diaria[1][0])}, R$ ${fmt(E.valores_diaria[2][0])} e R$ ${fmt(E.valores_diaria[3][0])}. O valor muda com o cargo e o destino.`, ""],
+];
+document.getElementById("lista-achados").innerHTML = ACHADOS.map(([c, tag, h, grande, p, ul]) => `<div class="achado ${c}"><span class="tag">${tag}</span><h3>${h}</h3><div class="grande">${grande}</div><p>${p}</p>${ul ? `<ul>${ul}</ul>` : ""}</div>`).join("");
+
+/* 7. fontes */
+const C = D.contabilidade;
+document.getElementById("lista-fontes").innerHTML = [
+  `<b>Pago por órgão (o contador e "Quem paga"):</b> todas as notas de empenho de ${D.ano} dos elementos 3.3.90.14 (diárias civis) e 3.3.90.15 (diárias militares), consultadas mês a mês no <a href="${PORTAL}/despesa/despesa-estadual" target="_blank" rel="noopener">Portal da Transparência de Rondônia</a> (Despesas por empenho, filtro Elemento de Despesa), em ${coleta.toLocaleDateString("pt-BR")}. Vale o pago, que inclui os reforços das notas estimativas. O Poder vem da Unidade Gestora.`,
+  `<b>Mês a mês:</b> Matriz de Saldos Contábeis (MSC) do Estado no <a href="https://siconfi.tesouro.gov.br/siconfi/pages/public/consulta_msc/consulta_msc.jsf" target="_blank" rel="noopener">Siconfi, do Tesouro Nacional</a>, conta 6.2.2.1.3.04 (pago), Poder Executivo, até ${MESES[C.ate.mes - 1]}: ${mi(C.ate.civil + C.ate.militar)}. A contabilidade conta o mês do pagamento.`,
+  `<b>Viagens, servidores e órgão do servidor:</b> <a href="${PORTAL}/diarias?Exercicio=${D.ano}&MesInicial=1&MesFinal=12" target="_blank" rel="noopener">consulta de Diárias do Portal</a>, mês a mês, sem as linhas que a consulta repete. O Portal conta o mês de início da viagem. Nenhum nome de servidor aparece aqui.`,
+  `<b>Correções:</b> quando a quantidade de diárias não cabe no período da viagem, vale o valor pago dividido pelo valor da diária (${fmt(E.corrigidas)} registros).`,
+  `<b>Projeção e probabilidade:</b> média e desvio-padrão dos meses de fevereiro a ${MESES[P.meses - 1]} (janeiro é atípico), somados aos meses que faltam; intervalo de 95% e probabilidades pela distribuição normal. É estatística, não previsão oficial.`,
+  `<b>Desigualdade:</b> curva de Lorenz e índice de Gini do valor recebido por servidor no ano (0 = todos iguais; 1 = um só recebe tudo).`,
+  `<b>O contador:</b> parte do valor conferido na coleta e avança no ritmo médio do ano (pago ÷ segundos desde 1º de janeiro).`,
+].map(t => `<li>${t}</li>`).join("");
+
+/* abas */
+const desenhar = { agora, orgaos, tempo, viagens, tabela, achados: () => {}, fontes: () => {} };
+function abrir(id) {
+  document.querySelectorAll("#abas button").forEach(b => b.classList.toggle("on", b.dataset.aba === id));
+  document.querySelectorAll(".aba").forEach(s => s.classList.toggle("on", s.id === id));
+  history.replaceState(null, "", "#" + id); desenhar[id](); Object.values(graficos).forEach(c => c.resize());
+}
+document.querySelectorAll("#abas button").forEach(b => b.onclick = () => abrir(b.dataset.aba));
+agora();
+const inicial = location.hash.slice(1); if (desenhar[inicial]) abrir(inicial);
+</script>
+</body>
+</html>

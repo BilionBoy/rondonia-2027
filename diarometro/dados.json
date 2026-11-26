@@ -1,0 +1,1666 @@
+{
+ "ano": 2026,
+ "coletado_em": "2026-11-26 11:36",
+ "pago": 223986384.92000005,
+ "empenhado": 129610021.04000002,
+ "civil": 164023810.47000003,
+ "militar": 59962574.45,
+ "executivo": 180970678.59,
+ "outros_poderes": 43015706.33000004,
+ "poderes": [
+  [
+   "Executivo",
+   180970678.59
+  ],
+  [
+   "Assembleia Legislativa",
+   18155400.0
+  ],
+  [
+   "Tribunal de Justiça",
+   12799764.230000002
+  ],
+  [
+   "Ministério Público",
+   6357871.549999999
+  ],
+  [
+   "Tribunal de Contas",
+   4091159.0500000184
+  ],
+  [
+   "Defensoria Pública",
+   1611511.5
+  ]
+ ],
+ "orgaos_pagadores": 68,
+ "pagadores": [
+  {
+   "sigla": "DER",
+   "pago": 24151285.28,
+   "empenhado": 10443274.0,
+   "notas": 12,
+   "civil": 24151285.28,
+   "militar": 0.0,
+   "poder": "Executivo",
+   "codigo": "110025",
+   "nome": "Departamento Estadual de Estradas de Rodagem e Transportes"
+  },
+  {
+   "sigla": "PM",
+   "pago": 23921184.110000007,
+   "empenhado": 10676861.75,
+   "notas": 36,
+   "civil": 52609.1,
+   "militar": 23868575.010000005,
+   "poder": "Executivo",
+   "codigo": "150005",
+   "nome": "Polícia Militar"
+  },
+  {
+   "sigla": "ALE",
+   "pago": 18155400.0,
+   "empenhado": 10200000.0,
+   "notas": 16,
+   "civil": 18155400.0,
+   "militar": 0.0,
+   "poder": "Assembleia Legislativa",
+   "codigo": "010001",
+   "nome": "Assembleia Legislativa do Estado de Rondônia"
+  },
+  {
+   "sigla": "SEDUC",
+   "pago": 16426054.050000027,
+   "empenhado": 11892304.400000002,
+   "notas": 433,
+   "civil": 16075580.260000028,
+   "militar": 350473.79,
+   "poder": "Executivo",
+   "codigo": "160001",
+   "nome": "Secretaria de Estado da Educação"
+  },
+  {
+   "sigla": "CBOMB",
+   "pago": 15204080.2,
+   "empenhado": 16004551.879999999,
+   "notas": 23,
+   "civil": 472243.0,
+   "militar": 14731837.2,
+   "poder": "Executivo",
+   "codigo": "150004",
+   "nome": "Corpo de Bombeiros Militar"
+  },
+  {
+   "sigla": "FUJU",
+   "pago": 12799764.230000002,
+   "empenhado": 7426131.670000001,
+   "notas": 50,
+   "civil": 9693865.59,
+   "militar": 3105898.6399999997,
+   "poder": "Tribunal de Justiça",
+   "codigo": "030011",
+   "nome": "Fundo de Aperfeiçoamento dos Serviços Judiciários"
+  },
+  {
+   "sigla": "SEDAM",
+   "pago": 11049608.379999995,
+   "empenhado": 3210585.7300000014,
+   "notas": 670,
+   "civil": 3167590.679999995,
+   "militar": 7882017.7,
+   "poder": "Executivo",
+   "codigo": "180001",
+   "nome": "Secretaria de Estado de Desenvolvimento Ambiental"
+  },
+  {
+   "sigla": "FEPRAM",
+   "pago": 10162773.909999989,
+   "empenhado": 4336285.800000001,
+   "notas": 893,
+   "civil": 5595355.609999988,
+   "militar": 4567418.3,
+   "poder": "Executivo",
+   "codigo": "180011",
+   "nome": "Fundo Especial de Proteção Ambiental"
+  },
+  {
+   "sigla": "SEJUS",
+   "pago": 10024732.000000002,
+   "empenhado": 1355922.0699999998,
+   "notas": 13,
+   "civil": 10024732.000000002,
+   "militar": 0.0,
+   "poder": "Executivo",
+   "codigo": "210001",
+   "nome": "Secretaria de Estado de Justiça"
+  },
+  {
+   "sigla": "FITHA",
+   "pago": 7969594.5,
+   "empenhado": 2000000.0,
+   "notas": 1,
+   "civil": 7969594.5,
+   "militar": 0.0,
+   "poder": "Executivo",
+   "codigo": "140011",
+   "nome": "Fundo de Infraestrutura, Transporte e Habitação"
+  },
+  {
+   "sigla": "DETRAN",
+   "pago": 7443327.0,
+   "empenhado": 4831000.0,
+   "notas": 12,
+   "civil": 7443327.0,
+   "militar": 0.0,
+   "poder": "Executivo",
+   "codigo": "150020",
+   "nome": "Departamento Estadual de Trânsito"
+  },
+  {
+   "sigla": "FES",
+   "pago": 4865305.499999999,
+   "empenhado": 2389019.36,
+   "notas": 40,
+   "civil": 4865305.499999999,
+   "militar": 0.0,
+   "poder": "Executivo",
+   "codigo": "170012",
+   "nome": "Fundo Estadual de Saúde"
+  },
+  {
+   "sigla": "AGEVISA",
+   "pago": 4776669.8,
+   "empenhado": 2540939.8200000003,
+   "notas": 36,
+   "civil": 4776669.8,
+   "militar": 0.0,
+   "poder": "Executivo",
+   "codigo": "170034",
+   "nome": "Agência Estadual de Vigilância e Saúde"
+  },
+  {
+   "sigla": "TCE",
+   "pago": 4091159.0500000184,
+   "empenhado": 4593188.900000016,
+   "notas": 1122,
+   "civil": 4091159.0500000184,
+   "militar": 0.0,
+   "poder": "Tribunal de Contas",
+   "codigo": "020001",
+   "nome": "Tribunal de Contas do Estado de Rondônia"
+  },
+  {
+   "sigla": "SUGESP",
+   "pago": 3800985.9099999997,
+   "empenhado": 350000.0,
+   "notas": 7,
+   "civil": 1843793.1,
+   "militar": 1957192.81,
+   "poder": "Executivo",
+   "codigo": "110009",
+   "nome": "Superintendência de Gestão dos Gastos Públicos Administrativos"
+  },
+  {
+   "sigla": "SEAS",
+   "pago": 3349605.9,
+   "empenhado": 902667.0,
+   "notas": 18,
+   "civil": 3349605.9,
+   "militar": 0.0,
+   "poder": "Executivo",
+   "codigo": "230001",
+   "nome": "Secretaria de Estado da Mulher, da Familia, da Assistência e do Desenvolvimento Social"
+  },
+  {
+   "sigla": "FUNDIMPER",
+   "pago": 3314980.9299999997,
+   "empenhado": 735439.69,
+   "notas": 19,
+   "civil": 3267749.7099999995,
+   "militar": 47231.22,
+   "poder": "Ministério Público",
+   "codigo": "290012",
+   "nome": "Fundo de Desenvolvimento Institucional do Ministério Público de Rondônia"
+  },
+  {
+   "sigla": "MP",
+   "pago": 3042890.619999999,
+   "empenhado": 321289.0200000001,
+   "notas": 28,
+   "civil": 2777646.519999999,
+   "militar": 265244.10000000003,
+   "poder": "Ministério Público",
+   "codigo": "290001",
+   "nome": "Ministério Público do Estado de Rondônia"
+  },
+  {
+   "sigla": "Idaron",
+   "pago": 2996621.6999999983,
+   "empenhado": 3085405.999999998,
+   "notas": 2746,
+   "civil": 2914964.6999999983,
+   "militar": 81657.0,
+   "poder": "Executivo",
+   "codigo": "190023",
+   "nome": "Agência de Defesa Sanitária Agrossilvipastoril do Estado de Rondônia"
+  },
+  {
+   "sigla": "SEPAT",
+   "pago": 2774344.9000000004,
+   "empenhado": 896268.7,
+   "notas": 37,
+   "civil": 2774344.9000000004,
+   "militar": 0.0,
+   "poder": "Executivo",
+   "codigo": "310001",
+   "nome": "Secretaria de Estado de Patrimônio e Regularização Fundiária"
+  },
+  {
+   "sigla": "PC",
+   "pago": 2734167.5999999978,
+   "empenhado": 1767190.400000001,
+   "notas": 59,
+   "civil": 2734167.5999999978,
+   "militar": 0.0,
+   "poder": "Executivo",
+   "codigo": "150003",
+   "nome": "Polícia Civil"
+  },
+  {
+   "sigla": "SESDEC",
+   "pago": 2672739.78,
+   "empenhado": 4328905.56,
+   "notas": 33,
+   "civil": 1101447.82,
+   "militar": 1571291.9600000004,
+   "poder": "Executivo",
+   "codigo": "150001",
+   "nome": "Secretaria de Estado de Seguranca, Defesa e Cidadania"
+  },
+  {
+   "sigla": "SEJUCEL",
+   "pago": 2437939.590000001,
+   "empenhado": 1863937.2200000018,
+   "notas": 598,
+   "civil": 2373909.2000000007,
+   "militar": 64030.39,
+   "poder": "Executivo",
+   "codigo": "320001",
+   "nome": "Secretaria de Estado da Juventude, Cultura, Esporte e Lazer"
+  },
+  {
+   "sigla": "SEAGRI",
+   "pago": 1972273.4100000004,
+   "empenhado": 2384539.33,
+   "notas": 61,
+   "civil": 1972273.4100000004,
+   "militar": 0.0,
+   "poder": "Executivo",
+   "codigo": "190001",
+   "nome": "Secretaria de Estado da Agricultura"
+  },
+  {
+   "sigla": "FHEMERON",
+   "pago": 1947429.2,
+   "empenhado": 1958448.0000000002,
+   "notas": 1536,
+   "civil": 1947429.2,
+   "militar": 0.0,
+   "poder": "Executivo",
+   "codigo": "170032",
+   "nome": "Fundação de Hematologia e Hemoterapia do Estado de Rondônia"
+  },
+  {
+   "sigla": "EMATER",
+   "pago": 1405990.6,
+   "empenhado": 1455898.6,
+   "notas": 1058,
+   "civil": 1405990.6,
+   "militar": 0.0,
+   "poder": "Executivo",
+   "codigo": "190025",
+   "nome": "Entidade Autárquica de Assistência Técnica e Extensão Rural do Estado de Rondônia"
+  },
+  {
+   "sigla": "FUNESBOM",
+   "pago": 1360881.55,
+   "empenhado": 3210723.48,
+   "notas": 16,
+   "civil": 125280.6,
+   "militar": 1235600.9500000002,
+   "poder": "Executivo",
+   "codigo": "150014",
+   "nome": "Fundo Especial do Corpo de Bombeiros Militar do Estado de Rondônia"
+  },
+  {
+   "sigla": "FUNDEP",
+   "pago": 1296259.5,
+   "empenhado": 1365483.5,
+   "notas": 888,
+   "civil": 1296259.5,
+   "militar": 0.0,
+   "poder": "Defensoria Pública",
+   "codigo": "300011",
+   "nome": "Fundo Especial da Defensoria Pública do Estado de Rondônia"
+  },
+  {
+   "sigla": "Iperon",
+   "pago": 1275025.900000004,
+   "empenhado": 1303226.0000000042,
+   "notas": 359,
+   "civil": 1275025.900000004,
+   "militar": 0.0,
+   "poder": "Executivo",
+   "codigo": "140023",
+   "nome": "Instituto de Previdência dos Servidores Públicos do Estado de Rondônia"
+  },
+  {
+   "sigla": "FIDER",
+   "pago": 1117349.9000000015,
+   "empenhado": 1127211.7000000016,
+   "notas": 458,
+   "civil": 1117349.9000000015,
+   "militar": 0.0,
+   "poder": "Executivo",
+   "codigo": "110013",
+   "nome": "Fundo de Investimento e Desenvolvimento Industrial do Estado de Rondônia"
+  },
+  {
+   "sigla": "CAERD",
+   "pago": 1108203.07,
+   "empenhado": 878551.98,
+   "notas": 9,
+   "civil": 1108203.07,
+   "militar": 0.0,
+   "poder": "Executivo",
+   "codigo": "110050",
+   "nome": "Companhia de Águas e Esgoto de Rondônia"
+  },
+  {
+   "sigla": "SEOSP",
+   "pago": 1107534.0,
+   "empenhado": 700000.0,
+   "notas": 2,
+   "civil": 1107534.0,
+   "militar": 0.0,
+   "poder": "Executivo",
+   "codigo": "270001",
+   "nome": "Secretaria de Estado de Obras e Serviços Públicos"
+  },
+  {
+   "sigla": "FEAS",
+   "pago": 1072858.4000000004,
+   "empenhado": 481398.8,
+   "notas": 29,
+   "civil": 1072858.4000000004,
+   "militar": 0.0,
+   "poder": "Executivo",
+   "codigo": "230012",
+   "nome": "Fundo Estadual de Assistência Social"
+  },
+  {
+   "sigla": "SETUR",
+   "pago": 917343.71,
+   "empenhado": 140086.51,
+   "notas": 3,
+   "civil": 917343.71,
+   "militar": 0.0,
+   "poder": "Executivo",
+   "codigo": "110004",
+   "nome": "Superintendência Estadual de Turismo"
+  },
+  {
+   "sigla": "FEASE",
+   "pago": 889729.7000000001,
+   "empenhado": 342005.0,
+   "notas": 7,
+   "civil": 889729.7000000001,
+   "militar": 0.0,
+   "poder": "Executivo",
+   "codigo": "230030",
+   "nome": "Fundação Estadual de Atendimento Socioeducativo do Estado de Rondônia - Fease"
+  },
+  {
+   "sigla": "IDEP",
+   "pago": 825855.1500000007,
+   "empenhado": 891138.850000001,
+   "notas": 460,
+   "civil": 825855.1500000007,
+   "militar": 0.0,
+   "poder": "Executivo",
+   "codigo": "160020",
+   "nome": "Instituto Estadual de Desenvolvimento da Educação Profissional"
+  },
+  {
+   "sigla": "IPEM",
+   "pago": 711609.6,
+   "empenhado": 71400.0,
+   "notas": 5,
+   "civil": 711609.6,
+   "militar": 0.0,
+   "poder": "Executivo",
+   "codigo": "110023",
+   "nome": "Instituto de Pesos e Medidas do Estado de Rondônia"
+  },
+  {
+   "sigla": "SEFIN",
+   "pago": 706196.7,
+   "empenhado": 577080.4,
+   "notas": 9,
+   "civil": 706196.7,
+   "militar": 0.0,
+   "poder": "Executivo",
+   "codigo": "140001",
+   "nome": "Secretaria de Estado de Finanças"
+  },
+  {
+   "sigla": "SEGEP",
+   "pago": 682484.1499999999,
+   "empenhado": 152116.6,
+   "notas": 4,
+   "civil": 682484.1499999999,
+   "militar": 0.0,
+   "poder": "Executivo",
+   "codigo": "130006",
+   "nome": "Superintendência Estadual de Gestão de Pessoas"
+  },
+  {
+   "sigla": "IESPRO",
+   "pago": 654076.0800000002,
+   "empenhado": 718424.3800000005,
+   "notas": 99,
+   "civil": 654076.0800000002,
+   "militar": 0.0,
+   "poder": "Executivo",
+   "codigo": "170033",
+   "nome": "Instituto Estadual de Educação em Saúde Pública de Rondônia"
+  },
+  {
+   "sigla": "AGERO",
+   "pago": 601920.9,
+   "empenhado": 170000.0,
+   "notas": 4,
+   "civil": 601920.9,
+   "militar": 0.0,
+   "poder": "Executivo",
+   "codigo": "110026",
+   "nome": "Agência de Regulação de Serviços Públicos Delegados do Estado de Rondônia"
+  },
+  {
+   "sigla": "SEPOG",
+   "pago": 526393.4299999995,
+   "empenhado": 526393.4299999995,
+   "notas": 119,
+   "civil": 499957.42999999947,
+   "militar": 26436.0,
+   "poder": "Executivo",
+   "codigo": "130001",
+   "nome": "Secretaria de Estado do Planejamento, Orçamento e Gestão"
+  },
+  {
+   "sigla": "SEDEC",
+   "pago": 501893.1899999996,
+   "empenhado": 555471.1899999997,
+   "notas": 172,
+   "civil": 447425.28999999963,
+   "militar": 54467.90000000001,
+   "poder": "Executivo",
+   "codigo": "110006",
+   "nome": "Secretaria de Estado do Desenvolvimento Econômico"
+  },
+  {
+   "sigla": "POLITEC",
+   "pago": 498720.5,
+   "empenhado": 50503.66000000001,
+   "notas": 5,
+   "civil": 486483.0,
+   "militar": 12237.5,
+   "poder": "Executivo",
+   "codigo": "150006",
+   "nome": "Superintendência de Polícia Técnico-Científica"
+  },
+  {
+   "sigla": "SI",
+   "pago": 423839.19999999995,
+   "empenhado": 441240.69999999995,
+   "notas": 187,
+   "civil": 421169.19999999995,
+   "militar": 2670.0,
+   "poder": "Executivo",
+   "codigo": "230002",
+   "nome": "Superintendência Estadual do Indígena"
+  },
+  {
+   "sigla": "FUNCER",
+   "pago": 399083.8999999998,
+   "empenhado": 415059.3999999998,
+   "notas": 216,
+   "civil": 399083.8999999998,
+   "militar": 0.0,
+   "poder": "Executivo",
+   "codigo": "160031",
+   "nome": "Fundação Cultural do Estado de Rondônia"
+  },
+  {
+   "sigla": "FUNDAT",
+   "pago": 364132.0,
+   "empenhado": 56852.35,
+   "notas": 2,
+   "civil": 364132.0,
+   "militar": 0.0,
+   "poder": "Executivo",
+   "codigo": "140012",
+   "nome": "Fundo de Desenvolvimento e Aperfeiçoamento da Administração Tributária"
+  },
+  {
+   "sigla": "JUCER",
+   "pago": 359319.99999999977,
+   "empenhado": 371745.2999999997,
+   "notas": 143,
+   "civil": 359319.99999999977,
+   "militar": 0.0,
+   "poder": "Executivo",
+   "codigo": "110022",
+   "nome": "Junta Comercial do Estado de Rondônia"
+  },
+  {
+   "sigla": "FERHRO",
+   "pago": 343491.39999999997,
+   "empenhado": 325447.0,
+   "notas": 110,
+   "civil": 343491.39999999997,
+   "militar": 0.0,
+   "poder": "Executivo",
+   "codigo": "180012",
+   "nome": "Fundo Estadual de Recursos Hídricos"
+  },
+  {
+   "sigla": "DPE",
+   "pago": 315252.0,
+   "empenhado": 328586.5,
+   "notas": 377,
+   "civil": 315252.0,
+   "militar": 0.0,
+   "poder": "Defensoria Pública",
+   "codigo": "300001",
+   "nome": "Defensoria Pública do Estado de Rondônia"
+  },
+  {
+   "sigla": "FUNESP",
+   "pago": 298048.22,
+   "empenhado": 512043.31999999995,
+   "notas": 32,
+   "civil": 159754.24,
+   "militar": 138293.97999999998,
+   "poder": "Executivo",
+   "codigo": "150017",
+   "nome": "Fundo Estadual de Segurança Pública"
+  },
+  {
+   "sigla": "CGE",
+   "pago": 288548.89999999985,
+   "empenhado": 288548.89999999985,
+   "notas": 92,
+   "civil": 288548.89999999985,
+   "militar": 0.0,
+   "poder": "Executivo",
+   "codigo": "110005",
+   "nome": "Controladoria Geral do Estado"
+  },
+  {
+   "sigla": "PGE",
+   "pago": 284245.06999999995,
+   "empenhado": 296731.7699999999,
+   "notas": 46,
+   "civil": 284245.06999999995,
+   "militar": 0.0,
+   "poder": "Executivo",
+   "codigo": "110003",
+   "nome": "Procuradoria Geral do Estado"
+  },
+  {
+   "sigla": "FRFUR",
+   "pago": 268335.0,
+   "empenhado": 204482.5,
+   "notas": 5,
+   "civil": 268335.0,
+   "militar": 0.0,
+   "poder": "Executivo",
+   "codigo": "310010",
+   "nome": "Fundo Especial de Regularização Fundiária Urbana e Rural do Estado de Rondônia"
+  },
+  {
+   "sigla": "SUPEL",
+   "pago": 245534.39999999997,
+   "empenhado": 203968.29999999996,
+   "notas": 38,
+   "civil": 245534.39999999997,
+   "militar": 0.0,
+   "poder": "Executivo",
+   "codigo": "110008",
+   "nome": "Superintendência Estadual de Compras e Licitações"
+  },
+  {
+   "sigla": "SETIC",
+   "pago": 171915.91000000003,
+   "empenhado": 173829.41000000003,
+   "notas": 45,
+   "civil": 171915.91000000003,
+   "militar": 0.0,
+   "poder": "Executivo",
+   "codigo": "110007",
+   "nome": "Superintendência Estadual de Tecnologia da Informação e Comunicação"
+  },
+  {
+   "sigla": "FUPEN",
+   "pago": 156521.50000000003,
+   "empenhado": 156521.50000000003,
+   "notas": 18,
+   "civil": 156521.50000000003,
+   "militar": 0.0,
+   "poder": "Executivo",
+   "codigo": "210011",
+   "nome": "Fundo Penitenciário do Estado de Rondônia"
+  },
+  {
+   "sigla": "FUNEDCA",
+   "pago": 135584.4,
+   "empenhado": 75650.53,
+   "notas": 5,
+   "civil": 135584.4,
+   "militar": 0.0,
+   "poder": "Executivo",
+   "codigo": "230013",
+   "nome": "Fundo Estadual dos Direitos da Criança e do Adolescente"
+  },
+  {
+   "sigla": "FEDEC",
+   "pago": 103195.5,
+   "empenhado": 108001.5,
+   "notas": 46,
+   "civil": 103195.5,
+   "militar": 0.0,
+   "poder": "Executivo",
+   "codigo": "320013",
+   "nome": "Fundo Estadual de Desenvolvimento da Cultura"
+  },
+  {
+   "sigla": "FESA",
+   "pago": 83838.0,
+   "empenhado": 84283.0,
+   "notas": 36,
+   "civil": 83838.0,
+   "militar": 0.0,
+   "poder": "Executivo",
+   "codigo": "190014",
+   "nome": "Fundo Estadual de Sanidade Animal"
+  },
+  {
+   "sigla": "FESPREN",
+   "pago": 77388.5,
+   "empenhado": 77388.5,
+   "notas": 27,
+   "civil": 77388.5,
+   "militar": 0.0,
+   "poder": "Executivo",
+   "codigo": "170010",
+   "nome": "Fundo Estadual de Prevencao, Fiscalização e Repressão de Entorpecentes"
+  },
+  {
+   "sigla": "Fapero",
+   "pago": 72780.7,
+   "empenhado": 86000.0,
+   "notas": 5,
+   "civil": 72780.7,
+   "militar": 0.0,
+   "poder": "Executivo",
+   "codigo": "110033",
+   "nome": "Fundação Rondônia de Amparo ao Desenvolvimento das Ações Científicas e Tecnológicas e a Pesquisa do Estado de Ro"
+  },
+  {
+   "sigla": "COGES",
+   "pago": 60220.64,
+   "empenhado": 60220.64,
+   "notas": 10,
+   "civil": 60220.64,
+   "militar": 0.0,
+   "poder": "Executivo",
+   "codigo": "110020",
+   "nome": "Contabilidade Geral do Estado"
+  },
+  {
+   "sigla": "FEDIPI",
+   "pago": 53009.6,
+   "empenhado": 41308.34,
+   "notas": 2,
+   "civil": 53009.6,
+   "militar": 0.0,
+   "poder": "Executivo",
+   "codigo": "230015",
+   "nome": "Fundo Estadual dos Direitos da Pessoa Idosa"
+  },
+  {
+   "sigla": "FUNEDM",
+   "pago": 49983.6,
+   "empenhado": 22000.0,
+   "notas": 2,
+   "civil": 49983.6,
+   "militar": 0.0,
+   "poder": "Executivo",
+   "codigo": "230016",
+   "nome": "Fundo Estadual dos Direitos da Mulher"
+  },
+  {
+   "sigla": "FUNRESPOL",
+   "pago": 44277.5,
+   "empenhado": 18023.0,
+   "notas": 1,
+   "civil": 44277.5,
+   "militar": 0.0,
+   "poder": "Executivo",
+   "codigo": "150011",
+   "nome": "Fundo Especial de Reequipamento Policial"
+  },
+  {
+   "sigla": "FUNDEC",
+   "pago": 25721.0,
+   "empenhado": 25721.0,
+   "notas": 12,
+   "civil": 25721.0,
+   "militar": 0.0,
+   "poder": "Executivo",
+   "codigo": "110016",
+   "nome": "Fundo Estadual de Defesa do Consumidor"
+  },
+  {
+   "sigla": "SOPH",
+   "pago": 16874.399999999998,
+   "empenhado": 25097.199999999997,
+   "notas": 6,
+   "civil": 16874.399999999998,
+   "militar": 0.0,
+   "poder": "Executivo",
+   "codigo": "110051",
+   "nome": "Sociedade de Portos e Hidrovias do Estado de Rondônia"
+  }
+ ],
+ "contabilidade": {
+  "mensal": [
+   {
+    "mes": 1,
+    "civil": 652569.9000000001,
+    "militar": 139706.05
+   },
+   {
+    "mes": 2,
+    "civil": 6238904.509999999,
+    "militar": 2074056.3
+   },
+   {
+    "mes": 3,
+    "civil": 10555204.310000002,
+    "militar": 3607197.94
+   },
+   {
+    "mes": 4,
+    "civil": 10584198.989999998,
+    "militar": 4833780.420000001
+   },
+   {
+    "mes": 5,
+    "civil": 15787097.319999993,
+    "militar": 4842265.229999997
+   },
+   {
+    "mes": 6,
+    "civil": 13282187.879999995,
+    "militar": 6131982.359999999
+   },
+   {
+    "mes": 7,
+    "civil": 13619962.219999976,
+    "militar": 6970690.339999996
+   },
+   {
+    "mes": 8,
+    "civil": 13627283.200000033,
+    "militar": 5302266.620000012
+   },
+   {
+    "mes": 9,
+    "civil": 14057125.659999996,
+    "militar": 7569810.839999996
+   },
+   {
+    "mes": 10,
+    "civil": 13077593.899999976,
+    "militar": 8364457.439999998
+   }
+  ],
+  "ate": {
+   "mes": 10,
+   "civil": 111482127.88999997,
+   "militar": 49836213.54
+  },
+  "coletado_em": "2026-11-26 11:35"
+ },
+ "portal": {
+  "valor": 81571251.88999997,
+  "diarias": 168875.0,
+  "viagens": 15388,
+  "pessoas": 14394,
+  "orgaos": 50,
+  "por_mes": [
+   1063229.5000000019,
+   4555953.089999985,
+   8079252.989999958,
+   7237477.529999971,
+   10577540.770000074,
+   8459649.389999952,
+   7015058.510000001,
+   9721831.84,
+   8104425.13,
+   7140792.129999999,
+   9307211.010000005,
+   308830.0
+  ],
+  "coletado_em": "2026-11-26 11:33"
+ },
+ "viajou": [
+  {
+   "sigla": "SEDUC",
+   "nome": "Secretaria de Estado da Educação",
+   "valor": 17379883.459999986,
+   "diarias": 40253.5,
+   "viagens": 3476,
+   "pessoas": 3252,
+   "codigo_portal": "SEDUC"
+  },
+  {
+   "sigla": "SEDAM",
+   "nome": "Secretaria de Estado do Desenvolvimento Ambiental",
+   "valor": 9630353.589999994,
+   "diarias": 22862.5,
+   "viagens": 1337,
+   "pessoas": 835,
+   "codigo_portal": "SEDAM"
+  },
+  {
+   "sigla": "SEJUS",
+   "nome": "Secretaria de Estado da Justiça",
+   "valor": 8230430.599999991,
+   "diarias": 12775.5,
+   "viagens": 1219,
+   "pessoas": 1643,
+   "codigo_portal": "SEJUS"
+  },
+  {
+   "sigla": "SESAU",
+   "nome": "Secretaria de Estado da Saúde",
+   "valor": 5155621.8999999985,
+   "diarias": 10878.0,
+   "viagens": 1778,
+   "pessoas": 1257,
+   "codigo_portal": "SESAU"
+  },
+  {
+   "sigla": "AGEVISA",
+   "nome": "Agência Estadual de Vigilância em Saúde de Rondônia",
+   "valor": 4733840.730000001,
+   "diarias": 10328.0,
+   "viagens": 610,
+   "pessoas": 511,
+   "codigo_portal": "AGEVISA"
+  },
+  {
+   "sigla": "SEAS",
+   "nome": "Secretaria de Estado da Assistência e do Desenvolvimento Social",
+   "valor": 3784541.250000001,
+   "diarias": 8189.0,
+   "viagens": 891,
+   "pessoas": 785,
+   "codigo_portal": "SEAS"
+  },
+  {
+   "sigla": "SEPAT",
+   "nome": "Secretaria de Estado de Patrimônio e Regularização Fundiária",
+   "valor": 2969977.200000001,
+   "diarias": 5702.0,
+   "viagens": 253,
+   "pessoas": 311,
+   "codigo_portal": "SEPAT"
+  },
+  {
+   "sigla": "SEJUCEL",
+   "nome": "Secretaria de Estado da Juventude, Cultura, Esporte e Lazer",
+   "valor": 2310919.4100000006,
+   "diarias": 9024.5,
+   "viagens": 533,
+   "pessoas": 944,
+   "codigo_portal": "SEJUCEL"
+  },
+  {
+   "sigla": "CBM",
+   "nome": "Corpo de Bombeiros Militar",
+   "valor": 2117222.7100000023,
+   "diarias": 2387.5,
+   "viagens": 186,
+   "pessoas": 223,
+   "codigo_portal": "CBM"
+  },
+  {
+   "sigla": "IDARON",
+   "nome": "Agência de Defesa Sanitária Agrosilvopastoril do Estado de Rondônia",
+   "valor": 2085328.5500000003,
+   "diarias": 4549.0,
+   "viagens": 837,
+   "pessoas": 627,
+   "codigo_portal": "IDARON"
+  },
+  {
+   "sigla": "PM",
+   "nome": "Polícia Militar",
+   "valor": 1995946.1899999995,
+   "diarias": 2575.5,
+   "viagens": 190,
+   "pessoas": 227,
+   "codigo_portal": "PM"
+  },
+  {
+   "sigla": "FHEMERON",
+   "nome": "Fundação de Hematologia e Hemoterapia de Rondônia",
+   "valor": 1603238.9,
+   "diarias": 3841.0,
+   "viagens": 213,
+   "pessoas": 355,
+   "codigo_portal": "FHEMERON"
+  },
+  {
+   "sigla": "SEOSP",
+   "nome": "Secretaria de Estado de Obras e Serviços Públicos",
+   "valor": 1538127.6999999997,
+   "diarias": 3007.0,
+   "viagens": 258,
+   "pessoas": 237,
+   "codigo_portal": "SEOSP"
+  },
+  {
+   "sigla": "SEDEC",
+   "nome": "Secretaria de Estado do Desenvolvimento Econômico",
+   "valor": 1500896.5600000005,
+   "diarias": 2739.0,
+   "viagens": 239,
+   "pessoas": 238,
+   "codigo_portal": "SEDEC"
+  },
+  {
+   "sigla": "SEAGRI",
+   "nome": "Secretaria de Estado da Agricultura",
+   "valor": 1335494.61,
+   "diarias": 2674.0,
+   "viagens": 158,
+   "pessoas": 146,
+   "codigo_portal": "SEAGRI"
+  },
+  {
+   "sigla": "IPERON",
+   "nome": "Instituto de Previdência dos Servidores Públicos do Estado de Rondônia",
+   "valor": 1223661.200000001,
+   "diarias": 1451.0,
+   "viagens": 113,
+   "pessoas": 139,
+   "codigo_portal": "IPERON"
+  },
+  {
+   "sigla": "SEFIN",
+   "nome": "Secretaria de Estado de Finanças",
+   "valor": 1072617.6,
+   "diarias": 1448.5,
+   "viagens": 299,
+   "pessoas": 248,
+   "codigo_portal": "SEFIN"
+  },
+  {
+   "sigla": "EMATER",
+   "nome": "Entidade Autárquica de Assistência Técnica e Extensão Rural do Estado de Rondônia",
+   "valor": 1012440.1,
+   "diarias": 4662.0,
+   "viagens": 701,
+   "pessoas": 656,
+   "codigo_portal": "EMATER"
+  },
+  {
+   "sigla": "SETUR",
+   "nome": "Superintendência Estadual de Turismo",
+   "valor": 953326.2299999996,
+   "diarias": 1467.5,
+   "viagens": 115,
+   "pessoas": 100,
+   "codigo_portal": "SETUR"
+  },
+  {
+   "sigla": "FEASE",
+   "nome": "Fundação Estadual de Atendimento Socioeducativo",
+   "valor": 842417.2,
+   "diarias": 1562.5,
+   "viagens": 233,
+   "pessoas": 257,
+   "codigo_portal": "FEASE"
+  },
+  {
+   "sigla": "SESDEC",
+   "nome": "Secretaria de Estado da Segurança, Defesa e Cidadania",
+   "valor": 785463.1099999994,
+   "diarias": 1480.0,
+   "viagens": 127,
+   "pessoas": 153,
+   "codigo_portal": "SESDEC"
+  },
+  {
+   "sigla": "IPEM",
+   "nome": "Instituto de Pesos e Medidas do Estado de Rondônia",
+   "valor": 758618.8,
+   "diarias": 1512.5,
+   "viagens": 135,
+   "pessoas": 72,
+   "codigo_portal": "IPEM"
+  },
+  {
+   "sigla": "IDEP",
+   "nome": "Instituto Estadual de Desenvolvimento da Educação Profissional de Rondônia",
+   "valor": 736934.9999999998,
+   "diarias": 1375.0,
+   "viagens": 187,
+   "pessoas": 132,
+   "codigo_portal": "IDEP"
+  },
+  {
+   "sigla": "DETRAN",
+   "nome": "Departamento Estadual de Trânsito",
+   "valor": 694733.9999999998,
+   "diarias": 557.5,
+   "viagens": 41,
+   "pessoas": 72,
+   "codigo_portal": "DETRAN"
+  },
+  {
+   "sigla": "SEGEP",
+   "nome": "Superintendência Estadual de Gestão de Pessoas",
+   "valor": 665809.0,
+   "diarias": 1137.5,
+   "viagens": 86,
+   "pessoas": 107,
+   "codigo_portal": "SEGEP"
+  },
+  {
+   "sigla": "SEPOG",
+   "nome": "Secretaria de Estado do Planejamento, Orçamento e Gestão",
+   "valor": 554425.4299999995,
+   "diarias": 657.5,
+   "viagens": 56,
+   "pessoas": 75,
+   "codigo_portal": "SEPOG"
+  },
+  {
+   "sigla": "IESPRO",
+   "nome": "Instituto Estadual de Educação em Saúde Pública",
+   "valor": 510613.2,
+   "diarias": 1193.0,
+   "viagens": 83,
+   "pessoas": 115,
+   "codigo_portal": "IESPRO"
+  },
+  {
+   "sigla": "AGERO",
+   "nome": "Agência de Regulação de Serviços Públicos Delegados do Estado de Rondônia",
+   "valor": 499705.4999999998,
+   "diarias": 857.5,
+   "viagens": 69,
+   "pessoas": 71,
+   "codigo_portal": "AGERO"
+  },
+  {
+   "sigla": "DER",
+   "nome": "Departamento de Estradas de Rodagem e Transportes",
+   "valor": 480707.0,
+   "diarias": 477.0,
+   "viagens": 66,
+   "pessoas": 89,
+   "codigo_portal": "DER"
+  },
+  {
+   "sigla": "SUPEL",
+   "nome": "Superintendência Estadual de Compras e Licitações",
+   "valor": 457954.39999999997,
+   "diarias": 480.0,
+   "viagens": 33,
+   "pessoas": 37,
+   "codigo_portal": "SUPEL"
+  },
+  {
+   "sigla": "SI",
+   "nome": "Superintendência Estadual do Indígena",
+   "valor": 448617.6,
+   "diarias": 843.5,
+   "viagens": 83,
+   "pessoas": 59,
+   "codigo_portal": "SI"
+  },
+  {
+   "sigla": "JUCER",
+   "nome": "Junta Comercial do Estado de Rondônia",
+   "valor": 384306.9,
+   "diarias": 572.0,
+   "viagens": 62,
+   "pessoas": 81,
+   "codigo_portal": "JUCER"
+  },
+  {
+   "sigla": "GOVERNADORIA",
+   "nome": "Governadoria",
+   "valor": 358746.76,
+   "diarias": 563.5,
+   "viagens": 119,
+   "pessoas": 81,
+   "codigo_portal": "GOVERNADORIA"
+  },
+  {
+   "sigla": "CASA CIVIL",
+   "nome": "Casa Civil",
+   "valor": 327183.3699999999,
+   "diarias": 563.5,
+   "viagens": 63,
+   "pessoas": 51,
+   "codigo_portal": "CASA CIVIL"
+  },
+  {
+   "sigla": "SUGESP",
+   "nome": "Superintendência de Gestão dos Gastos Públicos Administrativos",
+   "valor": 310064.8,
+   "diarias": 572.0,
+   "viagens": 61,
+   "pessoas": 76,
+   "codigo_portal": "SUGESP"
+  },
+  {
+   "sigla": "CGE",
+   "nome": "Controladoria-Geral do Estado",
+   "valor": 287810.69999999995,
+   "diarias": 455.5,
+   "viagens": 34,
+   "pessoas": 54,
+   "codigo_portal": "CGE"
+  },
+  {
+   "sigla": "FUNCER",
+   "nome": "Fundação Cultural do Estado de Rondônia",
+   "valor": 271517.7,
+   "diarias": 458.0,
+   "viagens": 47,
+   "pessoas": 48,
+   "codigo_portal": "FUNCER"
+  },
+  {
+   "sigla": "PC",
+   "nome": "Polícia Civil",
+   "valor": 263708.60000000003,
+   "diarias": 765.5,
+   "viagens": 116,
+   "pessoas": 107,
+   "codigo_portal": "PC"
+  },
+  {
+   "sigla": "SETIC",
+   "nome": "Superintendência Estadual de Tecnologia da Informação e Comunicação",
+   "valor": 231319.95,
+   "diarias": 263.0,
+   "viagens": 33,
+   "pessoas": 35,
+   "codigo_portal": "SETIC"
+  },
+  {
+   "sigla": "PGE",
+   "nome": "Procuradoria-Geral do Estado",
+   "valor": 181688.92,
+   "diarias": 175.5,
+   "viagens": 38,
+   "pessoas": 31,
+   "codigo_portal": "PGE"
+  },
+  {
+   "sigla": "COOREG",
+   "nome": "Coordenadoria de Regionalização",
+   "valor": 160912.0,
+   "diarias": 310.5,
+   "viagens": 56,
+   "pessoas": 31,
+   "codigo_portal": "COOREG"
+  },
+  {
+   "sigla": "SECOM",
+   "nome": "Secretaria de Estado de Comunicação",
+   "valor": 147300.72,
+   "diarias": 239.0,
+   "viagens": 29,
+   "pessoas": 29,
+   "codigo_portal": "SECOM"
+  },
+  {
+   "sigla": "CASA MILITAR",
+   "nome": "Casa Militar",
+   "valor": 129131.27,
+   "diarias": 253.5,
+   "viagens": 38,
+   "pessoas": 32,
+   "codigo_portal": "CASA MILITAR"
+  },
+  {
+   "sigla": "SIBRA",
+   "nome": "Secretaria Especial de Integração do Estado de Rondônia em Brasília",
+   "valor": 117359.41000000002,
+   "diarias": 97.5,
+   "viagens": 11,
+   "pessoas": 7,
+   "codigo_portal": "SIBRA"
+  },
+  {
+   "sigla": "POLITEC",
+   "nome": "Superintendência de Polícia Técnico-Científica",
+   "valor": 92057.5,
+   "diarias": 297.5,
+   "viagens": 42,
+   "pessoas": 40,
+   "codigo_portal": "POLITEC"
+  },
+  {
+   "sigla": "FAPERO",
+   "nome": "Fundação de Amparo ao Desenvolvimento das Ações Científicas e Tecnológicas e À Pesquisa do Estado de Rondônia",
+   "valor": 83608.4,
+   "diarias": 90.5,
+   "viagens": 14,
+   "pessoas": 15,
+   "codigo_portal": "FAPERO"
+  },
+  {
+   "sigla": "CERIMONIAL",
+   "nome": "Cerimonial",
+   "valor": 72535.0,
+   "diarias": 153.5,
+   "viagens": 6,
+   "pessoas": 15,
+   "codigo_portal": "CERIMONIAL"
+  },
+  {
+   "sigla": "COGES",
+   "nome": "Contabilidade Geral do Estado",
+   "valor": 43351.46,
+   "diarias": 42.5,
+   "viagens": 6,
+   "pessoas": 7,
+   "codigo_portal": "COGES"
+  },
+  {
+   "sigla": "CONEPOD",
+   "nome": "Conselho Estadual de Políticas sobre Drogas",
+   "valor": 32238.2,
+   "diarias": 43.0,
+   "viagens": 5,
+   "pessoas": 6,
+   "codigo_portal": "CONEPOD"
+  },
+  {
+   "sigla": "OGE",
+   "nome": "Ouvidoria-Geral do Estado",
+   "valor": 6541.5,
+   "diarias": 10.5,
+   "viagens": 3,
+   "pessoas": 1,
+   "codigo_portal": "OGE"
+  }
+ ],
+ "lacunas": [
+  {
+   "sigla": "DER",
+   "nome": "Departamento Estadual de Estradas de Rodagem e Transportes",
+   "pago": 24151285.28,
+   "detalhado": 480707.0
+  },
+  {
+   "sigla": "PM",
+   "nome": "Polícia Militar",
+   "pago": 23921184.110000007,
+   "detalhado": 1995946.1899999995
+  },
+  {
+   "sigla": "CBOMB",
+   "nome": "Corpo de Bombeiros Militar",
+   "pago": 15204080.2,
+   "detalhado": 2117222.7100000023
+  },
+  {
+   "sigla": "DETRAN",
+   "nome": "Departamento Estadual de Trânsito",
+   "pago": 7443327.0,
+   "detalhado": 694733.9999999998
+  },
+  {
+   "sigla": "PC",
+   "nome": "Polícia Civil",
+   "pago": 2734167.5999999978,
+   "detalhado": 263708.60000000003
+  },
+  {
+   "sigla": "SESDEC",
+   "nome": "Secretaria de Estado de Seguranca, Defesa e Cidadania",
+   "pago": 2672739.78,
+   "detalhado": 785463.1099999994
+  },
+  {
+   "sigla": "SEJUS",
+   "nome": "Secretaria de Estado de Justiça",
+   "pago": 10024732.000000002,
+   "detalhado": 8230430.599999991
+  }
+ ],
+ "estatisticas": {
+  "pessoas": 14394,
+  "gini": 0.606,
+  "top1": 9.7,
+  "top10": 42.0,
+  "metade_de_baixo": 9.2,
+  "mediana_valor": 3115,
+  "p90_valor": 14151,
+  "max_valor": 517375,
+  "mediana_dias": 6.5,
+  "p90_dias": 27.5,
+  "max_dias": 239.5,
+  "mais_de_100_dias": 54,
+  "mais_de_60_dias": 278,
+  "faixas_dias": [
+   {
+    "faixa": "até 5",
+    "pessoas": 5609
+   },
+   {
+    "faixa": "5 a 15",
+    "pessoas": 5403
+   },
+   {
+    "faixa": "15 a 30",
+    "pessoas": 2143
+   },
+   {
+    "faixa": "30 a 60",
+    "pessoas": 958
+   },
+   {
+    "faixa": "60 a 100",
+    "pessoas": 224
+   },
+   {
+    "faixa": "mais de 100",
+    "pessoas": 54
+   }
+  ],
+  "lorenz": [
+   [
+    0,
+    0.0
+   ],
+   [
+    5,
+    0.0
+   ],
+   [
+    10,
+    0.0
+   ],
+   [
+    15,
+    0.0
+   ],
+   [
+    20,
+    0.1
+   ],
+   [
+    25,
+    0.6
+   ],
+   [
+    30,
+    1.5
+   ],
+   [
+    35,
+    2.9
+   ],
+   [
+    40,
+    4.6
+   ],
+   [
+    45,
+    6.7
+   ],
+   [
+    50,
+    9.2
+   ],
+   [
+    55,
+    12.4
+   ],
+   [
+    60,
+    16.2
+   ],
+   [
+    65,
+    20.6
+   ],
+   [
+    70,
+    25.7
+   ],
+   [
+    75,
+    31.7
+   ],
+   [
+    80,
+    38.6
+   ],
+   [
+    85,
+    47.1
+   ],
+   [
+    90,
+    58.0
+   ],
+   [
+    95,
+    72.6
+   ],
+   [
+    100,
+    100.0
+   ]
+  ],
+  "duracao": [
+   [
+    "1 dia",
+    9770
+   ],
+   [
+    "2 a 3 dias",
+    11084
+   ],
+   [
+    "4 a 7 dias",
+    20175
+   ],
+   [
+    "8 a 15 dias",
+    3357
+   ],
+   [
+    "mais de 15 dias",
+    548
+   ]
+  ],
+  "semana": [
+   [
+    "segunda",
+    13638
+   ],
+   [
+    "terça",
+    7116
+   ],
+   [
+    "quarta",
+    6126
+   ],
+   [
+    "quinta",
+    5970
+   ],
+   [
+    "sexta",
+    4276
+   ],
+   [
+    "sábado",
+    1742
+   ],
+   [
+    "domingo",
+    6066
+   ]
+  ],
+  "fim_de_semana": 17.4,
+  "valores_diaria": [
+   [
+    445,
+    27605
+   ],
+   [
+    534,
+    4700
+   ],
+   [
+    890,
+    2126
+   ],
+   [
+    1068,
+    1130
+   ],
+   [
+    623,
+    889
+   ],
+   [
+    1246,
+    698
+   ],
+   [
+    250,
+    204
+   ],
+   [
+    110,
+    112
+   ]
+  ],
+  "corrigidas": 78,
+  "sem_onus": 7141,
+  "projecao": {
+   "ate": 161318341.42999998,
+   "meses": 10,
+   "media": 17836229.497777775,
+   "dp": 4422706.783376135,
+   "proj": 196990800.42555553,
+   "min": 184731682.6712735,
+   "max": 209249918.17983755,
+   "probabilidades": [
+    [
+     190000000.0,
+     87
+    ],
+    [
+     200000000.0,
+     32
+    ],
+    [
+     210000000.0,
+     2
+    ]
+   ]
+  },
+  "fora_do_padrao": [
+   {
+    "orgao": "SEDUC",
+    "periodo": "26/07/2026 a 10/08/2026",
+    "diarias": 15.5,
+    "valor_diaria": 31630.62,
+    "total": 490274.61,
+    "erro_de_digitacao": false,
+    "link": "https://transparencia.ro.gov.br/diarias/detalhes?solicitacao=232033&chave=CfDJ8P28UJ_Y8clKj75w5_umO6oLMacOBEccbBNy89K0e6PgcflHM3nV6P_aXaU70fNwc3fkUqhVVnAQo3nLO21C_M4eiLw342Aqrr_BRvaPbdBGlTn-KFHPsxI3TZdIgnIDkQ&origem=Neofrota",
+    "cargo": "Secretário de estado da educação",
+    "itinerario": "Porto Velho / Brasília / Roswell, Novo México / Porto Velho",
+    "motivo": "Realizar o deslocamento de servidores da Secretaria de Estado da Educação (SEDUC) e do Colégio Tiradentes da Polícia Militar à cidade de Brasília/DF para participação nos procedimentos consulares destinados à emissão do "
+   },
+   {
+    "orgao": "SEDUC",
+    "periodo": "26/07/2026 a 10/08/2026",
+    "diarias": 15.5,
+    "valor_diaria": 25283.16,
+    "total": 391888.98,
+    "erro_de_digitacao": false,
+    "link": "https://transparencia.ro.gov.br/diarias/detalhes?solicitacao=232033&chave=CfDJ8P28UJ_Y8clKj75w5_umO6omkzIZOu1Bl8GLY00wDMNlldRKhacsIHNOyJqM1l8f7X0b1K9JkOeEfb3VziVee_7Ig7IZfgPBX5qKr_gAJ7Md95PrxKFVluLdZUBuv2obRQ&origem=Neofrota",
+    "cargo": "Diretor-geral de ctpm",
+    "itinerario": "Porto Velho / Brasília / Roswell, Novo México / Porto Velho",
+    "motivo": "Realizar o deslocamento de servidores da Secretaria de Estado da Educação (SEDUC) e do Colégio Tiradentes da Polícia Militar à cidade de Brasília/DF para participação nos procedimentos consulares destinados à emissão do "
+   },
+   {
+    "orgao": "SEDUC",
+    "periodo": "26/07/2026 a 10/08/2026",
+    "diarias": 15.5,
+    "valor_diaria": 25283.16,
+    "total": 391888.98,
+    "erro_de_digitacao": false,
+    "link": "https://transparencia.ro.gov.br/diarias/detalhes?solicitacao=232033&chave=CfDJ8P28UJ_Y8clKj75w5_umO6oGbf-7BdSyZIUX7Z4QunyU03hkyA8hCHpvSgG3DEz6eoflGBnbPAmvoLQBKcDAHT3vgHKwc8NcnKSQ8okjFTl020_fCbuoGau03sN4yTmD3Q&origem=Neofrota",
+    "cargo": "Gerente de ensino médio",
+    "itinerario": "Porto Velho / Brasília / Roswell, Novo México / Porto Velho",
+    "motivo": "Realizar o deslocamento de servidores da Secretaria de Estado da Educação (SEDUC) e do Colégio Tiradentes da Polícia Militar à cidade de Brasília/DF para participação nos procedimentos consulares destinados à emissão do "
+   },
+   {
+    "orgao": "SEDUC",
+    "periodo": "26/07/2026 a 10/08/2026",
+    "diarias": 15.5,
+    "valor_diaria": 25283.16,
+    "total": 391888.98,
+    "erro_de_digitacao": false,
+    "link": "https://transparencia.ro.gov.br/diarias/detalhes?solicitacao=232033&chave=CfDJ8P28UJ_Y8clKj75w5_umO6rpIWyP0hxwriRNswl75djMAdWM3gBThqPsdJXTbQF9NIpee6B5ZyamnVelIqEeAib3EVevR-UVbALew6C414_GWV5DQr_tEpNVqVdMPcOzog&origem=Neofrota",
+    "cargo": "Gerente de temas contemporâneos transversais - gtct",
+    "itinerario": "Porto Velho / Brasília / Roswell, Novo México / Porto Velho",
+    "motivo": "Realizar o deslocamento de servidores da Secretaria de Estado da Educação (SEDUC) e do Colégio Tiradentes da Polícia Militar à cidade de Brasília/DF para participação nos procedimentos consulares destinados à emissão do "
+   },
+   {
+    "orgao": "SEOSP",
+    "periodo": "17/05/2026 a 23/05/2026",
+    "diarias": 6.5,
+    "valor_diaria": 534005.34,
+    "total": 3471.0,
+    "erro_de_digitacao": true,
+    "link": "https://transparencia.ro.gov.br/diarias/detalhes?solicitacao=228199&chave=CfDJ8P28UJ_Y8clKj75w5_umO6qVW3a_1eNirrje2ZvfehYHkuW24EtONLXLVuQ7Y2qWGwejIAmzxMLdTamYLMAgS3m1OxrRyVgu8kGwSZTwmxa-0M0ZuaMTgUANdZ2EqMqbqA&origem=Frota",
+    "cargo": "Assessora/direção superior",
+    "itinerario": "De Porto Velho a Cacoal",
+    "motivo": "A REFERIDA VIAGEM TEM COMO OBJETIVO SUPERVISÃO, MONITORAMENTO E ASSESSORAMENTO DE PROCESSOS PELOS SERIVORES DO CONTROLE INTERNO. QUANTO A ASPECTOS RELACIONADOS AOS RISCOS E CONTROLES INTERNOS DA GESTÃO DO ÓRGÃO OU ENTIDA"
+   }
+  ]
+ }
+}
