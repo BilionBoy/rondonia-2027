@@ -22,21 +22,25 @@ html,body{height:100%}
 body{font:15px/1.45 Inter,system-ui,sans-serif;color:var(--t1);background:var(--fundo);-webkit-font-smoothing:antialiased;display:flex;flex-direction:column;overflow:hidden}
 a{color:var(--link);font-weight:600;text-decoration:none}a:hover{text-decoration:underline}
 .num{font-family:var(--mono);font-variant-numeric:tabular-nums}
-/* cabeçalho gov */
-.barra-gov{background:var(--gov);color:#fff;font-size:12.5px;flex:none}
-.barra-gov .in{display:flex;align-items:center;gap:14px;padding:6px 28px}
-.barra-gov .faixa{display:inline-flex;gap:0;width:54px;height:6px;border-radius:3px;overflow:hidden}
-.barra-gov .faixa i{flex:1}
-.barra-gov .dir{margin-left:auto;opacity:.85}
-header{background:#fff;border-bottom:1px solid var(--borda);flex:none}
-header .in{display:flex;align-items:flex-end;gap:28px;padding:12px 28px 0}
-.marca{padding-bottom:12px}
-.marca b{font-size:21px;font-weight:800;color:var(--gov);letter-spacing:-.01em}
-.marca span{display:block;font-size:13px;color:var(--t3)}
-nav{display:flex;gap:2px;margin-left:auto}
-nav button{border:0;background:none;font:600 14.5px Inter;color:var(--t2);padding:12px 16px 14px;cursor:pointer;border-bottom:3px solid transparent;transition:color .15s,border-color .15s}
-nav button:hover{color:var(--azul)}
-nav button.on{color:var(--azul);border-bottom-color:var(--azul)}
+/* estrutura: barra lateral à esquerda */
+.app{display:grid;grid-template-columns:252px minmax(0,1fr);height:100vh;min-height:0}
+aside{background:#fff;border-right:1px solid var(--borda);display:flex;flex-direction:column;min-height:0}
+.gov{display:flex;align-items:center;gap:10px;background:var(--gov);color:#dbe6f7;font-size:12px;line-height:1.3;padding:10px 18px}
+.gov b{color:#fff}.gov .faixa{display:inline-flex;width:34px;height:6px;border-radius:3px;overflow:hidden;flex:none}.gov .faixa i{flex:1}
+.marca{padding:16px 20px 14px;border-bottom:1px solid var(--borda)}
+.marca b{display:block;font-size:22px;font-weight:800;color:var(--gov);letter-spacing:-.01em}.marca span{font-size:12.8px;color:var(--t3)}
+nav{display:flex;flex-direction:column;gap:2px;padding:12px 10px;flex:1;overflow:auto}
+nav button{display:flex;align-items:center;gap:11px;border:0;background:none;font:600 14.5px Inter;color:var(--t2);padding:10px 12px;border-radius:10px;cursor:pointer;text-align:left;position:relative;transition:background .15s,color .15s}
+nav button svg{width:19px;height:19px;flex:none}
+nav button:hover{background:#f2f6fc;color:var(--azul)}
+nav button.on{background:var(--azul-claro);color:var(--azul)}
+nav button.on::before{content:"";position:absolute;left:-10px;top:8px;bottom:8px;width:3px;border-radius:0 3px 3px 0;background:var(--azul)}
+.credito{padding:14px 20px;border-top:1px solid var(--borda);font-size:12.5px;color:var(--t3);display:grid;gap:4px}
+.credito .nt{color:var(--t2)}.credito .nt b{color:var(--gov)}
+.credito-movel{display:none}
+main{display:flex;flex-direction:column;min-width:0;min-height:0}
+.cabeca{display:flex;align-items:center;padding:14px 28px;border-bottom:1px solid var(--borda);background:#fff}
+.cabeca h1{font-size:21px;color:var(--gov);letter-spacing:-.01em}.cabeca .desc{font-size:13.8px;color:var(--t2)}
 .palco{flex:1;min-height:0;position:relative}
 .aba{position:absolute;inset:0;padding:18px 28px 20px;display:none;gap:16px;min-height:0}
 .aba.on{display:grid;animation:entra .25s ease}
@@ -50,15 +54,16 @@ nav button.on{color:var(--azul);border-bottom-color:var(--azul)}
 .legenda{display:flex;gap:14px;flex-wrap:wrap;font-size:12.8px;color:var(--t2);margin-top:6px}
 .legenda i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
 /* visão geral */
-#geral{grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:minmax(0,1.05fr) minmax(0,1fr) auto}
+#aba-geral{grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:minmax(0,1.05fr) minmax(0,1fr) auto}
 .hero{grid-column:1/8;background:linear-gradient(135deg,#071d41,#0c326f);color:#fff;border:0;overflow:hidden}
 .hero .rot{color:#f2c94c}
 .hero h3{color:#dbe6f7;font-weight:600}
 .contador{display:flex;align-items:center;justify-content:center;gap:12px;margin:auto 0;font-family:var(--mono);font-weight:700}
 .contador .rs{font-size:clamp(20px,2vw,32px);color:#a9c1e6}
-.odo{display:flex;font-size:clamp(40px,5vw,84px);line-height:1.15;letter-spacing:-.02em}
+.odo{display:flex;font-size:clamp(26px,5vw,84px);line-height:1.15;letter-spacing:-.02em}
 .odo .d{display:inline-block;height:1.15em;overflow:hidden;width:.62em;text-align:center}
 .odo .d span{display:block;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.odo.sem .d span{transition:none}
 .odo .d i{display:block;font-style:normal;height:1.15em;line-height:1.15em}
 .odo .sep{width:.3em;text-align:center;color:#a9c1e6;height:1.15em;line-height:1.15em}
 .ritmo{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
@@ -83,7 +88,7 @@ nav button.on{color:var(--azul);border-bottom-color:var(--azul)}
 .poder .v{text-align:right;font:700 14px var(--mono);color:var(--t1)}.poder .v small{display:block;font:500 11.5px Inter;color:var(--t3)}
 .chances{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;flex:1;min-height:0}
 /* órgãos */
-#orgaos{grid-template-columns:360px minmax(0,1fr)}
+#aba-orgaos{grid-template-columns:360px minmax(0,1fr)}
 .lista-org{overflow:hidden}
 .busca{width:100%;border:1px solid var(--borda2);border-radius:10px;padding:9px 12px;font:14px Inter;color:var(--t1);outline:none;transition:border-color .15s,box-shadow .15s}
 .busca:focus{border-color:var(--azul);box-shadow:0 0 0 3px rgba(19,81,180,.15)}
@@ -128,13 +133,13 @@ tbody tr:hover td{background:#f7faff}
 .copiado{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:var(--gov);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;transition:all .25s;pointer-events:none;z-index:9}
 .copiado.on{opacity:1;transform:translateX(-50%)}
 /* tempo e viagens */
-#tempo{grid-template-columns:minmax(0,1fr) 300px}
+#aba-tempo{grid-template-columns:minmax(0,1fr) 300px}
 .stats{display:grid;gap:12px;grid-auto-rows:minmax(0,1fr)}
 .stat{justify-content:center;padding:12px 16px}.stat b{font:700 22px var(--mono);color:var(--gov)}.stat span{font-size:13px;color:var(--t2)}
-#viagens{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto minmax(0,1fr) minmax(0,1fr)}
+#aba-viagens{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto minmax(0,1fr) minmax(0,1fr)}
 .faixa-stats{grid-column:1/3;display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
 /* achados */
-#achados{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);overflow:auto}
+#aba-achados{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);overflow:auto}
 .achado{cursor:pointer;gap:6px;border-top:4px solid var(--azul2);transition:box-shadow .2s,transform .2s}
 .achado:hover{box-shadow:0 10px 24px rgba(16,24,40,.1);transform:translateY(-2px)}
 .achado.critico{border-top-color:var(--critico)}.achado.serio{border-top-color:var(--serio)}.achado.atencao{border-top-color:#d99a00}.achado.bom{border-top-color:var(--bom)}
@@ -147,28 +152,56 @@ tbody tr:hover td{background:#f7faff}
 .achado p{color:var(--t2);font-size:13.8px}
 .achado ul{color:var(--t2);font-size:13px;padding-left:18px}
 .achado .ir{margin-top:auto;color:var(--azul);font-weight:700;font-size:13px}
+/* empenhos e pagamentos */
+#aba-pagamentos{grid-template-rows:auto minmax(0,1fr)}
+.resumo-pag{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.filtros-pag{display:grid;grid-template-columns:minmax(0,2fr) repeat(4,minmax(0,1fr)) auto;gap:8px;margin-bottom:8px}
+.filtros-pag select{border:1px solid var(--borda2);border-radius:10px;padding:0 10px;font:600 13px Inter;color:var(--t1);background:#fff;min-height:38px}
+.filtro-ativo{display:inline-flex;align-items:center;gap:8px;background:var(--azul-claro);color:var(--azul);border-radius:999px;padding:4px 6px 4px 12px;font:600 13px Inter;margin-bottom:8px}
+.filtro-ativo button{border:0;background:#fff;color:var(--azul);border-radius:999px;width:22px;height:22px;cursor:pointer}
+.lk{color:var(--azul);font-weight:600;cursor:pointer}
 /* dados e fontes */
-#dados{grid-template-columns:minmax(0,1fr) 340px}
+#aba-dados{grid-template-columns:minmax(0,1fr) 340px}
 .metodo{overflow:auto;gap:12px}.metodo p{font-size:13.8px;color:var(--t2)}.metodo b{color:var(--t1)}
-@media (max-width:1100px){body{overflow:auto;display:block}.palco{height:auto}.aba{position:static;padding:14px}.aba.on{display:grid}#geral,#orgaos,#tempo,#viagens,#achados,#dados,.det-corpo{grid-template-columns:1fr;grid-template-rows:none}#geral>*,.faixa-stats,.kpis{grid-column:auto!important}.kpis,.faixa-stats,.det-kpis,.ritmo{grid-template-columns:1fr 1fr}.g{height:300px;flex:none}nav{overflow-x:auto}header .in{flex-wrap:wrap}.itens{max-height:50vh}.tw{max-height:70vh}}
+@media (max-width:1100px){
+  html,body{overflow-x:hidden}body{overflow-y:auto;display:block}.app>*,.aba>*,.p{min-width:0;max-width:100%}.app{display:block;height:auto}
+  aside{position:sticky;top:0;z-index:5;border-right:0;border-bottom:1px solid var(--borda)}
+  .marca{padding:10px 16px;display:flex;align-items:baseline;gap:10px;border-bottom:0}.marca b{font-size:19px}
+  nav{flex-direction:row;overflow-x:auto;padding:6px 10px 8px;gap:4px;scrollbar-width:none}nav::-webkit-scrollbar{display:none}
+  nav button{white-space:nowrap;padding:8px 12px;font-size:14px}nav button.on::before{display:none}nav button svg{width:16px;height:16px}
+  .credito{display:none}.credito-movel{display:block;text-align:center;padding:18px;color:var(--t3);font-size:13px}.credito-movel b{color:var(--gov)}
+  .cabeca{padding:12px 16px}.palco{height:auto}.aba{position:static;padding:14px 16px}.aba.on{display:grid}
+  #aba-geral,#aba-orgaos,#aba-tempo,#aba-viagens,#aba-achados,#aba-dados,#aba-pagamentos,.det-corpo{grid-template-columns:minmax(0,1fr);grid-template-rows:none}
+  #aba-geral>*,.faixa-stats,.kpis{grid-column:auto!important}
+  .kpis,.faixa-stats,.det-kpis,.ritmo,.chances,.resumo-pag{grid-template-columns:1fr 1fr}
+  .g{height:300px;flex:none}.chances .g{height:170px}.itens{max-height:46vh}.tw{max-height:70vh}
+  .hero .contador{margin:18px 0}.poder{grid-template-columns:1fr 1fr 90px}
+  .filtros-pag{grid-template-columns:1fr 1fr}
+}
+@media (max-width:560px){.resumo-pag{grid-template-columns:1fr 1fr}.ritmo b{font-size:16px}.hero .contador{gap:6px}.kpis,.faixa-stats,.det-kpis,.ritmo{grid-template-columns:1fr}.poder{grid-template-columns:1fr 84px}.poder .trilho{grid-column:1/3;grid-row:2}.odo{font-size:34px}.gov{display:none}.filtros-pag{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div class="barra-gov"><div class="in"><span class="faixa"><i style="background:#0b2545"></i><i style="background:#e2b34c"></i><i style="background:#168821"></i></span><b>Governo de Rondônia</b><span>Equipe de Transição</span><span class="dir" id="carimbo"></span></div></div>
-<header><div class="in">
-  <div class="marca"><b>Diarômetro</b><span>Diárias pagas pelo Estado de Rondônia · dados públicos</span></div>
+<div class="app">
+<aside>
+  <div class="gov"><span class="faixa"><i style="background:#0b2545"></i><i style="background:#e2b34c"></i><i style="background:#168821"></i></span><span><b>Governo de Rondônia</b><br>Equipe de Transição</span></div>
+  <div class="marca"><b>Diarômetro</b><span>Diárias pagas pelo Estado · dados públicos</span></div>
   <nav id="nav">
-    <button data-aba="geral" class="on">Visão geral</button>
-    <button data-aba="orgaos">Órgãos</button>
-    <button data-aba="tempo">Mês a mês</button>
-    <button data-aba="viagens">As viagens</button>
-    <button data-aba="achados">Achados</button>
-    <button data-aba="dados">Dados e fontes</button>
+    <button data-aba="geral" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Visão geral</span></button>
+    <button data-aba="orgaos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg><span>Órgãos</span></button>
+    <button data-aba="pagamentos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg><span>Empenhos e pagamentos</span></button>
+    <button data-aba="tempo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Mês a mês</span></button>
+    <button data-aba="viagens"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 16l20-8-7 13-3-6-10 1z"/></svg><span>As viagens</span></button>
+    <button data-aba="achados"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Achados</span></button>
+    <button data-aba="dados"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h12l4 4v12H4z"/><path d="M8 12h8M8 16h6"/></svg><span>Dados e fontes</span></button>
   </nav>
-</div></header>
+  <div class="credito"><span id="carimbo"></span><span class="nt">Desenvolvido por <b>NextTech</b></span></div>
+</aside>
+<main>
+<div class="cabeca"><div><h1 id="titulo"></h1><div class="desc" id="descricao"></div></div></div>
 <div class="palco">
-  <section class="aba on" id="geral">
+  <section class="aba on" id="aba-geral">
     <div class="p hero">
       <div class="rot">Diárias pagas em <span class="ano"></span></div><h3 id="hero-rot"></h3>
       <div class="contador"><span class="rs">R$</span><div class="odo" id="odo"></div></div>
@@ -182,7 +215,7 @@ tbody tr:hover td{background:#f7faff}
     <div class="kpis" id="kpis"></div>
   </section>
 
-  <section class="aba" id="orgaos">
+  <section class="aba" id="aba-orgaos">
     <div class="p lista-org">
       <div class="rot">Navegue por órgão, autarquia ou fundo</div><h3 id="org-cont"></h3>
       <div style="margin-top:10px"><input class="busca" id="busca-org" placeholder="Buscar: SEDUC, saúde, polícia, fundo…"></div>
@@ -192,12 +225,12 @@ tbody tr:hover td{background:#f7faff}
     <div class="det" id="det"></div>
   </section>
 
-  <section class="aba" id="tempo">
+  <section class="aba" id="aba-tempo">
     <div class="p"><div class="rot">Mês a mês · Executivo</div><h3>Quanto o Executivo pagou em cada mês</h3><div class="leg">Barras: contabilidade oficial (mês do pagamento). Linha vermelha: o que o Portal detalha viagem por viagem (mês de início). Novembro e dezembro: projeção com faixa de 95%.</div><div class="g" id="g-meses"></div></div>
     <div class="stats" id="stats-tempo"></div>
   </section>
 
-  <section class="aba" id="viagens">
+  <section class="aba" id="aba-viagens">
     <div class="faixa-stats" id="stats-viagens"></div>
     <div class="p"><div class="rot">Calendário</div><h3>Quando as viagens começam</h3><div class="leg">Viagens por dia da semana e mês de início · quanto mais escuro, mais viagens</div><div class="g" id="g-calor"></div></div>
     <div class="p"><div class="rot">Desigualdade</div><h3 id="lorenz-tit"></h3><div class="leg">Curva de Lorenz: quanto do valor fica com cada fatia dos servidores</div><div class="g" id="g-lorenz"></div></div>
@@ -205,9 +238,19 @@ tbody tr:hover td{background:#f7faff}
     <div class="p"><div class="rot">Dias fora</div><h3>Servidores pela soma de diárias no ano</h3><div class="g" id="g-faixas"></div></div>
   </section>
 
-  <section class="aba" id="achados"></section>
+  <section class="aba" id="aba-achados"></section>
 
-  <section class="aba" id="dados">
+  <section class="aba" id="aba-pagamentos">
+    <div class="resumo-pag" id="resumo-pag"></div>
+    <div class="p">
+      <div class="sub" id="sub-pag"><button data-t="notas" class="on">Notas de empenho</button><button data-t="pags">Pagamentos (ordens bancárias)</button></div>
+      <div id="filtro-nota"></div>
+      <div class="filtros-pag"><input class="busca" id="pg-busca" placeholder="Buscar número da nota, ordem bancária, processo ou valor"><select id="pg-poder"></select><select id="pg-org"></select><select id="pg-mes"></select><select id="pg-tipo"><option value="">Civis e militares</option><option value="civil">Só civis</option><option value="militar">Só militares</option></select><button class="botao" id="pg-csv">Baixar CSV</button></div>
+      <div class="tw"><table><thead><tr id="pg-cab"></tr></thead><tbody id="pg-corpo"></tbody></table></div>
+      <div class="pag"><button class="botao" id="pg-ant">‹ Anterior</button><span id="pg-info"></span><button class="botao" id="pg-prox">Próxima ›</button></div>
+    </div>
+  </section>
+  <section class="aba" id="aba-dados">
     <div class="p">
       <div class="sub" id="sub-dados"><button data-t="pagos" class="on">Pago por órgão</button><button data-t="meses">Mês a mês (contabilidade)</button><button data-t="viajou">Viagens por órgão do servidor</button></div>
       <div class="barra-tab"><input class="busca" id="busca-dados" placeholder="Filtrar a tabela"><button class="botao" id="csv-dados">Baixar CSV</button></div>
@@ -217,6 +260,9 @@ tbody tr:hover td{background:#f7faff}
     <div class="p metodo" id="metodo"></div>
   </section>
 </div>
+</main>
+</div>
+<div class="credito-movel">Desenvolvido por <b>NextTech</b> · dados públicos</div>
 <div class="copiado" id="copiado"></div>
 <script>
 const D = /*DADOS*/;
@@ -259,12 +305,14 @@ let escopo = "estado";
 const total = () => escopo === "estado" ? D.pago : D.executivo, porSeg = () => total() / segundos;
 let ultimo = "";
 function tique() {
-  if (!$("geral").classList.contains("on")) return;
+  if (!$("aba-geral").classList.contains("on")) return;
   const t = fmt(total() + porSeg() * Math.max(0, (Date.now() - coleta) / 1000), 2);
-  if (t.length !== ultimo.length) $("odo").innerHTML = [...t].map(ch => /\d/.test(ch) ? `<span class="d"><span>${"0123456789".split("").map(n => `<i>${n}</i>`).join("")}</span></span>` : `<span class="sep">${ch}</span>`).join("");
+  const novo = t.length !== ultimo.length;
+  if (novo) $("odo").innerHTML = [...t].map(ch => /\d/.test(ch) ? `<span class="d"><span>${"0123456789".split("").map(n => `<i>${n}</i>`).join("")}</span></span>` : `<span class="sep">${ch}</span>`).join("");
   const ds = $("odo").querySelectorAll(".d > span"); let k = 0;
-  for (let i = 0; i < t.length; i++) if (/\d/.test(t[i])) { if (t[i] !== ultimo[i]) ds[k].style.transform = `translateY(-${t[i] * 1.15}em)`; k++; }
+  for (let i = 0; i < t.length; i++) if (/\d/.test(t[i])) { if (novo || t[i] !== ultimo[i]) ds[k].style.transform = `translateY(-${t[i] * 1.15}em)`; k++; }
   ultimo = t;
+  if (novo) { $("odo").classList.add("sem"); requestAnimationFrame(() => requestAnimationFrame(() => $("odo").classList.remove("sem"))); }
 }
 setInterval(tique, 500);
 function ritmo() {
@@ -364,7 +412,7 @@ async function detalhe(id) {
   tabOrg();
 }
 const COLS_V = [["Início", 0], ["Fim", 1], ["Dias", 2, 1], ["Diárias", 3, 1], ["Valor da diária", 4, 1], ["Total", 5, 1], ["Prova", -1]];
-const COLS_N = [["Data", 0], ["Nota de empenho", 1], ["Credor", 2], ["Tipo", 3], ["Empenhado", 4, 1], ["Pago", 5, 1], ["Conferir", -1]];
+const COLS_N = [["Data", 0], ["Nota de empenho", 1], ["Credor", 2], ["Tipo", 3], ["Empenhado", 4, 1], ["Pago", 5, 1], ["Pagamentos", -1], ["Conferir", -1]];
 const dataOrd = s => s ? s.slice(6) + s.slice(3, 5) + s.slice(0, 2) : "";
 function tabOrg() {
   const d = cache[orgAtual], ehV = subOrg === "viagens", cols = ehV ? COLS_V : COLS_N, POR = 15;
@@ -375,7 +423,7 @@ function tabOrg() {
   document.querySelectorAll("#cab-org th").forEach(th => th.onclick = () => { const k = +th.dataset.k; if (k < 0) return; ordOrg = ordOrg && ordOrg[0] === k ? [k, !ordOrg[1]] : [k, false]; pagOrg = 0; tabOrg(); });
   $("corpo-org").innerHTML = l.slice(pagOrg * POR, (pagOrg + 1) * POR).map(r => ehV
     ? `<tr><td>${r[0]}</td><td>${r[1]}</td><td class="n">${r[2] ?? "—"}</td><td class="n">${fmt(r[3], 1)}${r[8] ? ` <span class="selo x" title="Quantidade corrigida pelo valor pago: o Portal publica um número impossível">corrigida</span>` : ""}</td><td class="n">${rs(r[4])}</td><td class="n"><b>${rs(r[5])}</b></td><td><a href="${PORTAL_DIA}/detalhes${r[7]}" target="_blank" rel="noopener">ver viagem ↗</a></td></tr>`
-    : `<tr><td>${r[0]}</td><td class="num">${r[1]}</td><td class="quebra">${r[2]}</td><td><span class="selo ${r[3] === "civil" ? "c" : "m"}">${r[3]}</span></td><td class="n">${rs(r[4])}</td><td class="n"><b>${rs(r[5])}</b></td><td><a href="${PORTAL_EMP}" target="_blank" rel="noopener" onclick="conferir('${r[1]}')">conferir ↗</a></td></tr>`).join("") || `<tr><td colspan="7" class="vazio">${ehV ? "Este órgão não tem viagens detalhadas na consulta de diárias do Portal." : "Sem notas de empenho de diárias neste órgão (as diárias dele são pagas por outra unidade)."}</td></tr>`;
+    : `<tr><td>${r[0]}</td><td class="num">${r[1]}</td><td class="quebra">${r[2]}</td><td><span class="selo ${r[3] === "civil" ? "c" : "m"}">${r[3]}</span></td><td class="n">${rs(r[4])}</td><td class="n"><b>${rs(r[5])}</b></td><td><a class="lk" onclick="verPagamentos('${r[1]}','${ORGS.find(x => x.id === orgAtual).sigla}')">ordens bancárias</a></td><td><a href="${PORTAL_EMP}" target="_blank" rel="noopener" onclick="conferir('${r[1]}')">conferir ↗</a></td></tr>`).join("") || `<tr><td colspan="8" class="vazio">${ehV ? "Este órgão não tem viagens detalhadas na consulta de diárias do Portal." : "Sem notas de empenho de diárias neste órgão (as diárias dele são pagas por outra unidade)."}</td></tr>`;
   $("info-org").textContent = `${fmt(l.length)} ${ehV ? "deslocamentos" : "notas"} · página ${pagOrg + 1} de ${pags}`;
   $("ant-org").disabled = pagOrg === 0; $("prox-org").disabled = pagOrg >= pags - 1;
 }
@@ -442,7 +490,7 @@ function achados() {
     ["info", "Calendário", "Segunda é o dia em que mais viagens começam", `${fmt(100 * E.semana[0][1] / totV)}%`, `das viagens começam na segunda; ${fmt(100 * E.semana[6][1] / totV)}% no domingo, para chegar no começo da semana. Sábado é o dia com menos.`, "", "viagens", "Ver o calendário"],
     ["info", "Valor da diária", `A diária mais comum é de R$ ${fmt(E.valores_diaria[0][0])}`, `${fmt(100 * E.valores_diaria[0][1] / totV)}% das viagens`, `Depois vêm R$ ${fmt(E.valores_diaria[1][0])}, R$ ${fmt(E.valores_diaria[2][0])} e R$ ${fmt(E.valores_diaria[3][0])}. O valor muda com o cargo e o destino.`, "", "dados", "Ver os dados"]];
   const ROT = { critico: "Crítico", serio: "Sério", atencao: "Atenção", info: "Informação", bom: "Projeção" };
-  $("achados").innerHTML = A.map(([s, t, h, gr, p, ul, ir, txt]) => `<div class="p achado ${s}" data-ir="${ir}"><div class="cab"><span class="rot">${t}</span><span class="status ${s}">${ICONE[s]}${ROT[s]}</span></div><h3>${h}</h3><div class="grande">${gr}</div><p>${p}</p>${ul ? `<ul>${ul}</ul>` : ""}<span class="ir">${txt} →</span></div>`).join("");
+  $("aba-achados").innerHTML = A.map(([s, t, h, gr, p, ul, ir, txt]) => `<div class="p achado ${s}" data-ir="${ir}"><div class="cab"><span class="rot">${t}</span><span class="status ${s}">${ICONE[s]}${ROT[s]}</span></div><h3>${h}</h3><div class="grande">${gr}</div><p>${p}</p>${ul ? `<ul>${ul}</ul>` : ""}<span class="ir">${txt} →</span></div>`).join("");
   document.querySelectorAll(".achado").forEach(el => el.onclick = () => { const ir = el.dataset.ir; if (ir.startsWith("org:")) { orgAtual = null; abrir("orgaos"); detalhe(ir.slice(4)); } else abrir(ir); });
 }
 
@@ -483,13 +531,71 @@ document.querySelectorAll("#sub-dados button").forEach(b => b.onclick = () => { 
 $("busca-dados").oninput = e => { buscaD = semAc(e.target.value); dados(); };
 $("csv-dados").onclick = () => { const T = TAB[tDados]; csv(`diarometro-${tDados}-${D.ano}.csv`, T.cab.slice(0, -1).map(c => c[0]), T.linhas().map(r => r.map(v => typeof v === "number" ? fmt(v, 2) : v))); };
 
+/* EMPENHOS E PAGAMENTOS */
+const PG = { notas: null, pags: null }; let pgTab = "notas", pgPag = 0, pgOrd = null, pgNota = null;
+const FT = D.fontes, coletaPg = new Date(FT.pagamentos_coletado_em.replace(" ", "T") + ":00-04:00");
+const PG_COLS = {
+  notas: [["Data", 0, "d"], ["Nota de empenho", 1, "s"], ["Órgão", 2, "s"], ["Credor", 4, "s"], ["Tipo", 5, "s"], ["Empenhado", 6, "n"], ["Pago", 7, "n"], ["Ordens bancárias", 8, "n"], ["Conferir", -1]],
+  pags: [["Data", 0, "d"], ["Ordem bancária", 1, "s"], ["Nota de empenho", 2, "s"], ["Órgão", 3, "s"], ["Processo SEI", 5, "s"], ["Subelemento", 6, "s"], ["Tipo", 7, "s"], ["Valor", 9, "n"], ["Conferir", -1]] };
+window.verPagamentos = (ne, sig) => { pgNota = [ne, sig]; pgTab = "pags"; pgPag = 0; abrir("pagamentos"); };
+async function pagamentos() {
+  $("resumo-pag").innerHTML = [
+    [fmt(FT.notas), `notas de empenho de diárias · ${mi(FT.pago_notas)} pagos`],
+    [fmt(FT.pagamentos), `ordens bancárias de diárias · ${mi(FT.valor_pagamentos)}`],
+    [fmt(100 * FT.valor_pagamentos / FT.pago_notas, 1) + "%", "do pago tem ordem bancária pública por servidor"],
+    [coletaPg.toLocaleDateString("pt-BR"), "coleta dos pagamentos · notas em " + coleta.toLocaleDateString("pt-BR")],
+  ].map(([b, s]) => `<div class="p dk"><b>${b}</b><span>${s}</span></div>`).join("");
+  if (!PG.notas) {
+    $("pg-corpo").innerHTML = `<tr><td colspan="9" class="vazio">Carregando ${fmt(FT.notas)} notas e ${fmt(FT.pagamentos)} pagamentos…</td></tr>`;
+    [PG.notas, PG.pags] = await Promise.all(["_notas", "_pagamentos"].map(n => fetch(`diarometro-dados/${n}.json`).then(r => r.json())));
+    $("pg-poder").innerHTML = `<option value="">Todos os Poderes</option>` + D.poderes.map(([p]) => `<option>${p}</option>`).join("");
+    $("pg-mes").innerHTML = `<option value="">Todos os meses</option>` + MESL.map((m, i) => `<option value="${String(i + 1).padStart(2, "0")}">${m}</option>`).join("");
+    orgsPg();
+    ["pg-poder", "pg-org", "pg-mes", "pg-tipo"].forEach(id => $(id).onchange = () => { if (id === "pg-poder") orgsPg(); pgPag = 0; tabPg(); });
+    $("pg-busca").oninput = () => { pgPag = 0; tabPg(); };
+    $("pg-ant").onclick = () => { pgPag--; tabPg(); }; $("pg-prox").onclick = () => { pgPag++; tabPg(); };
+    document.querySelectorAll("#sub-pag button").forEach(b => b.onclick = () => { pgTab = b.dataset.t; pgPag = 0; pgOrd = null; tabPg(); });
+    $("pg-csv").onclick = () => { const l = filtradoPg(), c = PG_COLS[pgTab].filter(x => x[1] >= 0);
+      csv(`diarometro-${pgTab === "notas" ? "notas-de-empenho" : "ordens-bancarias"}-${D.ano}.csv`, c.map(x => x[0]).concat(pgTab === "notas" ? ["Valor das ordens bancárias"] : []), l.map(r => c.map(x => x[2] === "n" && x[1] !== 8 ? fmt(r[x[1]], 2) : r[x[1]]).concat(pgTab === "notas" ? [fmt(r[9], 2)] : []))); };
+  }
+  tabPg();
+}
+function orgsPg() { const p = $("pg-poder").value; $("pg-org").innerHTML = `<option value="">Todos os órgãos</option>` + D.pagadores.filter(x => !p || x.poder === p).map(x => `<option value="${x.sigla}">${SIGLA(x.sigla)}</option>`).join(""); }
+function filtradoPg() {
+  const q = semAc($("pg-busca").value), po = $("pg-poder").value, og = $("pg-org").value, me = $("pg-mes").value, ti = $("pg-tipo").value, ehN = pgTab === "notas";
+  const iO = ehN ? 2 : 3, iP = ehN ? 3 : 4, iT = ehN ? 5 : 7;
+  let l = PG[ehN ? "notas" : "pags"].filter(r => (!po || r[iP] === po) && (!og || r[iO] === og) && (!me || r[0].slice(3, 5) === me) && (!ti || r[iT] === ti)
+    && (!pgNota || (ehN ? r[1] === pgNota[0] && r[2] === pgNota[1] : r[2] === pgNota[0] && r[3] === pgNota[1])) && (!q || semAc(r.join(" ") + " " + fmt(r[ehN ? 7 : 9], 2)).includes(q)));
+  if (pgOrd) { const [k, t, asc] = pgOrd; l = l.slice().sort((a, b) => (asc ? 1 : -1) * (t === "n" ? a[k] - b[k] : t === "d" ? dataOrd(a[k]).localeCompare(dataOrd(b[k])) : String(a[k]).localeCompare(String(b[k])))); }
+  return l;
+}
+function tabPg() {
+  document.querySelectorAll("#sub-pag button").forEach(x => x.classList.toggle("on", x.dataset.t === pgTab));
+  $("filtro-nota").innerHTML = pgNota ? `<span class="filtro-ativo">Nota ${pgNota[0]} · ${SIGLA(pgNota[1])}<button aria-label="Tirar filtro" onclick="pgNota=null;tabPg()">×</button></span>` : "";
+  const l = filtradoPg(), cols = PG_COLS[pgTab], POR = 20, pags = Math.max(1, Math.ceil(l.length / POR)); pgPag = Math.max(0, Math.min(pgPag, pags - 1));
+  $("pg-cab").innerHTML = cols.map(([t, k, ty]) => `<th class="${ty === "n" ? "n" : ""} ${pgOrd && pgOrd[0] === k ? "ord" + (pgOrd[2] ? " asc" : "") : ""}" data-k="${k}" data-t="${ty || ""}">${t}</th>`).join("");
+  document.querySelectorAll("#pg-cab th").forEach(th => th.onclick = () => { const k = +th.dataset.k; if (k < 0) return; pgOrd = pgOrd && pgOrd[0] === k ? [k, th.dataset.t, !pgOrd[2]] : [k, th.dataset.t, th.dataset.t === "s"]; pgPag = 0; tabPg(); });
+  $("pg-corpo").innerHTML = l.slice(pgPag * POR, (pgPag + 1) * POR).map(r => pgTab === "notas"
+    ? `<tr><td>${r[0]}</td><td class="num">${r[1]}</td><td><a class="lk" onclick="abrirOrg('${r[2]}')">${SIGLA(r[2])}</a></td><td class="quebra">${r[4]}</td><td><span class="selo ${r[5] === "civil" ? "c" : "m"}">${r[5]}</span></td><td class="n">${rs(r[6])}</td><td class="n"><b>${rs(r[7])}</b></td><td class="n">${r[8] ? `<a class="lk" onclick="verPagamentos('${r[1]}','${r[2]}')">${fmt(r[8])} · ${miC(r[9])}</a>` : r[7] <= 0 ? `<span style="color:var(--t3)">ainda sem pagamento</span>` : dataOrd(r[0]) > dataOrd(coletaPg.toLocaleDateString("pt-BR")) ? `<span style="color:var(--t3)" title="Nota posterior à coleta das ordens bancárias">após a coleta</span>` : `<span style="color:var(--t3)" title="O pagamento desta nota não aparece por servidor em Pagamentos de fornecedores do Portal">sem ordem pública</span>`}</td><td><a href="${PORTAL_EMP}" target="_blank" rel="noopener" onclick="conferir('${r[1]}')">conferir ↗</a></td></tr>`
+    : `<tr><td>${r[0]}</td><td class="num">${r[1]}</td><td class="num"><a class="lk" onclick="pgNota=['${r[2]}','${r[3]}'];pgTab='notas';pgPag=0;tabPg()">${r[2]}</a></td><td><a class="lk" onclick="abrirOrg('${r[3]}')">${SIGLA(r[3])}</a></td><td class="num">${r[5]}</td><td class="num">${r[6]}</td><td><span class="selo ${r[7] === "civil" ? "c" : "m"}">${r[7]}</span></td><td class="n"><b>${rs(r[9])}</b></td><td><a href="${PORTAL}/fornecedor" target="_blank" rel="noopener" onclick="copiarOB('${r[1]}')">conferir ↗</a></td></tr>`).join("")
+    || `<tr><td colspan="9" class="vazio">Nenhuma linha com esses filtros.</td></tr>`;
+  const soma = l.reduce((s, r) => s + (pgTab === "notas" ? r[7] : r[9]), 0);
+  $("pg-info").textContent = `${fmt(l.length)} ${pgTab === "notas" ? "notas" : "ordens bancárias"} · ${rs(soma)} · página ${pgPag + 1} de ${pags}`;
+  $("pg-ant").disabled = pgPag === 0; $("pg-prox").disabled = pgPag >= pags - 1;
+}
+window.copiarOB = ob => { try { navigator.clipboard.writeText(ob); } catch (e) {} aviso(`Ordem bancária ${ob} copiada. No Portal: Pagamentos de fornecedores, busque pela data e cole o número.`); };
+window.tabPg = tabPg;
+
 /* navegação */
-const ABAS = { geral, orgaos, tempo, viagens, achados, dados };
+const ABAS = { geral, orgaos, pagamentos, tempo, viagens, achados, dados };
+const TITULOS = { geral: ["Visão geral", "Quanto o Estado paga em diárias, em tempo real"], orgaos: ["Órgãos", "Navegue por órgão, autarquia ou fundo: valores, viagens e notas"], pagamentos: ["Empenhos e pagamentos", "Cada nota de empenho e cada ordem bancária de diárias, com a prova"],
+  tempo: ["Mês a mês", "Contabilidade oficial, tendência e projeção"], viagens: ["As viagens", "Calendário, duração, dias fora e desigualdade"], achados: ["Achados", "O que os números mostram; clique para ver a prova"], dados: ["Dados e fontes", "As tabelas de origem, com fonte em cada linha e CSV"] };
 function abrir(id) {
   if (!ABAS[id]) id = "geral";
   document.querySelectorAll("#nav button").forEach(b => b.classList.toggle("on", b.dataset.aba === id));
-  document.querySelectorAll(".aba").forEach(s => s.classList.toggle("on", s.id === id));
-  history.replaceState(null, "", "#" + id);
+  document.querySelectorAll(".aba").forEach(s => s.classList.toggle("on", s.id === "aba-" + id));
+  $("titulo").textContent = TITULOS[id][0]; $("descricao").textContent = TITULOS[id][1];
+  history.replaceState(null, "", "#" + id); window.scrollTo(0, 0);
   requestAnimationFrame(() => { ABAS[id](); Object.entries(graficos).forEach(([k, c]) => { if ($(k)?.offsetWidth) c.resize(); }); });
 }
 document.querySelectorAll("#nav button").forEach(b => b.onclick = () => abrir(b.dataset.aba));
