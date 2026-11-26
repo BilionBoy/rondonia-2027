@@ -27,11 +27,13 @@ por_faixa = [{"faixa": r, "pessoas": sum(1 for d in dias if a < d <= b) + (sum(1
 lorenz = [[round(100 * i / 20), round(100 * sum(valores[: int(n * i / 20)]) / tot, 1)] for i in range(21)]
 # viagens: duração e dia da semana do início
 dur, semana, unit = collections.Counter(), collections.Counter(), collections.Counter()
+calor = collections.Counter()
 for r in linhas:
     if r["_dias"] is None: continue
     a, d = r["_inicio"], r["_dias"]
     dur["1 dia" if d <= 1 else "2 a 3 dias" if d <= 3 else "4 a 7 dias" if d <= 7 else "8 a 15 dias" if d <= 15 else "mais de 15 dias"] += 1
     semana[a.weekday()] += 1
+    if a.year == ANO: calor[(a.weekday(), a.month)] += 1
     u = brl(r["valorDiaria"])
     if u: unit[round(u)] += 1
 DIAS = ["segunda", "terça", "quarta", "quinta", "sexta", "sábado", "domingo"]
@@ -50,6 +52,7 @@ dados["estatisticas"] = {
     "duracao": [[k, dur[k]] for k in ["1 dia", "2 a 3 dias", "4 a 7 dias", "8 a 15 dias", "mais de 15 dias"]],
     "semana": [[DIAS[i], semana[i]] for i in range(7)], "fim_de_semana": round(100 * (semana[5] + semana[6]) / sum(semana.values()), 1),
     "valores_diaria": [[k, v] for k, v in unit.most_common(8)],
+    "calor": [[m - 1, d, calor[(d, m)]] for d in range(7) for m in range(1, 13)],
     "corrigidas": sum(1 for r in linhas if r["_corrigida"]),
     "sem_onus": sum(1 for r in linhas if "ônus" in (r["valorTotalDiaria"] or "")),
     "projecao": {"ate": ate, "meses": len(meses), "media": media, "dp": dp, "proj": proj, "min": proj - erro, "max": proj + erro,
