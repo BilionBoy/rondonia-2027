@@ -6,574 +6,493 @@
 <meta name="robots" content="noindex">
 <title>Diarômetro de Rondônia</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.5.0/echarts.min.js"></script>
 <style>
 :root{
-  --fundo:#08111f;--painel:#101c30;--painel2:#14233b;--borda:rgba(148,178,220,.13);--borda2:rgba(148,178,220,.24);
-  --t1:#eef3fa;--t2:#b9c6d8;--t3:#8496ad;
-  --s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--s5:#d55181;--s6:#0ca30c;
-  --ouro:#e2b34c;--bom:#0ca30c;--atencao:#fab219;--serio:#ec835a;--critico:#e05555;
-  --raio:16px;--mono:"JetBrains Mono",ui-monospace,monospace;
+  --gov:#071d41;--azul:#1351b4;--azul2:#2a78d6;--azul-claro:#e8f1fd;--azul-borda:#c5d7f2;
+  --fundo:#f4f6f9;--branco:#fff;--borda:#dde3eb;--borda2:#c3ccd8;
+  --t1:#111827;--t2:#333d4a;--t3:#56606d;
+  --s1:#2a78d6;--s2:#eb6834;--s3:#1baf7a;--s4:#eda100;--s5:#e87ba4;--s6:#008300;
+  --critico:#c4252b;--serio:#c2541d;--atencao:#9a6700;--bom:#0b7a0b;--link:#c1121f;
+  --mono:"JetBrains Mono",ui-monospace,monospace;--raio:14px;
 }
 *{box-sizing:border-box;margin:0}
-html,body{height:100%;background:var(--fundo)}
-body{font:15px/1.45 Inter,system-ui,sans-serif;color:var(--t1);-webkit-font-smoothing:antialiased;overflow:hidden;
-  background:radial-gradient(1200px 700px at 78% -10%,rgba(57,135,229,.16),transparent 60%),radial-gradient(900px 600px at -10% 110%,rgba(226,179,76,.08),transparent 60%),var(--fundo)}
-body::before{content:"";position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(rgba(148,178,220,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(148,178,220,.035) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(circle at 60% 30%,#000 0,transparent 75%)}
-a{color:#ff8a8a;font-weight:600;text-decoration:none}a:hover{text-decoration:underline}
-.app{position:relative;display:grid;grid-template-columns:248px 1fr;height:100vh}
-/* barra lateral */
-aside{display:flex;flex-direction:column;border-right:1px solid var(--borda);background:linear-gradient(180deg,rgba(16,28,48,.92),rgba(8,17,31,.92));backdrop-filter:blur(8px)}
-.faixa{height:4px;background:linear-gradient(90deg,#0b2545 0 33%,var(--ouro) 33% 66%,#168821 66%)}
-.marca{padding:22px 22px 18px;border-bottom:1px solid var(--borda)}
-.marca .nome{font-weight:800;letter-spacing:.14em;font-size:18px}
-.marca .nome i{font-style:normal;color:var(--ouro)}
-.marca .sub{color:var(--t3);font-size:12.5px;margin-top:4px}
-nav{padding:14px 12px;display:flex;flex-direction:column;gap:4px;flex:1}
-nav button{display:flex;align-items:center;gap:12px;width:100%;border:0;background:transparent;color:var(--t2);font:600 14.5px Inter;padding:11px 12px;border-radius:12px;cursor:pointer;text-align:left;position:relative;transition:background .2s,color .2s}
-nav button svg{width:19px;height:19px;flex:none;opacity:.85}
-nav button:hover{background:rgba(148,178,220,.07);color:var(--t1)}
-nav button.on{background:linear-gradient(90deg,rgba(57,135,229,.22),rgba(57,135,229,.06));color:#fff}
-nav button.on::before{content:"";position:absolute;left:-12px;top:9px;bottom:9px;width:3px;border-radius:0 3px 3px 0;background:var(--s1);box-shadow:0 0 12px var(--s1)}
-nav button kbd{margin-left:auto;font:500 11px var(--mono);color:var(--t3);border:1px solid var(--borda);border-radius:6px;padding:1px 6px}
-.rodape-lateral{padding:16px 22px;border-top:1px solid var(--borda);font-size:12.5px;color:var(--t3);display:grid;gap:6px}
-.vivo{display:inline-flex;align-items:center;gap:8px;color:var(--t2);font-weight:600}
-.vivo::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--bom);box-shadow:0 0 0 0 rgba(12,163,12,.6);animation:pulso 2s infinite}
-@keyframes pulso{70%{box-shadow:0 0 0 9px rgba(12,163,12,0)}100%{box-shadow:0 0 0 0 rgba(12,163,12,0)}}
-/* área principal */
-main{display:flex;flex-direction:column;min-width:0;min-height:0}
-.topo{display:flex;align-items:center;gap:18px;padding:16px 26px;border-bottom:1px solid var(--borda)}
-.topo h1{font-size:22px;font-weight:700;letter-spacing:-.01em}
-.topo .desc{color:var(--t2);font-size:14px}
-.topo .dir{margin-left:auto;display:flex;align-items:center;gap:16px;color:var(--t3);font-size:13px}
-.relogio{font:500 14px var(--mono);color:var(--t2)}
-.alternar{display:inline-flex;background:rgba(148,178,220,.08);border:1px solid var(--borda);border-radius:999px;padding:3px}
-.alternar button{border:0;background:transparent;color:var(--t2);font:600 13px Inter;padding:7px 14px;border-radius:999px;cursor:pointer;transition:all .2s}
-.alternar button.on{background:var(--t1);color:#0b1626}
-.palco{flex:1;min-height:0;padding:18px 26px 22px;position:relative}
-.aba{position:absolute;inset:18px 26px 22px;display:grid;gap:16px;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .35s ease,transform .35s ease,visibility 0s .35s}
-.aba.on{opacity:1;visibility:visible;transform:none;transition:opacity .35s ease,transform .35s ease}
-/* painéis */
-.p{background:linear-gradient(180deg,var(--painel2),var(--painel));border:1px solid var(--borda);border-radius:var(--raio);padding:16px 18px;display:flex;flex-direction:column;min-height:0;min-width:0;position:relative;transition:border-color .25s}
-.p:hover{border-color:var(--borda2)}
-.p .rot{font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--t3)}
-.p h3{font-size:16.5px;font-weight:700;margin-top:3px}
-.p .leg{color:var(--t2);font-size:13.5px;margin-top:2px}
-.g{flex:1;min-height:0;width:100%}
+html,body{height:100%}
+body{font:15px/1.45 Inter,system-ui,sans-serif;color:var(--t1);background:var(--fundo);-webkit-font-smoothing:antialiased;display:flex;flex-direction:column;overflow:hidden}
+a{color:var(--link);font-weight:600;text-decoration:none}a:hover{text-decoration:underline}
 .num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+/* cabeçalho gov */
+.barra-gov{background:var(--gov);color:#fff;font-size:12.5px;flex:none}
+.barra-gov .in{display:flex;align-items:center;gap:14px;padding:6px 28px}
+.barra-gov .faixa{display:inline-flex;gap:0;width:54px;height:6px;border-radius:3px;overflow:hidden}
+.barra-gov .faixa i{flex:1}
+.barra-gov .dir{margin-left:auto;opacity:.85}
+header{background:#fff;border-bottom:1px solid var(--borda);flex:none}
+header .in{display:flex;align-items:flex-end;gap:28px;padding:12px 28px 0}
+.marca{padding-bottom:12px}
+.marca b{font-size:21px;font-weight:800;color:var(--gov);letter-spacing:-.01em}
+.marca span{display:block;font-size:13px;color:var(--t3)}
+nav{display:flex;gap:2px;margin-left:auto}
+nav button{border:0;background:none;font:600 14.5px Inter;color:var(--t2);padding:12px 16px 14px;cursor:pointer;border-bottom:3px solid transparent;transition:color .15s,border-color .15s}
+nav button:hover{color:var(--azul)}
+nav button.on{color:var(--azul);border-bottom-color:var(--azul)}
+.palco{flex:1;min-height:0;position:relative}
+.aba{position:absolute;inset:0;padding:18px 28px 20px;display:none;gap:16px;min-height:0}
+.aba.on{display:grid;animation:entra .25s ease}
+@keyframes entra{from{opacity:0;transform:translateY(4px)}}
+/* painel */
+.p{background:#fff;border:1px solid var(--borda);border-radius:var(--raio);padding:16px 18px;display:flex;flex-direction:column;min-height:0;min-width:0;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+.rot{font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--t3)}
+.p h3{font-size:16.5px;font-weight:700;margin-top:2px;color:var(--t1)}
+.leg{color:var(--t2);font-size:13.5px;margin-top:2px}
+.g{flex:1;min-height:0;width:100%}
+.legenda{display:flex;gap:14px;flex-wrap:wrap;font-size:12.8px;color:var(--t2);margin-top:6px}
+.legenda i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
 /* visão geral */
-#geral{grid-template-columns:repeat(12,1fr);grid-template-rows:1.15fr 1fr .55fr}
-.hero{grid-column:1/8;grid-row:1/2;background:radial-gradient(600px 300px at 50% 0,rgba(57,135,229,.25),transparent 70%),linear-gradient(180deg,#132744,#0f1d33);overflow:hidden}
-.hero .rot{color:var(--ouro)}
-.contador{display:flex;align-items:center;justify-content:center;gap:12px;margin:auto 0;font-family:var(--mono);font-weight:700;color:#fff;text-shadow:0 0 30px rgba(57,135,229,.45)}
-.contador .rs{font-size:clamp(20px,2.2vw,34px);color:var(--t2)}
-.odo{display:flex;align-items:flex-start;font-size:clamp(40px,5.4vw,88px);line-height:1.15;letter-spacing:-.02em}
-.odo .d{display:inline-block;height:1.15em;overflow:hidden;position:relative;width:.62em;text-align:center}
-.odo .d span{display:block;transition:transform .55s cubic-bezier(.2,.8,.2,1)}
-.odo .d span i{display:block;font-style:normal;height:1.15em;line-height:1.15em}
-.odo .sep{width:.3em;text-align:center;color:var(--t2);height:1.15em;line-height:1.15em}
-.hero .linha-ritmo{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:auto}
-.mini{background:rgba(8,17,31,.45);border:1px solid var(--borda);border-radius:12px;padding:10px 12px}
-.mini b{display:block;font:700 19px var(--mono);color:#fff}.mini span{font-size:12.5px;color:var(--t2)}
-.hero .nota{text-align:center;color:var(--t3);font-size:12.5px;margin-top:10px}
-#p-poderes{grid-column:8/13;grid-row:1/2}
-#p-trajetoria{grid-column:1/8;grid-row:2/3}
-#p-chance{grid-column:8/13;grid-row:2/3}
-.kpis{grid-column:1/13;grid-row:3/4;display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
-.kpi{padding:14px 16px;flex-direction:row;align-items:center;gap:12px}
-.kpi .txt{flex:1;min-width:0}
-.kpi b{display:block;font:700 22px var(--mono);color:#fff;letter-spacing:-.01em}
-.kpi span{font-size:12.8px;color:var(--t2)}
-.kpi .spark{width:96px;height:44px;flex:none}
-.poder{display:grid;grid-template-columns:190px 1fr 110px;align-items:center;gap:12px;padding:9px 0;border-bottom:1px dashed var(--borda);cursor:pointer;transition:background .2s}
-.poder:last-child{border-bottom:0}
-.poder:hover{background:rgba(148,178,220,.05)}
-.poder .n{font-weight:600;font-size:14px;display:flex;align-items:center;gap:8px}
-.poder .n i{width:10px;height:10px;border-radius:3px;flex:none}
-.poder .trilho{height:10px;border-radius:5px;background:rgba(148,178,220,.08);overflow:hidden}
-.poder .trilho div{height:100%;border-radius:5px;transform-origin:left;animation:cresce .9s cubic-bezier(.2,.8,.2,1) both}
+#geral{grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:minmax(0,1.05fr) minmax(0,1fr) auto}
+.hero{grid-column:1/8;background:linear-gradient(135deg,#071d41,#0c326f);color:#fff;border:0;overflow:hidden}
+.hero .rot{color:#f2c94c}
+.hero h3{color:#dbe6f7;font-weight:600}
+.contador{display:flex;align-items:center;justify-content:center;gap:12px;margin:auto 0;font-family:var(--mono);font-weight:700}
+.contador .rs{font-size:clamp(20px,2vw,32px);color:#a9c1e6}
+.odo{display:flex;font-size:clamp(40px,5vw,84px);line-height:1.15;letter-spacing:-.02em}
+.odo .d{display:inline-block;height:1.15em;overflow:hidden;width:.62em;text-align:center}
+.odo .d span{display:block;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.odo .d i{display:block;font-style:normal;height:1.15em;line-height:1.15em}
+.odo .sep{width:.3em;text-align:center;color:#a9c1e6;height:1.15em;line-height:1.15em}
+.ritmo{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.ritmo div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:9px 12px}
+.ritmo b{display:block;font:700 18px var(--mono)}.ritmo span{font-size:12.5px;color:#c6d5ec}
+.hero .nota{text-align:center;color:#a9c1e6;font-size:12.5px;margin-top:10px}
+.alternar{display:inline-flex;background:rgba(255,255,255,.1);border-radius:999px;padding:3px;margin:0 auto 6px}
+.alternar button{border:0;background:none;color:#dbe6f7;font:600 13px Inter;padding:6px 14px;border-radius:999px;cursor:pointer}
+.alternar button.on{background:#fff;color:var(--gov)}
+#p-poderes{grid-column:8/13}
+#p-traj{grid-column:1/8}#p-chance{grid-column:8/13}
+.kpis{grid-column:1/13;display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.kpi{flex-direction:row;align-items:center;gap:10px;padding:13px 16px}
+.kpi .t{flex:1;min-width:0}.kpi b{display:block;font:700 21px var(--mono);color:var(--gov)}.kpi span{font-size:12.8px;color:var(--t2)}
+.kpi .sp{width:92px;height:40px;flex:none}
+.poder{display:grid;grid-template-columns:185px 1fr 104px;align-items:center;gap:12px;padding:8px 6px;border-radius:8px;cursor:pointer;transition:background .15s}
+.poder:hover{background:var(--azul-claro)}
+.poder .n{font-weight:600;font-size:14px;display:flex;align-items:center;gap:8px}.poder .n i{width:11px;height:11px;border-radius:3px;flex:none}
+.trilho{height:10px;border-radius:5px;background:#edf1f6;overflow:hidden}
+.trilho div{height:100%;border-radius:5px;animation:cresce .8s cubic-bezier(.2,.8,.2,1) both;transform-origin:left}
 @keyframes cresce{from{transform:scaleX(0)}}
-.poder .v{text-align:right;font:700 14px var(--mono)}.poder .v small{display:block;font:500 11.5px Inter;color:var(--t3)}
+.poder .v{text-align:right;font:700 14px var(--mono);color:var(--t1)}.poder .v small{display:block;font:500 11.5px Inter;color:var(--t3)}
 .chances{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;flex:1;min-height:0}
-/* quem paga */
-#orgaos{grid-template-columns:1.45fr 1fr;grid-template-rows:1fr}
-.filtros{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 8px}
-.chip{border:1px solid var(--borda);background:rgba(148,178,220,.05);color:var(--t2);border-radius:999px;padding:5px 11px;font:600 12.5px Inter;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:all .2s}
+/* órgãos */
+#orgaos{grid-template-columns:360px minmax(0,1fr)}
+.lista-org{overflow:hidden}
+.busca{width:100%;border:1px solid var(--borda2);border-radius:10px;padding:9px 12px;font:14px Inter;color:var(--t1);outline:none;transition:border-color .15s,box-shadow .15s}
+.busca:focus{border-color:var(--azul);box-shadow:0 0 0 3px rgba(19,81,180,.15)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.chip{border:1px solid var(--borda2);background:#fff;color:var(--t2);border-radius:999px;padding:4px 10px;font:600 12.5px Inter;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
 .chip i{width:8px;height:8px;border-radius:2px}
-.chip:hover{color:var(--t1);border-color:var(--borda2)}
-.chip.on{background:var(--t1);color:#0b1626;border-color:var(--t1)}
-.campo{display:flex;gap:8px;margin-bottom:6px}
-.busca{flex:1;background:rgba(8,17,31,.6);border:1px solid var(--borda);border-radius:10px;padding:9px 12px;color:var(--t1);font:14px Inter;outline:none;transition:border-color .2s}
-.busca:focus{border-color:var(--s1)}
-.sel{background:rgba(8,17,31,.6);border:1px solid var(--borda);border-radius:10px;color:var(--t1);font:600 13px Inter;padding:0 10px}
-.lista{flex:1;min-height:0;overflow:hidden}
-.linha{display:grid;grid-template-columns:28px minmax(0,1.1fr) minmax(0,1fr) 118px;gap:12px;align-items:center;padding:8px 8px;border-radius:10px;cursor:pointer;transition:background .18s,transform .18s}
-.linha:hover,.linha.foco{background:rgba(57,135,229,.12)}
-.linha .pos{font:700 13px var(--mono);color:var(--t3);text-align:right}
-.linha .o b{display:block;font-size:14.5px}.linha .o span{display:block;font-size:12.5px;color:var(--t3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.barra{height:8px;border-radius:4px;background:rgba(148,178,220,.08);display:flex;gap:2px;overflow:hidden}
-.barra .c{border-radius:4px}.barra .m{border-radius:4px}
-.linha .v{text-align:right;font:700 14px var(--mono)}.linha .v small{display:block;font:500 11.5px Inter;color:var(--t3)}
-.paginas{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:13px;color:var(--t3)}
-.paginas button{background:rgba(148,178,220,.07);border:1px solid var(--borda);color:var(--t1);border-radius:9px;padding:6px 12px;font:600 13px Inter;cursor:pointer}
-.paginas button:disabled{opacity:.35;cursor:default}
-.legenda{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--t2);margin-top:6px}
-.legenda i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
-/* gaveta de detalhe */
-.gaveta{position:absolute;top:0;right:0;bottom:0;width:min(440px,100%);background:linear-gradient(180deg,#172a46,#111f36);border-left:1px solid var(--borda2);border-radius:var(--raio);padding:20px;transform:translateX(105%);transition:transform .35s cubic-bezier(.2,.8,.2,1);z-index:3;display:flex;flex-direction:column;gap:12px;box-shadow:-20px 0 40px rgba(0,0,0,.35)}
-.gaveta.on{transform:none}
-.gaveta .fechar{position:absolute;top:14px;right:14px;border:0;background:rgba(148,178,220,.1);color:var(--t1);width:32px;height:32px;border-radius:10px;cursor:pointer;font-size:18px}
-.gaveta h2{font-size:22px;padding-right:40px}
-.gaveta .poder-tag{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:var(--t2)}
-.gaveta .poder-tag i{width:10px;height:10px;border-radius:3px}
-.gaveta .grande{font:700 34px var(--mono);color:#fff}
-.gaveta .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.cobertura{height:12px;border-radius:6px;background:rgba(148,178,220,.1);overflow:hidden}
-.cobertura div{height:100%;background:linear-gradient(90deg,var(--s3),#3fd6a0);border-radius:6px;transition:width .8s cubic-bezier(.2,.8,.2,1)}
-/* tempo */
-#tempo{grid-template-columns:1fr 320px;grid-template-rows:1fr}
-.stats{display:grid;gap:12px;grid-auto-rows:1fr}
-.stat{padding:14px 16px;justify-content:center}
-.stat b{font:700 24px var(--mono);color:#fff}.stat span{color:var(--t2);font-size:13px}
-.stat .rot{margin-bottom:4px}
-/* viagens */
-#viagens{grid-template-columns:repeat(4,1fr);grid-template-rows:auto 1fr 1fr}
-#viagens .faixa-stats{grid-column:1/5;display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
-#p-calor{grid-column:1/3;grid-row:2/3}#p-lorenz{grid-column:3/5;grid-row:2/3}
-#p-duracao{grid-column:1/3;grid-row:3/4}#p-faixas{grid-column:3/5;grid-row:3/4}
-/* tabela */
-#tabela{grid-template-rows:1fr}
-.tabela-wrap{flex:1;min-height:0;overflow:auto;margin-top:6px}
-table{width:100%;border-collapse:separate;border-spacing:0;font-size:14px}
-th{position:sticky;top:0;background:#132440;z-index:1;text-align:left;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--t3);padding:10px;border-bottom:1px solid var(--borda2);cursor:pointer;white-space:nowrap;user-select:none}
-th.n,td.n{text-align:right}
-th.ord{color:var(--t1)}th.ord::after{content:" ▾"}th.ord.asc::after{content:" ▴"}
-td{padding:9px 10px;border-bottom:1px solid var(--borda);white-space:nowrap}
+.chip.on{background:var(--azul);color:#fff;border-color:var(--azul)}
+.itens{flex:1;min-height:0;overflow:auto;margin:0 -8px;padding:0 8px}
+.item{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:9px 10px;border-radius:10px;cursor:pointer;border:1px solid transparent;transition:background .12s}
+.item:hover{background:#f2f6fc}
+.item.on{background:var(--azul-claro);border-color:var(--azul-borda)}
+.item b{font-size:14px}.item .vv{font:700 13px var(--mono);text-align:right}
+.item span{grid-column:1/3;font-size:12.3px;color:var(--t3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item .mb{grid-column:1/3;height:4px;border-radius:2px;background:#edf1f6;overflow:hidden}.item .mb div{height:100%}
+.det{display:grid;grid-template-rows:auto auto minmax(0,1fr);gap:16px;min-height:0;overflow:hidden}
+.det-topo{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.det-topo h2{font-size:26px;color:var(--gov);letter-spacing:-.01em}
+.det-topo .nome{color:var(--t2);font-size:15px}
+.tag{display:inline-flex;align-items:center;gap:6px;font:600 12.5px Inter;color:var(--t2);background:#f1f4f8;border-radius:999px;padding:4px 10px}.tag i{width:9px;height:9px;border-radius:2px}
+.det-kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.dk{padding:12px 14px}.dk b{display:block;font:700 19px var(--mono);color:var(--gov)}.dk span{font-size:12.5px;color:var(--t2)}
+.cob{height:8px;border-radius:4px;background:#edf1f6;overflow:hidden;margin-top:6px}.cob div{height:100%;background:var(--s3);border-radius:4px;transition:width .6s}
+.det-corpo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:16px;min-height:0}
+.sub{display:flex;gap:4px;border-bottom:1px solid var(--borda);margin:-4px 0 8px}
+.sub button{border:0;background:none;font:600 14px Inter;color:var(--t2);padding:8px 12px;border-bottom:2px solid transparent;cursor:pointer}
+.sub button.on{color:var(--azul);border-bottom-color:var(--azul)}
+.barra-tab{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.botao{border:1px solid var(--borda2);background:#fff;color:var(--t1);border-radius:9px;padding:7px 12px;font:600 13px Inter;cursor:pointer;white-space:nowrap;transition:background .12s}
+.botao:hover{background:#f2f6fc}.botao:disabled{opacity:.4;cursor:default}
+.tw{flex:1;min-height:0;overflow:auto;border:1px solid var(--borda);border-radius:10px}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:13.8px}
+th{position:sticky;top:0;background:#f3f6fa;z-index:1;text-align:left;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--t2);padding:9px 10px;border-bottom:1px solid var(--borda2);white-space:nowrap;cursor:pointer;user-select:none}
+th.n,td.n{text-align:right}th.ord::after{content:" ▾"}th.ord.asc::after{content:" ▴"}
+td{padding:8px 10px;border-bottom:1px solid #edf0f4;white-space:nowrap;color:var(--t1)}
 td.n{font-family:var(--mono);font-variant-numeric:tabular-nums}
-tr:hover td{background:rgba(57,135,229,.08)}
-td .o b{font-weight:700}td .o span{color:var(--t3);margin-left:6px}
-.inline{display:flex;align-items:center;gap:10px;justify-content:flex-end}
-.inline .tr{width:110px;height:6px;border-radius:3px;background:rgba(148,178,220,.08);overflow:hidden}
-.inline .tr div{height:100%;background:var(--s1);border-radius:3px}
-.selo{display:inline-flex;align-items:center;gap:6px;font:600 12px Inter;padding:3px 9px;border-radius:999px;border:1px solid}
-.selo.alto{color:var(--serio);border-color:rgba(236,131,90,.45);background:rgba(236,131,90,.1)}
-.selo.normal{color:var(--t3);border-color:var(--borda)}
+td.quebra{white-space:normal}
+tbody tr:hover td{background:#f7faff}
+.pag{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:13px;color:var(--t2)}
+.selo{display:inline-block;font:600 11.5px Inter;padding:2px 8px;border-radius:999px}
+.selo.c{background:#e8f1fd;color:#1351b4}.selo.m{background:#fdeee6;color:#a4400f}.selo.x{background:#fff4d6;color:#7a5200}
+.vazio{color:var(--t3);padding:24px;text-align:center}
+.copiado{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:var(--gov);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;transition:all .25s;pointer-events:none;z-index:9}
+.copiado.on{opacity:1;transform:translateX(-50%)}
+/* tempo e viagens */
+#tempo{grid-template-columns:minmax(0,1fr) 300px}
+.stats{display:grid;gap:12px;grid-auto-rows:minmax(0,1fr)}
+.stat{justify-content:center;padding:12px 16px}.stat b{font:700 22px var(--mono);color:var(--gov)}.stat span{font-size:13px;color:var(--t2)}
+#viagens{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto minmax(0,1fr) minmax(0,1fr)}
+.faixa-stats{grid-column:1/3;display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
 /* achados */
-#achados{grid-template-columns:repeat(3,1fr);grid-auto-rows:minmax(0,1fr);overflow:auto}
-.achado{cursor:pointer;gap:6px;transition:transform .25s,border-color .25s,box-shadow .25s}
-.achado:hover{transform:translateY(-3px);border-color:var(--borda2);box-shadow:0 14px 30px rgba(0,0,0,.3)}
-.achado .topo-a{display:flex;align-items:center;justify-content:space-between}
-.status{display:inline-flex;align-items:center;gap:6px;font:700 11.5px Inter;letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;border-radius:999px}
+#achados{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);overflow:auto}
+.achado{cursor:pointer;gap:6px;border-top:4px solid var(--azul2);transition:box-shadow .2s,transform .2s}
+.achado:hover{box-shadow:0 10px 24px rgba(16,24,40,.1);transform:translateY(-2px)}
+.achado.critico{border-top-color:var(--critico)}.achado.serio{border-top-color:var(--serio)}.achado.atencao{border-top-color:#d99a00}.achado.bom{border-top-color:var(--bom)}
+.achado .cab{display:flex;justify-content:space-between;align-items:center}
+.status{display:inline-flex;align-items:center;gap:5px;font:700 11.5px Inter;letter-spacing:.05em;text-transform:uppercase;padding:3px 9px;border-radius:999px}
 .status svg{width:13px;height:13px}
-.status.critico{color:var(--critico);background:rgba(224,85,85,.12)}
-.status.serio{color:var(--serio);background:rgba(236,131,90,.12)}
-.status.atencao{color:var(--atencao);background:rgba(250,178,25,.1)}
-.status.info{color:#86b6ef;background:rgba(57,135,229,.14)}
-.status.bom{color:#4cd04c;background:rgba(12,163,12,.14)}
-.achado h3{font-size:16.5px;line-height:1.3;margin-top:4px}
-.achado .grande{font:700 28px var(--mono);color:#fff;letter-spacing:-.01em}
+.status.critico{color:var(--critico);background:#fde8e8}.status.serio{color:var(--serio);background:#fdeee6}.status.atencao{color:var(--atencao);background:#fff4d6}.status.info{color:var(--azul);background:var(--azul-claro)}.status.bom{color:var(--bom);background:#e5f5e5}
+.achado h3{font-size:16px;line-height:1.3}
+.achado .grande{font:700 25px var(--mono);color:var(--gov)}
 .achado p{color:var(--t2);font-size:13.8px}
-.achado ul{color:var(--t2);font-size:13px;padding-left:18px;display:grid;gap:2px}
-.achado .ir{margin-top:auto;color:#86b6ef;font-weight:700;font-size:13px}
-/* fontes */
-#fontes{grid-template-columns:1fr 1fr;align-content:start;overflow:auto}
-#fontes .p{gap:6px}#fontes p{color:var(--t2);font-size:14.5px}
-/* tooltip echarts */
-.tt b{color:#fff}
-@media (max-width:1100px){body{overflow:auto}.app{grid-template-columns:1fr;height:auto}aside{position:sticky;top:0;z-index:5}nav{flex-direction:row;overflow-x:auto;padding:8px}nav button kbd,.rodape-lateral,.marca .sub{display:none}nav button.on::before{display:none}.aba{position:static;display:none}.aba.on{display:grid}#geral,#orgaos,#tempo,#viagens,#achados,#fontes{grid-template-columns:1fr;grid-template-rows:none}#geral>*,#viagens>*{grid-column:auto!important;grid-row:auto!important}.kpis,#viagens .faixa-stats{grid-template-columns:1fr 1fr}.g{height:300px;flex:none}.hero .linha-ritmo{grid-template-columns:1fr 1fr}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.achado ul{color:var(--t2);font-size:13px;padding-left:18px}
+.achado .ir{margin-top:auto;color:var(--azul);font-weight:700;font-size:13px}
+/* dados e fontes */
+#dados{grid-template-columns:minmax(0,1fr) 340px}
+.metodo{overflow:auto;gap:12px}.metodo p{font-size:13.8px;color:var(--t2)}.metodo b{color:var(--t1)}
+@media (max-width:1100px){body{overflow:auto;display:block}.palco{height:auto}.aba{position:static;padding:14px}.aba.on{display:grid}#geral,#orgaos,#tempo,#viagens,#achados,#dados,.det-corpo{grid-template-columns:1fr;grid-template-rows:none}#geral>*,.faixa-stats,.kpis{grid-column:auto!important}.kpis,.faixa-stats,.det-kpis,.ritmo{grid-template-columns:1fr 1fr}.g{height:300px;flex:none}nav{overflow-x:auto}header .in{flex-wrap:wrap}.itens{max-height:50vh}.tw{max-height:70vh}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div class="app">
-<aside>
-  <div class="faixa"></div>
-  <div class="marca"><div class="nome">DIARÔ<i>METRO</i></div><div class="sub">Equipe de Transição · Governo de Rondônia</div></div>
+<div class="barra-gov"><div class="in"><span class="faixa"><i style="background:#0b2545"></i><i style="background:#e2b34c"></i><i style="background:#168821"></i></span><b>Governo de Rondônia</b><span>Equipe de Transição</span><span class="dir" id="carimbo"></span></div></div>
+<header><div class="in">
+  <div class="marca"><b>Diarômetro</b><span>Diárias pagas pelo Estado de Rondônia · dados públicos</span></div>
   <nav id="nav">
-    <button data-aba="geral" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Visão geral<kbd>1</kbd></button>
-    <button data-aba="orgaos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="8" height="10" rx="1.5"/><rect x="13" y="3" width="8" height="6" rx="1.5"/><rect x="13" y="11" width="8" height="10" rx="1.5"/><rect x="3" y="15" width="8" height="6" rx="1.5"/></svg>Quem paga<kbd>2</kbd></button>
-    <button data-aba="tempo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Linha do tempo<kbd>3</kbd></button>
-    <button data-aba="viagens"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 16l20-8-7 13-3-6-10 1z"/></svg>As viagens<kbd>4</kbd></button>
-    <button data-aba="tabela"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 5h18M3 12h18M3 19h18M9 5v14"/></svg>Órgãos no Portal<kbd>5</kbd></button>
-    <button data-aba="achados"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg>Achados<kbd>6</kbd></button>
-    <button data-aba="fontes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4h12l4 4v12H4z"/><path d="M8 12h8M8 16h6"/></svg>Fontes e método<kbd>7</kbd></button>
+    <button data-aba="geral" class="on">Visão geral</button>
+    <button data-aba="orgaos">Órgãos</button>
+    <button data-aba="tempo">Mês a mês</button>
+    <button data-aba="viagens">As viagens</button>
+    <button data-aba="achados">Achados</button>
+    <button data-aba="dados">Dados e fontes</button>
   </nav>
-  <div class="rodape-lateral"><span class="vivo">Contador ao vivo</span><span id="carimbo"></span><span>Dados públicos · NextTech Ecosystem</span></div>
-</aside>
-<main>
-  <div class="topo"><div><h1 id="titulo"></h1><div class="desc" id="descricao"></div></div>
-    <div class="dir"><div class="alternar" id="escopo"><button class="on" data-e="estado">Estado inteiro</button><button data-e="executivo">Só o Executivo</button></div><span class="relogio" id="relogio"></span></div></div>
-  <div class="palco">
-    <!-- VISÃO GERAL -->
-    <section class="aba on" id="geral">
-      <div class="p hero">
-        <div class="rot">Diárias pagas em <span class="ano"></span></div>
-        <h3 id="hero-rotulo" style="font-weight:600;color:var(--t2)"></h3>
-        <div class="contador"><span class="rs">R$</span><div class="odo" id="odo"></div></div>
-        <div class="linha-ritmo">
-          <div class="mini"><b id="r-dia"></b><span>por dia, em média</span></div>
-          <div class="mini"><b id="r-hora"></b><span>por hora</span></div>
-          <div class="mini"><b id="r-min"></b><span>por minuto</span></div>
-          <div class="mini"><b id="r-cada"></b><span>para pagar uma diária média</span></div>
-        </div>
-        <div class="nota" id="hero-nota"></div>
-      </div>
-      <div class="p" id="p-poderes"><div class="rot">Quem paga</div><h3>Os seis Poderes e órgãos autônomos</h3><div class="leg">Clique para ver os órgãos de cada um</div><div id="poderes" style="margin-top:8px;flex:1;display:flex;flex-direction:column;justify-content:space-around"></div></div>
-      <div class="p" id="p-trajetoria"><div class="rot">Trajetória do Executivo</div><h3 id="traj-titulo"></h3><div class="leg">Pago acumulado no ano (contabilidade oficial) e a faixa de 95% de onde deve fechar</div><div class="g" id="g-traj"></div></div>
-      <div class="p" id="p-chance"><div class="rot">Probabilidade</div><h3>Chance de o Executivo passar de…</h3><div class="leg">Pelo ritmo dos meses já fechados</div><div class="chances" id="chances"></div></div>
-      <div class="kpis" id="kpis"></div>
-    </section>
-    <!-- QUEM PAGA -->
-    <section class="aba" id="orgaos">
-      <div class="p"><div class="rot">Mapa do gasto</div><h3>O tamanho de cada órgão no total</h3><div class="leg">Área proporcional ao valor pago. Clique num bloco para o detalhe; clique num Poder para abrir.</div><div class="g" id="g-mapa"></div>
-        <div class="legenda" id="leg-mapa"></div></div>
-      <div class="p" style="overflow:hidden">
-        <div class="rot">Ranking</div><h3 id="rank-titulo"></h3>
-        <div class="filtros" id="f-poder"></div>
-        <div class="campo"><input class="busca" id="busca" placeholder="Buscar órgão, sigla ou fundo"><select class="sel" id="tipo"><option value="pago">Total</option><option value="civil">Civis</option><option value="militar">Militares</option></select></div>
-        <div class="lista" id="ranking"></div>
-        <div class="legenda"><span><i style="background:#b9c6d8"></i>Cheio: diárias de civis</span><span><i style="background:repeating-linear-gradient(135deg,#b9c6d8 0 3px,#b9c6d855 3px 5px)"></i>Listrado: diárias de militares</span><span style="color:var(--t3)">A cor é o Poder</span></div>
-        <div class="paginas"><button id="ant">‹ Anterior</button><span id="pag"></span><button id="prox">Próxima ›</button></div>
-        <div class="gaveta" id="gaveta"><button class="fechar" id="fechar" aria-label="Fechar">×</button><div id="gaveta-corpo" style="display:flex;flex-direction:column;gap:12px;flex:1;min-height:0"></div></div>
-      </div>
-    </section>
-    <!-- LINHA DO TEMPO -->
-    <section class="aba" id="tempo">
-      <div class="p"><div class="rot">Mês a mês · Executivo</div><h3>Quanto o Executivo pagou em cada mês</h3><div class="leg">Barras: contabilidade oficial (mês do pagamento). Linha: o que o Portal detalha (mês de início da viagem). Novembro e dezembro: projeção com faixa de 95%.</div><div class="g" id="g-meses"></div></div>
-      <div class="stats" id="stats-tempo"></div>
-    </section>
-    <!-- VIAGENS -->
-    <section class="aba" id="viagens">
-      <div class="faixa-stats" id="stats-viagens"></div>
-      <div class="p" id="p-calor"><div class="rot">Calendário</div><h3>Quando as viagens começam</h3><div class="leg">Viagens por dia da semana e mês de início · quanto mais escuro, mais viagens</div><div class="g" id="g-calor"></div></div>
-      <div class="p" id="p-lorenz"><div class="rot">Desigualdade</div><h3 id="lorenz-titulo"></h3><div class="leg">Curva de Lorenz: quanto do valor fica com cada fatia dos servidores</div><div class="g" id="g-lorenz"></div></div>
-      <div class="p" id="p-duracao"><div class="rot">Duração</div><h3>Quantos dias dura uma viagem</h3><div class="g" id="g-duracao"></div></div>
-      <div class="p" id="p-faixas"><div class="rot">Dias fora</div><h3>Servidores pela soma de diárias no ano</h3><div class="g" id="g-faixas"></div></div>
-    </section>
-    <!-- TABELA -->
-    <section class="aba" id="tabela">
-      <div class="p"><div class="rot">Detalhado no Portal</div><h3>Cada órgão do servidor: quanto, quantos e quanto por pessoa</h3>
-        <div class="campo" style="margin-top:10px"><input class="busca" id="busca2" placeholder="Buscar órgão"></div>
-        <div class="tabela-wrap"><table><thead><tr id="cab"></tr></thead><tbody id="corpo"></tbody></table></div>
-        <div class="paginas"><button id="ant2">‹ Anterior</button><span id="pag2"></span><button id="prox2">Próxima ›</button></div></div>
-    </section>
-    <!-- ACHADOS -->
-    <section class="aba" id="achados"></section>
-    <!-- FONTES -->
-    <section class="aba" id="fontes"></section>
-  </div>
-</main>
+</div></header>
+<div class="palco">
+  <section class="aba on" id="geral">
+    <div class="p hero">
+      <div class="rot">Diárias pagas em <span class="ano"></span></div><h3 id="hero-rot"></h3>
+      <div class="contador"><span class="rs">R$</span><div class="odo" id="odo"></div></div>
+      <div class="alternar" id="escopo"><button class="on" data-e="estado">Estado inteiro</button><button data-e="executivo">Só o Executivo</button></div>
+      <div class="ritmo"><div><b id="r-dia"></b><span>por dia, em média</span></div><div><b id="r-hora"></b><span>por hora</span></div><div><b id="r-min"></b><span>por minuto</span></div><div><b id="r-cada"></b><span>para pagar uma diária média</span></div></div>
+      <div class="nota" id="hero-nota"></div>
+    </div>
+    <div class="p" id="p-poderes"><div class="rot">Quem paga</div><h3>Os Poderes e órgãos autônomos</h3><div class="leg">Clique num Poder para ver os órgãos dele</div><div id="poderes" style="flex:1;display:flex;flex-direction:column;justify-content:space-around;margin-top:6px"></div></div>
+    <div class="p" id="p-traj"><div class="rot">Executivo · trajetória do ano</div><h3 id="traj-tit"></h3><div class="leg">Pago acumulado (contabilidade oficial) e faixa de 95% de onde o ano deve fechar</div><div class="g" id="g-traj"></div></div>
+    <div class="p" id="p-chance"><div class="rot">Probabilidade</div><h3>Chance de o Executivo passar de…</h3><div class="leg">Pelo ritmo dos meses já fechados</div><div class="chances" id="chances"></div></div>
+    <div class="kpis" id="kpis"></div>
+  </section>
+
+  <section class="aba" id="orgaos">
+    <div class="p lista-org">
+      <div class="rot">Navegue por órgão, autarquia ou fundo</div><h3 id="org-cont"></h3>
+      <div style="margin-top:10px"><input class="busca" id="busca-org" placeholder="Buscar: SEDUC, saúde, polícia, fundo…"></div>
+      <div class="chips" id="chips-org"></div>
+      <div class="itens" id="itens-org"></div>
+    </div>
+    <div class="det" id="det"></div>
+  </section>
+
+  <section class="aba" id="tempo">
+    <div class="p"><div class="rot">Mês a mês · Executivo</div><h3>Quanto o Executivo pagou em cada mês</h3><div class="leg">Barras: contabilidade oficial (mês do pagamento). Linha vermelha: o que o Portal detalha viagem por viagem (mês de início). Novembro e dezembro: projeção com faixa de 95%.</div><div class="g" id="g-meses"></div></div>
+    <div class="stats" id="stats-tempo"></div>
+  </section>
+
+  <section class="aba" id="viagens">
+    <div class="faixa-stats" id="stats-viagens"></div>
+    <div class="p"><div class="rot">Calendário</div><h3>Quando as viagens começam</h3><div class="leg">Viagens por dia da semana e mês de início · quanto mais escuro, mais viagens</div><div class="g" id="g-calor"></div></div>
+    <div class="p"><div class="rot">Desigualdade</div><h3 id="lorenz-tit"></h3><div class="leg">Curva de Lorenz: quanto do valor fica com cada fatia dos servidores</div><div class="g" id="g-lorenz"></div></div>
+    <div class="p"><div class="rot">Duração</div><h3>Quantos dias dura uma viagem</h3><div class="g" id="g-duracao"></div></div>
+    <div class="p"><div class="rot">Dias fora</div><h3>Servidores pela soma de diárias no ano</h3><div class="g" id="g-faixas"></div></div>
+  </section>
+
+  <section class="aba" id="achados"></section>
+
+  <section class="aba" id="dados">
+    <div class="p">
+      <div class="sub" id="sub-dados"><button data-t="pagos" class="on">Pago por órgão</button><button data-t="meses">Mês a mês (contabilidade)</button><button data-t="viajou">Viagens por órgão do servidor</button></div>
+      <div class="barra-tab"><input class="busca" id="busca-dados" placeholder="Filtrar a tabela"><button class="botao" id="csv-dados">Baixar CSV</button></div>
+      <div class="tw"><table><thead><tr id="cab-dados"></tr></thead><tbody id="corpo-dados"></tbody></table></div>
+      <div class="pag"><span id="info-dados"></span></div>
+    </div>
+    <div class="p metodo" id="metodo"></div>
+  </section>
 </div>
+<div class="copiado" id="copiado"></div>
 <script>
 const D = /*DADOS*/;
 const E = D.estatisticas, P = E.projecao, C = D.contabilidade;
 const fmt = (v, c = 0) => Number(v).toLocaleString("pt-BR", { minimumFractionDigits: c, maximumFractionDigits: c });
 const mi = v => Math.abs(v) >= 1e6 ? `R$ ${fmt(v / 1e6, 1)} milhões` : `R$ ${fmt(v)}`;
-const miC = v => Math.abs(v) >= 1e6 ? `R$ ${fmt(v / 1e6, 1)} mi` : `R$ ${fmt(v / 1e3, 0)} mil`;
-const MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
-const MESES_L = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
-const COR = { "Executivo": "#3987e5", "Assembleia Legislativa": "#d95926", "Tribunal de Justiça": "#199e70", "Ministério Público": "#c98500", "Tribunal de Contas": "#d55181", "Defensoria Pública": "#0ca30c" };
-const PORTAL = "https://transparencia.ro.gov.br";
-const listra = c => `repeating-linear-gradient(135deg,${c} 0 4px,${c}55 4px 7px)`;
-const SIGLA = s => s === "CBOMB" ? "CBM" : s === "FUJU" ? "TJ (FUJU)" : s.toUpperCase();
-const semAc = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+const miC = v => Math.abs(v) >= 1e6 ? `R$ ${fmt(v / 1e6, 1)} mi` : Math.abs(v) >= 1e3 ? `R$ ${fmt(v / 1e3)} mil` : `R$ ${fmt(v)}`;
+const rs = v => "R$ " + fmt(v, 2);
+const MES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
+const MESL = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
+const COR = { "Executivo": "#2a78d6", "Assembleia Legislativa": "#eb6834", "Tribunal de Justiça": "#1baf7a", "Ministério Público": "#eda100", "Tribunal de Contas": "#e87ba4", "Defensoria Pública": "#008300" };
+const CIVIL = "#2a78d6", MILITAR = "#0d366b";
+const PORTAL = "https://transparencia.ro.gov.br", PORTAL_EMP = PORTAL + "/despesa/despesa-estadual", PORTAL_DIA = PORTAL + "/diarias", SICONFI = "https://siconfi.tesouro.gov.br/siconfi/pages/public/consulta_msc/consulta_msc.jsf";
+const SIGLA = s => s === "CBOMB" ? "CBM" : s === "FUJU" ? "TJ · FUJU" : s.toUpperCase();
+const semAc = s => String(s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+const $ = id => document.getElementById(id);
 document.querySelectorAll(".ano").forEach(e => e.textContent = D.ano);
 const coleta = new Date(D.coletado_em.replace(" ", "T") + ":00-04:00");
 const segundos = (coleta - new Date(`${D.ano}-01-01T00:00:00-04:00`)) / 1000;
 const mediaDiaria = D.portal.valor / D.portal.diarias;
-document.getElementById("carimbo").textContent = `Conferido em ${coleta.toLocaleDateString("pt-BR")}`;
-
-/* ECharts no tema do painel */
-const graficos = {};
-const BASE = { backgroundColor: "transparent", textStyle: { fontFamily: "Inter", color: "#b9c6d8", fontSize: 12.5 }, animationDuration: 900, animationEasing: "cubicOut",
-  tooltip: { backgroundColor: "#0b1626", borderColor: "rgba(148,178,220,.28)", borderWidth: 1, padding: [10, 12], textStyle: { color: "#eef3fa", fontFamily: "Inter", fontSize: 13 }, extraCssText: "border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.4)" } };
-const EIXO = { axisLine: { lineStyle: { color: "rgba(148,178,220,.22)" } }, axisTick: { show: false }, axisLabel: { color: "#8496ad", fontSize: 12 }, splitLine: { lineStyle: { color: "rgba(148,178,220,.07)" } } };
-function g(id, op) { const el = document.getElementById(id); if (!el || !el.offsetWidth) return; const c = graficos[id] ||= echarts.init(el, null, { renderer: "canvas" }); c.setOption({ ...BASE, ...op }, true); return c; }
-new ResizeObserver(() => Object.values(graficos).forEach(c => c.resize())).observe(document.querySelector(".palco"));
-
-/* contador estilo odômetro */
-let escopo = "estado";
-const total = () => escopo === "estado" ? D.pago : D.executivo;
-const porSeg = () => total() / segundos;
-const odo = document.getElementById("odo");
-function montarOdo(txt) {
-  odo.innerHTML = [...txt].map(ch => /\d/.test(ch) ? `<span class="d"><span>${[...Array(10).keys()].map(n => `<i>${n}</i>`).join("")}</span></span>` : `<span class="sep">${ch}</span>`).join("");
+$("carimbo").textContent = `Dados conferidos em ${coleta.toLocaleDateString("pt-BR")}`;
+function aviso(t) { const c = $("copiado"); c.textContent = t; c.classList.add("on"); clearTimeout(aviso.t); aviso.t = setTimeout(() => c.classList.remove("on"), 2200); }
+function csv(nome, cab, linhas) {
+  const esc = v => { const s = String(v ?? ""); return /[;"\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
+  const blob = new Blob(["﻿" + [cab, ...linhas].map(l => l.map(esc).join(";")).join("\n")], { type: "text/csv;charset=utf-8" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = nome; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
+window.conferir = (num, ev) => { try { navigator.clipboard.writeText(num); } catch (e) {} aviso(`Número ${num} copiado. No Portal, cole em "Número do empenho".`); };
+
+/* gráficos: tema claro, leve */
+const graficos = {};
+const BASE = { backgroundColor: "#fff", textStyle: { fontFamily: "Inter", color: "#333d4a", fontSize: 12.5 }, animationDuration: 700,
+  tooltip: { backgroundColor: "#fff", borderColor: "#c3ccd8", borderWidth: 1, padding: [9, 12], textStyle: { color: "#111827", fontFamily: "Inter", fontSize: 13 }, extraCssText: "border-radius:10px;box-shadow:0 8px 24px rgba(16,24,40,.12)" } };
+const EIXO = { axisLine: { lineStyle: { color: "#c3ccd8" } }, axisTick: { show: false }, axisLabel: { color: "#56606d", fontSize: 12 }, splitLine: { lineStyle: { color: "#edf0f4" } } };
+function g(id, op, svg) { const el = $(id); if (!el || !el.offsetWidth) return; const c = graficos[id] ||= echarts.init(el, null, { renderer: svg ? "svg" : "canvas" }); c.setOption({ ...BASE, ...op }, true); return c; }
+let redim; window.addEventListener("resize", () => { clearTimeout(redim); redim = setTimeout(() => Object.values(graficos).forEach(c => c.resize()), 150); });
+
+/* contador */
+let escopo = "estado";
+const total = () => escopo === "estado" ? D.pago : D.executivo, porSeg = () => total() / segundos;
 let ultimo = "";
 function tique() {
-  const v = total() + porSeg() * Math.max(0, (Date.now() - coleta) / 1000), t = fmt(v, 2);
-  if (t.length !== ultimo.length) montarOdo(t);
-  const dig = odo.querySelectorAll(".d > span"); let k = 0;
-  [...t].forEach(ch => { if (/\d/.test(ch)) dig[k++].style.transform = `translateY(-${ch * 1.15}em)`; });
+  if (!$("geral").classList.contains("on")) return;
+  const t = fmt(total() + porSeg() * Math.max(0, (Date.now() - coleta) / 1000), 2);
+  if (t.length !== ultimo.length) $("odo").innerHTML = [...t].map(ch => /\d/.test(ch) ? `<span class="d"><span>${"0123456789".split("").map(n => `<i>${n}</i>`).join("")}</span></span>` : `<span class="sep">${ch}</span>`).join("");
+  const ds = $("odo").querySelectorAll(".d > span"); let k = 0;
+  for (let i = 0; i < t.length; i++) if (/\d/.test(t[i])) { if (t[i] !== ultimo[i]) ds[k].style.transform = `translateY(-${t[i] * 1.15}em)`; k++; }
   ultimo = t;
 }
-setInterval(tique, 180);
-setInterval(() => document.getElementById("relogio").textContent = new Date().toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "medium" }), 1000);
+setInterval(tique, 500);
 function ritmo() {
   const ps = porSeg();
-  document.getElementById("hero-rotulo").textContent = escopo === "estado" ? "Estado de Rondônia, todos os Poderes" : "Poder Executivo de Rondônia";
-  document.getElementById("r-dia").textContent = "R$ " + fmt(ps * 86400);
-  document.getElementById("r-hora").textContent = "R$ " + fmt(ps * 3600);
-  document.getElementById("r-min").textContent = "R$ " + fmt(ps * 60);
-  const s = mediaDiaria / ps; document.getElementById("r-cada").textContent = s < 90 ? `${fmt(s)} s` : `${fmt(s / 60, 1)} min`;
-  document.getElementById("hero-nota").textContent = `Conferido nas notas de empenho do Portal da Transparência em ${coleta.toLocaleDateString("pt-BR")}: ${mi(total())}. Depois disso, o contador avança no ritmo médio do ano.`;
+  $("hero-rot").textContent = escopo === "estado" ? "Estado de Rondônia, todos os Poderes" : "Poder Executivo de Rondônia";
+  $("r-dia").textContent = "R$ " + fmt(ps * 86400); $("r-hora").textContent = "R$ " + fmt(ps * 3600); $("r-min").textContent = "R$ " + fmt(ps * 60);
+  const s = mediaDiaria / ps; $("r-cada").textContent = s < 90 ? `${fmt(s)} segundos` : `${fmt(s / 60, 1)} min`;
+  $("hero-nota").textContent = `Valor conferido nas notas de empenho do Portal em ${coleta.toLocaleDateString("pt-BR")}: ${rs(total())}. Depois disso, o contador avança no ritmo médio do ano (estimativa até a próxima coleta).`;
 }
 document.querySelectorAll("#escopo button").forEach(b => b.onclick = () => { document.querySelectorAll("#escopo button").forEach(x => x.classList.toggle("on", x === b)); escopo = b.dataset.e; ultimo = ""; ritmo(); tique(); });
 
 /* VISÃO GERAL */
 function geral() {
-  ritmo(); tique();
-  document.getElementById("poderes").innerHTML = D.poderes.map(([p, v]) => `<div class="poder" data-p="${p}"><div class="n"><i style="background:${COR[p]}"></i>${p}</div><div class="trilho"><div style="width:${Math.max(1.5, 100 * v / D.poderes[0][1])}%;background:${COR[p]}"></div></div><div class="v">${miC(v)}<small>${fmt(100 * v / D.pago, 1)}%</small></div></div>`).join("");
-  document.querySelectorAll(".poder").forEach(el => el.onclick = () => { filtroPoder = el.dataset.p; abrir("orgaos"); });
-  // trajetória acumulada + leque de projeção
-  const M = C.mensal; let ac = 0; const acum = M.map(m => (ac += m.civil + m.militar));
-  const resto = 12 - M.length, centro = [], baixo = [], faixa = [];
-  for (let i = 0; i < 12; i++) {
-    if (i < M.length - 1) { centro.push(null); baixo.push(null); faixa.push(null); continue; }
-    const k = i - (M.length - 1), mu = acum[M.length - 1] + k * P.media, e = 1.96 * P.dp * Math.sqrt(k);
-    centro.push(mu); baixo.push(mu - e); faixa.push(2 * e);
-  }
-  document.getElementById("traj-titulo").innerHTML = `${mi(P.ate)} até ${MESES_L[M.length - 1]} · deve fechar em <span style="color:#86b6ef">${mi(P.proj)}</span>`;
-  g("g-traj", { grid: { left: 56, right: 18, top: 16, bottom: 26 },
-    tooltip: { trigger: "axis", formatter: ps => { const i = ps[0].dataIndex; return i < M.length ? `<b>${MESES_L[i]}</b><br>Acumulado: <b>${mi(acum[i])}</b><br>No mês: ${mi(M[i].civil + M[i].militar)}` : `<b>${MESES_L[i]} (projeção)</b><br>Mais provável: <b>${mi(centro[i])}</b><br>Faixa de 95%: ${mi(baixo[i])} a ${mi(baixo[i] + faixa[i])}`; } },
-    xAxis: { type: "category", data: MESES, boundaryGap: false, ...EIXO }, yAxis: { type: "value", ...EIXO, axisLabel: { color: "#8496ad", formatter: v => fmt(v / 1e6) + " mi" } },
-    series: [
-      { type: "line", data: baixo, stack: "leque", symbol: "none", lineStyle: { opacity: 0 }, tooltip: { show: false } },
-      { type: "line", data: faixa, stack: "leque", symbol: "none", lineStyle: { opacity: 0 }, areaStyle: { color: "rgba(57,135,229,.22)" }, tooltip: { show: false } },
-      { name: "Projeção", type: "line", data: centro, symbol: "circle", symbolSize: 8, lineStyle: { width: 2, type: [6, 5], color: "#86b6ef" }, itemStyle: { color: "#86b6ef", borderColor: "#101c30", borderWidth: 2 } },
-      { name: "Pago acumulado", type: "line", data: acum.concat(Array(resto).fill(null)), smooth: .25, symbol: "circle", symbolSize: 8, lineStyle: { width: 2.5, color: "#3987e5" }, itemStyle: { color: "#3987e5", borderColor: "#101c30", borderWidth: 2 },
-        areaStyle: { color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [{ offset: 0, color: "rgba(57,135,229,.35)" }, { offset: 1, color: "rgba(57,135,229,0)" }]) },
-        endLabel: { show: false } },
-    ] });
-  // probabilidades em anéis
-  document.getElementById("chances").innerHTML = P.probabilidades.map((_, i) => `<div class="g" id="g-ch${i}" style="min-height:120px"></div>`).join("");
-  P.probabilidades.forEach(([v, p], i) => g(`g-ch${i}`, { series: [{ type: "gauge", startAngle: 220, endAngle: -40, min: 0, max: 100, radius: "84%", center: ["50%", "50%"],
-    progress: { show: true, width: 12, roundCap: true, itemStyle: { color: p >= 70 ? "#3987e5" : p >= 30 ? "#c98500" : "#8496ad" } }, axisLine: { lineStyle: { width: 12, color: [[1, "rgba(148,178,220,.1)"]] }, roundCap: true },
+  ritmo(); ultimo = ""; tique();
+  $("poderes").innerHTML = D.poderes.map(([p, v]) => `<div class="poder" data-p="${p}"><div class="n"><i style="background:${COR[p]}"></i>${p}</div><div class="trilho"><div style="width:${Math.max(1.5, 100 * v / D.poderes[0][1])}%;background:${COR[p]}"></div></div><div class="v">${miC(v)}<small>${fmt(100 * v / D.pago, 1)}% do Estado</small></div></div>`).join("");
+  document.querySelectorAll(".poder").forEach(el => el.onclick = () => { filtroOrg = el.dataset.p; abrir("orgaos"); });
+  const M = C.mensal; let ac = 0; const acum = M.map(m => (ac += m.civil + m.militar)), centro = [], baixo = [], faixa = [];
+  for (let i = 0; i < 12; i++) { if (i < M.length - 1) { centro.push(null); baixo.push(null); faixa.push(null); continue; } const k = i - (M.length - 1), mu = acum[M.length - 1] + k * P.media, e = 1.96 * P.dp * Math.sqrt(k); centro.push(mu); baixo.push(mu - e); faixa.push(2 * e); }
+  $("traj-tit").innerHTML = `${mi(P.ate)} até ${MESL[M.length - 1]} · deve fechar em <span style="color:var(--azul)">${mi(P.proj)}</span>`;
+  g("g-traj", { grid: { left: 54, right: 16, top: 14, bottom: 26 },
+    tooltip: { trigger: "axis", formatter: ps => { const i = ps[0].dataIndex; return i < M.length ? `<b>${MESL[i]}</b><br>Acumulado: <b>${mi(acum[i])}</b><br>No mês: ${mi(M[i].civil + M[i].militar)}` : `<b>${MESL[i]} (projeção)</b><br>Mais provável: <b>${mi(centro[i])}</b><br>Faixa de 95%: ${mi(baixo[i])} a ${mi(baixo[i] + faixa[i])}`; } },
+    xAxis: { type: "category", data: MES, boundaryGap: false, ...EIXO }, yAxis: { type: "value", ...EIXO, axisLabel: { color: "#56606d", formatter: v => fmt(v / 1e6) + " mi" } },
+    series: [{ type: "line", data: baixo, stack: "l", symbol: "none", lineStyle: { opacity: 0 }, tooltip: { show: false } },
+      { type: "line", data: faixa, stack: "l", symbol: "none", lineStyle: { opacity: 0 }, areaStyle: { color: "rgba(42,120,214,.16)" }, tooltip: { show: false } },
+      { type: "line", data: centro, symbolSize: 8, lineStyle: { width: 2, type: [6, 5], color: "#2a78d6" }, itemStyle: { color: "#fff", borderColor: "#2a78d6", borderWidth: 2 } },
+      { type: "line", data: acum.concat(Array(12 - M.length).fill(null)), smooth: .25, symbolSize: 8, lineStyle: { width: 2.5, color: "#1351b4" }, itemStyle: { color: "#1351b4", borderColor: "#fff", borderWidth: 2 },
+        areaStyle: { color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [{ offset: 0, color: "rgba(19,81,180,.22)" }, { offset: 1, color: "rgba(19,81,180,0)" }]) } }] });
+  $("chances").innerHTML = P.probabilidades.map((_, i) => `<div class="g" id="g-ch${i}"></div>`).join("");
+  P.probabilidades.forEach(([v, p], i) => g(`g-ch${i}`, { series: [{ type: "gauge", startAngle: 220, endAngle: -40, min: 0, max: 100, radius: "84%", center: ["50%", "48%"],
+    progress: { show: true, width: 12, roundCap: true, itemStyle: { color: p >= 70 ? "#1351b4" : p >= 30 ? "#2a78d6" : "#86b6ef" } }, axisLine: { roundCap: true, lineStyle: { width: 12, color: [[1, "#edf1f6"]] } },
     pointer: { show: false }, axisTick: { show: false }, splitLine: { show: false }, axisLabel: { show: false }, anchor: { show: false },
-    title: { offsetCenter: [0, "96%"], color: "#b9c6d8", fontSize: 13, fontFamily: "Inter" },
-    detail: { offsetCenter: [0, "4%"], valueAnimation: true, formatter: "{value}%", color: "#fff", fontSize: 26, fontWeight: 700, fontFamily: "JetBrains Mono" },
-    data: [{ value: p, name: `passar de ${miC(v)}` }] }] }));
-  // KPIs com mini gráficos
-  const serieCivil = C.mensal.map(m => m.civil), serieMil = C.mensal.map(m => m.militar), serieTot = C.mensal.map(m => m.civil + m.militar);
-  const K = [
-    [miC(D.executivo), `pagos pelo Executivo · ${fmt(100 * D.executivo / D.pago)}% do Estado`, serieTot, "#3987e5"],
-    [miC(D.militar), `em diárias de militares · ${fmt(100 * D.militar / D.pago)}%`, serieMil, "#d95926"],
-    [fmt(D.portal.pessoas), "servidores do Executivo viajaram", D.portal.por_mes.slice(0, 11), "#199e70"],
-    ["R$ " + fmt(mediaDiaria), `diária média · a mais comum é R$ ${fmt(E.valores_diaria[0][0])}`, null, null],
-    [fmt(D.orgaos_pagadores), "órgãos e fundos pagaram diárias", null, null],
-  ];
-  document.getElementById("kpis").innerHTML = K.map(([b, s, serie], i) => `<div class="p kpi"><div class="txt"><b>${b}</b><span>${s}</span></div>${serie ? `<div class="spark" id="sp${i}"></div>` : ""}</div>`).join("");
-  K.forEach(([, , serie, cor], i) => serie && g(`sp${i}`, { grid: { left: 2, right: 2, top: 4, bottom: 4 }, xAxis: { type: "category", show: false, data: serie.map((_, j) => MESES[j]) }, yAxis: { type: "value", show: false },
-    tooltip: { trigger: "axis", valueFormatter: v => i === 2 ? mi(v) : mi(v) },
-    series: [{ type: "line", data: serie, smooth: .3, symbol: "none", lineStyle: { width: 2, color: cor }, areaStyle: { color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [{ offset: 0, color: cor + "66" }, { offset: 1, color: cor + "00" }]) } }] }));
+    title: { offsetCenter: [0, "98%"], color: "#333d4a", fontSize: 13, fontFamily: "Inter" }, detail: { offsetCenter: [0, "2%"], valueAnimation: true, formatter: "{value}%", color: "#071d41", fontSize: 26, fontWeight: 700, fontFamily: "JetBrains Mono" },
+    data: [{ value: p, name: `passar de ${miC(v)}` }] }] }, true));
+  const K = [[miC(D.executivo), `pagos pelo Executivo · ${fmt(100 * D.executivo / D.pago)}% do Estado`, C.mensal.map(m => m.civil + m.militar)], [miC(D.militar), `em diárias de militares · ${fmt(100 * D.militar / D.pago)}%`, C.mensal.map(m => m.militar)],
+    [fmt(D.portal.pessoas), "servidores do Executivo viajaram", D.portal.por_mes.slice(0, 11)], ["R$ " + fmt(mediaDiaria), `diária média · a mais comum é R$ ${fmt(E.valores_diaria[0][0])}`], [fmt(D.orgaos_pagadores), "órgãos e fundos pagaram diárias"]];
+  $("kpis").innerHTML = K.map(([b, s, se], i) => `<div class="p kpi"><div class="t"><b>${b}</b><span>${s}</span></div>${se ? `<div class="sp" id="sp${i}"></div>` : ""}</div>`).join("");
+  K.forEach(([, , se], i) => se && g(`sp${i}`, { grid: { left: 2, right: 2, top: 4, bottom: 4 }, xAxis: { type: "category", show: false, data: se.map((_, j) => MESL[j]) }, yAxis: { type: "value", show: false }, tooltip: { trigger: "axis", valueFormatter: v => mi(v) },
+    series: [{ type: "line", data: se, smooth: .3, symbol: "none", lineStyle: { width: 2, color: "#1351b4" }, areaStyle: { color: "rgba(19,81,180,.12)" } }] }, true));
 }
 
-/* QUEM PAGA */
-let filtroPoder = "Todos", pagina = 0, foco = null; const POR_PAG = 10;
-document.getElementById("busca").oninput = () => { pagina = 0; ranking(); };
-document.getElementById("tipo").onchange = () => { pagina = 0; ranking(); };
-document.getElementById("ant").onclick = () => { pagina--; ranking(); };
-document.getElementById("prox").onclick = () => { pagina++; ranking(); };
-document.getElementById("fechar").onclick = () => { document.getElementById("gaveta").classList.remove("on"); foco = null; ranking(); };
-function filtros() {
-  document.getElementById("f-poder").innerHTML = ["Todos", ...D.poderes.map(p => p[0])].map(p => `<button class="chip ${p === filtroPoder ? "on" : ""}" data-p="${p}">${p !== "Todos" ? `<i style="background:${COR[p]}"></i>` : ""}${p}</button>`).join("");
-  document.querySelectorAll("#f-poder .chip").forEach(c => c.onclick = () => { filtroPoder = c.dataset.p; pagina = 0; filtros(); ranking(); mapa(); });
+/* ÓRGÃOS */
+let filtroOrg = "Todos", orgAtual = null, subOrg = "viagens", pagOrg = 0, buscaTab = "", ordOrg = null;
+const cache = {};
+const ORGS = D.orgaos.slice().sort((a, b) => (b.pago || b.portal) - (a.pago || a.portal));
+$("busca-org").oninput = lista;
+function chips() {
+  $("chips-org").innerHTML = ["Todos", ...D.poderes.map(p => p[0])].map(p => `<button class="chip ${p === filtroOrg ? "on" : ""}" data-p="${p}">${p !== "Todos" ? `<i style="background:${COR[p]}"></i>` : ""}${p === "Assembleia Legislativa" ? "Assembleia" : p}</button>`).join("");
+  document.querySelectorAll("#chips-org .chip").forEach(c => c.onclick = () => { filtroOrg = c.dataset.p; chips(); lista(); });
 }
 function lista() {
-  const q = semAc(document.getElementById("busca").value), campo = document.getElementById("tipo").value;
-  return [campo, D.pagadores.filter(p => (filtroPoder === "Todos" || p.poder === filtroPoder) && (!q || semAc(p.sigla + " " + p.nome).includes(q)) && p[campo] > 0).sort((a, b) => b[campo] - a[campo])];
+  const q = semAc($("busca-org").value), l = ORGS.filter(o => (filtroOrg === "Todos" || o.poder === filtroOrg) && (!q || semAc(o.sigla + " " + o.nome).includes(q)));
+  const max = Math.max(...ORGS.map(o => o.pago || o.portal));
+  $("org-cont").textContent = `${l.length} ${l.length === 1 ? "órgão" : "órgãos, autarquias e fundos"}`;
+  $("itens-org").innerHTML = l.map(o => `<div class="item ${orgAtual === o.id ? "on" : ""}" data-id="${o.id}"><b>${SIGLA(o.sigla)}</b><div class="vv">${o.pago ? miC(o.pago) : `<span style="color:var(--t3);font:500 12px Inter">só viagens</span>`}</div><span>${o.nome}</span><div class="mb"><div style="width:${100 * (o.pago || o.portal) / max}%;background:${COR[o.poder]}"></div></div></div>`).join("") || `<div class="vazio">Nenhum órgão encontrado.</div>`;
+  document.querySelectorAll("#itens-org .item").forEach(el => el.onclick = () => detalhe(el.dataset.id));
 }
-function ranking() {
-  const [campo, l] = lista(), max = l[0]?.[campo] || 1, base = l.reduce((s, p) => s + p[campo], 0), paginas = Math.max(1, Math.ceil(l.length / POR_PAG));
-  pagina = Math.max(0, Math.min(pagina, paginas - 1));
-  document.getElementById("rank-titulo").textContent = `${l.length} órgãos e fundos · ${mi(base)}`;
-  document.getElementById("ranking").innerHTML = l.slice(pagina * POR_PAG, (pagina + 1) * POR_PAG).map((p, i) => `
-    <div class="linha ${foco === p.sigla ? "foco" : ""}" data-s="${p.sigla}"><div class="pos">${pagina * POR_PAG + i + 1}</div>
-    <div class="o"><b>${SIGLA(p.sigla)}</b><span title="${p.nome}">${p.nome}</span></div>
-    <div class="barra" style="width:${Math.max(3, 100 * p[campo] / max)}%">${campo === "pago" ? `${p.civil > 0 ? `<div class="c" style="flex:${p.civil};background:${COR[p.poder]}"></div>` : ""}${p.militar > 0 ? `<div class="m" style="flex:${p.militar};background:${listra(COR[p.poder])}"></div>` : ""}` : `<div style="flex:1;border-radius:4px;background:${campo === "civil" ? COR[p.poder] : listra(COR[p.poder])}"></div>`}</div>
-    <div class="v">${miC(p[campo])}<small>${fmt(100 * p[campo] / base, 1)}%</small></div></div>`).join("") || `<p style="color:var(--t3);padding:20px">Nenhum órgão encontrado.</p>`;
-  document.querySelectorAll("#ranking .linha").forEach(el => el.onclick = () => detalhe(el.dataset.s));
-  document.getElementById("pag").textContent = `Página ${pagina + 1} de ${paginas}`;
-  document.getElementById("ant").disabled = pagina === 0; document.getElementById("prox").disabled = pagina >= paginas - 1;
+async function detalhe(id) {
+  orgAtual = id; pagOrg = 0; buscaTab = ""; ordOrg = null; lista();
+  const o = ORGS.find(x => x.id === id);
+  $("det").innerHTML = `<div class="vazio">Carregando ${SIGLA(o.sigla)}…</div>`;
+  if (!cache[id]) { try { cache[id] = await (await fetch(`diarometro-dados/${id}.json`)).json(); } catch (e) { cache[id] = { notas: [], viagens: [], erro: true }; } }
+  const d = cache[id]; if (orgAtual !== id) return;
+  subOrg = d.viagens.length ? "viagens" : "notas";
+  const pos = o.pago ? D.pagadores.findIndex(p => p.sigla === o.sigla) + 1 : null, cob = o.pago && o.portal ? Math.min(100, 100 * o.portal / o.pago) : null;
+  const ks = [
+    [o.pago ? mi(o.pago) : "—", o.pago ? `pagos em ${D.ano}${pos ? ` · ${pos}º do Estado` : ""}` : "pago por outra unidade (ex.: SUGESP)"],
+    [o.pago ? fmt(100 * o.pago / D.pago, 1) + "%" : "—", "do total do Estado"],
+    [o.pago ? `${fmt(100 * o.civil / o.pago)}% · ${fmt(100 * o.militar / o.pago)}%` : "—", "civis · militares"],
+    [fmt(o.notas), "notas de empenho de diárias"],
+    [fmt(o.viagens), `viagens no Portal · ${fmt(d.viagens.length)} deslocamentos de ${fmt(o.pessoas)} servidores`],
+    [cob != null ? fmt(cob) + "%" : o.pago ? "0%" : "—", "do pago está detalhado viagem por viagem"],
+  ];
+  $("det").innerHTML = `
+    <div class="det-topo"><div><div class="rot">${o.poder}</div><h2>${SIGLA(o.sigla)}</h2><div class="nome">${o.nome}</div></div><span class="tag"><i style="background:${COR[o.poder]}"></i>${o.poder}</span></div>
+    <div class="det-kpis">${ks.map(([b, s], i) => `<div class="p dk"><b>${b}</b><span>${s}</span>${i === 5 && cob != null ? `<div class="cob"><div style="width:0"></div></div>` : ""}</div>`).join("")}</div>
+    <div class="det-corpo">
+      <div class="p"><div class="rot">Viagens por mês</div><h3>${d.viagens.length ? "Valor das viagens detalhadas, pelo mês de início" : "Notas de empenho por mês de emissão"}</h3><div class="g" id="g-org"></div></div>
+      <div class="p"><div class="sub" id="sub-org"><button data-t="viagens" class="${subOrg === "viagens" ? "on" : ""}">Deslocamentos (${fmt(d.viagens.length)})</button><button data-t="notas" class="${subOrg === "notas" ? "on" : ""}">Notas de empenho (${fmt(d.notas.length)})</button></div>
+        <div class="barra-tab"><input class="busca" id="busca-tab" placeholder="Filtrar por data, número ou valor"><button class="botao" id="csv-org">Baixar CSV</button></div>
+        <div class="tw"><table><thead><tr id="cab-org"></tr></thead><tbody id="corpo-org"></tbody></table></div>
+        <div class="pag"><button class="botao" id="ant-org">‹ Anterior</button><span id="info-org"></span><button class="botao" id="prox-org">Próxima ›</button></div></div>
+    </div>`;
+  requestAnimationFrame(() => { const b = document.querySelector(".cob div"); if (b) b.style.width = cob + "%"; });
+  document.querySelectorAll("#sub-org button").forEach(b => b.onclick = () => { subOrg = b.dataset.t; pagOrg = 0; document.querySelectorAll("#sub-org button").forEach(x => x.classList.toggle("on", x === b)); tabOrg(); });
+  $("busca-tab").oninput = e => { buscaTab = semAc(e.target.value); pagOrg = 0; tabOrg(); };
+  $("ant-org").onclick = () => { pagOrg--; tabOrg(); }; $("prox-org").onclick = () => { pagOrg++; tabOrg(); };
+  $("csv-org").onclick = () => subOrg === "viagens"
+    ? csv(`diarias-${o.sigla}-viagens.csv`, ["Início", "Fim", "Dias", "Diárias", "Valor da diária", "Total", "Autorização", "Link"], d.viagens.map(v => [v[0], v[1], v[2], fmt(v[3], 1), fmt(v[4], 2), fmt(v[5], 2), v[6], PORTAL_DIA + "/detalhes" + v[7]]))
+    : csv(`diarias-${o.sigla}-notas.csv`, ["Data", "Nota de empenho", "Credor", "Tipo", "Empenhado", "Pago"], d.notas.map(n => [n[0], n[1], n[2], n[3], fmt(n[4], 2), fmt(n[5], 2)]));
+  // gráfico por mês
+  const pm = Array(12).fill(0);
+  if (d.viagens.length) d.viagens.forEach(v => { const m = +v[0].slice(3, 5); if (v[0].slice(6) == D.ano && m) pm[m - 1] += v[5]; });
+  else d.notas.forEach(n => { const m = +n[0].slice(3, 5); if (m) pm[m - 1] += n[5]; });
+  g("g-org", { grid: { left: 54, right: 10, top: 18, bottom: 26 }, tooltip: { trigger: "axis", axisPointer: { type: "shadow", shadowStyle: { color: "rgba(19,81,180,.06)" } }, valueFormatter: v => mi(v) },
+    xAxis: { type: "category", data: MES, ...EIXO }, yAxis: { type: "value", ...EIXO, axisLabel: { color: "#56606d", formatter: v => miC(v).replace("R$ ", "") } },
+    series: [{ type: "bar", data: pm, barMaxWidth: 26, itemStyle: { color: COR[o.poder], borderRadius: [4, 4, 0, 0] } }] }, true);
+  tabOrg();
 }
-const MESMO = { CBOMB: "CBM", PM: "PM", DER: "DER", DETRAN: "DETRAN", SEJUS: "SEJUS", SEDUC: "SEDUC", PC: "PC", SESDEC: "SESDEC", SEDAM: "SEDAM", AGEVISA: "AGEVISA", SEAS: "SEAS", SEPAT: "SEPAT", SEJUCEL: "SEJUCEL", Idaron: "IDARON", FHEMERON: "FHEMERON", SEOSP: "SEOSP", SEDEC: "SEDEC", SEAGRI: "SEAGRI", Iperon: "IPERON", SEFIN: "SEFIN", EMATER: "EMATER", SETUR: "SETUR", FEASE: "FEASE", IPEM: "IPEM", IDEP: "IDEP", SEGEP: "SEGEP", SEPOG: "SEPOG", AGERO: "AGERO", SUPEL: "SUPEL", SI: "SI", JUCER: "JUCER", SUGESP: "SUGESP", CGE: "CGE", FUNCER: "FUNCER", SETIC: "SETIC", PGE: "PGE", POLITEC: "POLITEC", COGES: "COGES" };
-function detalhe(sigla) {
-  const p = D.pagadores.find(x => x.sigla === sigla); if (!p) return;
-  foco = sigla; ranking();
-  const pos = D.pagadores.indexOf(p) + 1, doPoder = D.poderes.find(x => x[0] === p.poder)[1];
-  const v = MESMO[sigla] && D.viajou.find(x => x.sigla === MESMO[sigla]);
-  const cob = v ? Math.min(100, 100 * v.valor / p.pago) : null;
-  document.getElementById("gaveta-corpo").innerHTML = `
-    <div class="rot">${pos}º do Estado</div><h2>${SIGLA(p.sigla)}</h2><div style="color:var(--t2);font-size:14px">${p.nome}</div>
-    <span class="poder-tag"><i style="background:${COR[p.poder]}"></i>${p.poder} · ${fmt(100 * p.pago / doPoder, 1)}% do Poder</span>
-    <div class="grande">${mi(p.pago)}</div>
-    <div class="grid2"><div class="mini"><b>${fmt(100 * p.pago / D.pago, 1)}%</b><span>do total do Estado</span></div><div class="mini"><b>${fmt(p.notas)}</b><span>${p.notas === 1 ? "nota de empenho" : "notas de empenho"}</span></div></div>
-    <div class="g" id="g-rosca" style="min-height:170px"></div>
-    ${v ? `<div><div style="display:flex;justify-content:space-between;font-size:13px;color:var(--t2);margin-bottom:6px"><span>Detalhado viagem por viagem no Portal</span><b class="num" style="color:#fff">${fmt(cob)}%</b></div><div class="cobertura"><div style="width:0"></div></div>
-      <div style="font-size:12.5px;color:var(--t3);margin-top:6px">${fmt(v.viagens)} viagens · ${fmt(v.pessoas)} servidores · R$ ${fmt(v.pessoas ? v.valor / v.pessoas : 0)} por servidor</div></div>
-      <a href="${PORTAL}/diarias?Exercicio=${D.ano}&MesInicial=1&MesFinal=12&Orgao=${encodeURIComponent(v.codigo_portal)}" target="_blank" rel="noopener">Ver as diárias no Portal →</a>`
-      : `<div style="font-size:13px;color:var(--t3)">${p.poder === "Executivo" ? "Este órgão ou fundo não aparece como órgão próprio na consulta de diárias do Portal." : "Este Poder publica as diárias no próprio portal de transparência."}</div>`}`;
-  document.getElementById("gaveta").classList.add("on");
-  requestAnimationFrame(() => { const b = document.querySelector(".cobertura div"); if (b) b.style.width = cob + "%";
-    g("g-rosca", { tooltip: { trigger: "item", formatter: i => `${i.name}: <b>${mi(i.value)}</b> (${fmt(i.percent)}%)` }, legend: { bottom: 0, textStyle: { color: "#b9c6d8" }, itemWidth: 10, itemHeight: 10 },
-      series: [{ type: "pie", radius: ["52%", "78%"], center: ["50%", "44%"], padAngle: 2, itemStyle: { borderRadius: 6 }, label: { show: true, color: "#eef3fa", formatter: i => `${fmt(i.percent)}%`, fontWeight: 700 },
-        data: [{ name: "Civis", value: p.civil, itemStyle: { color: "#3987e5" } }, { name: "Militares", value: p.militar, itemStyle: { color: "#d95926" } }].filter(x => x.value > 0) }] }); });
+const COLS_V = [["Início", 0], ["Fim", 1], ["Dias", 2, 1], ["Diárias", 3, 1], ["Valor da diária", 4, 1], ["Total", 5, 1], ["Prova", -1]];
+const COLS_N = [["Data", 0], ["Nota de empenho", 1], ["Credor", 2], ["Tipo", 3], ["Empenhado", 4, 1], ["Pago", 5, 1], ["Conferir", -1]];
+const dataOrd = s => s ? s.slice(6) + s.slice(3, 5) + s.slice(0, 2) : "";
+function tabOrg() {
+  const d = cache[orgAtual], ehV = subOrg === "viagens", cols = ehV ? COLS_V : COLS_N, POR = 15;
+  let l = (ehV ? d.viagens : d.notas).filter(r => !buscaTab || semAc(r.slice(0, 7).join(" ") + " " + fmt(r[5], 2)).includes(buscaTab));
+  if (ordOrg) { const [k, asc] = ordOrg; l = l.slice().sort((a, b) => (asc ? 1 : -1) * (k <= 1 && typeof a[k] === "string" && a[k].includes("/") ? dataOrd(a[k]).localeCompare(dataOrd(b[k])) : typeof a[k] === "string" ? a[k].localeCompare(b[k]) : a[k] - b[k])); }
+  const pags = Math.max(1, Math.ceil(l.length / POR)); pagOrg = Math.max(0, Math.min(pagOrg, pags - 1));
+  $("cab-org").innerHTML = cols.map(([t, k, n]) => `<th class="${n ? "n" : ""} ${ordOrg && ordOrg[0] === k ? "ord" + (ordOrg[1] ? " asc" : "") : ""}" data-k="${k}">${t}</th>`).join("");
+  document.querySelectorAll("#cab-org th").forEach(th => th.onclick = () => { const k = +th.dataset.k; if (k < 0) return; ordOrg = ordOrg && ordOrg[0] === k ? [k, !ordOrg[1]] : [k, false]; pagOrg = 0; tabOrg(); });
+  $("corpo-org").innerHTML = l.slice(pagOrg * POR, (pagOrg + 1) * POR).map(r => ehV
+    ? `<tr><td>${r[0]}</td><td>${r[1]}</td><td class="n">${r[2] ?? "—"}</td><td class="n">${fmt(r[3], 1)}${r[8] ? ` <span class="selo x" title="Quantidade corrigida pelo valor pago: o Portal publica um número impossível">corrigida</span>` : ""}</td><td class="n">${rs(r[4])}</td><td class="n"><b>${rs(r[5])}</b></td><td><a href="${PORTAL_DIA}/detalhes${r[7]}" target="_blank" rel="noopener">ver viagem ↗</a></td></tr>`
+    : `<tr><td>${r[0]}</td><td class="num">${r[1]}</td><td class="quebra">${r[2]}</td><td><span class="selo ${r[3] === "civil" ? "c" : "m"}">${r[3]}</span></td><td class="n">${rs(r[4])}</td><td class="n"><b>${rs(r[5])}</b></td><td><a href="${PORTAL_EMP}" target="_blank" rel="noopener" onclick="conferir('${r[1]}')">conferir ↗</a></td></tr>`).join("") || `<tr><td colspan="7" class="vazio">${ehV ? "Este órgão não tem viagens detalhadas na consulta de diárias do Portal." : "Sem notas de empenho de diárias neste órgão (as diárias dele são pagas por outra unidade)."}</td></tr>`;
+  $("info-org").textContent = `${fmt(l.length)} ${ehV ? "deslocamentos" : "notas"} · página ${pagOrg + 1} de ${pags}`;
+  $("ant-org").disabled = pagOrg === 0; $("prox-org").disabled = pagOrg >= pags - 1;
 }
-function mapa() {
-  document.getElementById("leg-mapa").innerHTML = D.poderes.map(([p]) => `<span><i style="background:${COR[p]}"></i>${p}</span>`).join("");
-  const dados = D.poderes.filter(([p]) => filtroPoder === "Todos" || p === filtroPoder).map(([poder, v]) => ({ name: poder, value: v, itemStyle: { color: COR[poder] },
-    children: D.pagadores.filter(p => p.poder === poder).map(p => ({ name: SIGLA(p.sigla), sigla: p.sigla, value: p.pago, nome: p.nome })) }));
-  const c = g("g-mapa", { tooltip: { formatter: i => `<b>${i.name}</b>${i.data.nome ? `<br><span style="color:#b9c6d8">${i.data.nome}</span>` : ""}<br>${mi(i.value)} · ${fmt(100 * i.value / D.pago, 1)}% do Estado` },
-    series: [{ type: "treemap", roam: false, nodeClick: false, breadcrumb: { show: false }, top: 6, left: 0, right: 0, bottom: 6, squareRatio: .9,
-      label: { formatter: i => `{s|${i.name}}\n{v|${miC(i.value)}}`, rich: { s: { fontFamily: "Inter", fontWeight: 700, fontSize: 13, color: "#fff" }, v: { fontFamily: "JetBrains Mono", fontSize: 12, color: "rgba(255,255,255,.85)", padding: [3, 0, 0, 0] } } },
-      upperLabel: { show: true, height: 26, color: "#fff", fontWeight: 700, fontSize: 13, formatter: i => `${i.name} · ${miC(i.value)}` },
-      itemStyle: { borderColor: "#101c30", borderWidth: 2, gapWidth: 2, borderRadius: 6 },
-      levels: [{ itemStyle: { borderWidth: 0, gapWidth: 6 }, upperLabel: { show: false } }, { itemStyle: { gapWidth: 2, borderColor: "#101c30", borderWidth: 3 }, colorSaturation: [.35, .6] },
-        { colorSaturation: [.3, .65], itemStyle: { borderColorSaturation: .7, gapWidth: 1, borderWidth: 1 } }],
-      emphasis: { itemStyle: { borderColor: "#fff", borderWidth: 2 } },
-      data: dados }] });
-  c && c.off("click"); c && c.on("click", i => { if (i.data.sigla) detalhe(i.data.sigla); else if (D.poderes.some(p => p[0] === i.name)) { filtroPoder = i.name; filtros(); ranking(); mapa(); } });
-}
-function orgaos() { filtros(); ranking(); mapa(); }
+function orgaos() { chips(); lista(); if (!orgAtual) { const l = ORGS.filter(o => filtroOrg === "Todos" || o.poder === filtroOrg); if (l[0]) detalhe(l[0].id); } else if (graficos["g-org"]) graficos["g-org"].resize(); }
 
-/* LINHA DO TEMPO */
+/* MÊS A MÊS */
 function tempo() {
   const M = C.mensal, tot = M.map(m => m.civil + m.militar), pico = tot.indexOf(Math.max(...tot));
   const xs = M.slice(1).map((_, i) => i), ys = tot.slice(1), mx = xs.reduce((a, b) => a + b) / xs.length, my = ys.reduce((a, b) => a + b) / ys.length;
-  const incl = xs.reduce((s, x, i) => s + (x - mx) * (ys[i] - my), 0) / xs.reduce((s, x) => s + (x - mx) ** 2, 0);
-  const mil = M.reduce((s, m) => s + m.militar, 0) / M.reduce((s, m) => s + m.civil + m.militar, 0);
-  document.getElementById("stats-tempo").innerHTML = [
-    ["Média mensal", mi(P.media), "de fevereiro em diante (janeiro é atípico)"],
-    ["Mês de pico", `${MESES_L[pico]}`, `${mi(tot[pico])} pagos no mês`],
-    ["Tendência", `${incl >= 0 ? "+" : "−"}${miC(Math.abs(incl))}/mês`, "inclinação da reta de mínimos quadrados"],
-    ["Variação", `${fmt(100 * P.dp / P.media)}%`, "coeficiente de variação entre os meses"],
-    ["Peso militar", `${fmt(100 * mil)}%`, "das diárias pagas no Executivo"],
-  ].map(([r, b, s]) => `<div class="p stat"><div class="rot">${r}</div><b>${b}</b><span>${s}</span></div>`).join("");
-  const proj = MESES.map((_, i) => i < M.length ? null : P.media), err = MESES.map((_, i) => i < M.length ? null : [P.media - 1.96 * P.dp, P.media + 1.96 * P.dp]);
-  g("g-meses", { grid: { left: 60, right: 20, top: 48, bottom: 30 }, legend: { top: 4, textStyle: { color: "#b9c6d8", fontSize: 13 }, itemWidth: 12, itemHeight: 12, itemGap: 18 },
-    tooltip: { trigger: "axis", axisPointer: { type: "shadow", shadowStyle: { color: "rgba(148,178,220,.06)" } }, formatter: ps => { const i = ps[0].dataIndex; if (i >= M.length) return `<b>${MESES_L[i]} (projeção)</b><br>Mais provável: <b>${mi(P.media)}</b><br>95%: ${mi(err[i][0])} a ${mi(err[i][1])}`;
-      return `<b>${MESES_L[i]}</b><br>Civis: ${mi(M[i].civil)}<br>Militares: ${mi(M[i].militar)}<br>Total: <b>${mi(tot[i])}</b><br><span style="color:#ff8a8a">Portal detalha: ${mi(D.portal.por_mes[i])}</span>`; } },
-    xAxis: { type: "category", data: MESES_L.map(m => m[0].toUpperCase() + m.slice(1, 3)), ...EIXO }, yAxis: { type: "value", max: Math.ceil(Math.max(...tot, P.media + 1.96 * P.dp) / 5e6) * 5e6, ...EIXO, axisLabel: { color: "#8496ad", formatter: v => fmt(v / 1e6) + " mi" } },
-    series: [
-      { name: "Civis", type: "bar", stack: "t", barMaxWidth: 46, data: MESES.map((_, i) => M[i]?.civil ?? null), itemStyle: { color: "#3987e5", borderRadius: [0, 0, 4, 4], borderColor: "#101c30", borderWidth: 1 } },
-      { name: "Militares", type: "bar", stack: "t", data: MESES.map((_, i) => M[i]?.militar ?? null), itemStyle: { color: "#d95926", borderRadius: [4, 4, 0, 0], borderColor: "#101c30", borderWidth: 1 },
-        label: { show: true, position: "top", color: "#eef3fa", fontFamily: "JetBrains Mono", fontSize: 12, formatter: p => fmt(tot[p.dataIndex] / 1e6, 1) } },
-      { name: "Projeção", type: "bar", stack: "t", data: proj, itemStyle: { color: "rgba(57,135,229,.12)", borderColor: "#86b6ef", borderType: [5, 4], borderWidth: 1.5, borderRadius: 4 },
-        label: { show: true, position: "top", color: "#86b6ef", fontFamily: "JetBrains Mono", fontSize: 12, formatter: p => p.value ? fmt(p.value / 1e6, 1) : "" } },
-      { name: "Faixa de 95%", type: "custom", data: err.map((e, i) => e ? [i, e[0], e[1]] : null).filter(Boolean), z: 5, tooltip: { show: false },
-        renderItem: (params, api) => { const x = api.coord([api.value(0), api.value(1)])[0], y1 = api.coord([api.value(0), api.value(1)])[1], y2 = api.coord([api.value(0), api.value(2)])[1], w = 10;
-          return { type: "group", children: [{ type: "line", shape: { x1: x, y1, x2: x, y2 }, style: { stroke: "#86b6ef", lineWidth: 2 } }, { type: "line", shape: { x1: x - w, y1, x2: x + w, y2: y1 }, style: { stroke: "#86b6ef", lineWidth: 2 } }, { type: "line", shape: { x1: x - w, y1: y2, x2: x + w, y2 }, style: { stroke: "#86b6ef", lineWidth: 2 } }] }; } },
-      { name: "Detalhado no Portal", type: "line", data: D.portal.por_mes.map((v, i) => i < 11 ? v : null), smooth: .3, symbol: "circle", symbolSize: 8, z: 6, lineStyle: { width: 2.5, color: "#ff8a8a" }, itemStyle: { color: "#ff8a8a", borderColor: "#101c30", borderWidth: 2 } },
-    ] });
+  const incl = xs.reduce((s, x, i) => s + (x - mx) * (ys[i] - my), 0) / xs.reduce((s, x) => s + (x - mx) ** 2, 0), mil = M.reduce((s, m) => s + m.militar, 0) / M.reduce((s, m) => s + m.civil + m.militar, 0);
+  $("stats-tempo").innerHTML = [["Média mensal", mi(P.media), "de fevereiro em diante (janeiro é atípico)"], ["Mês de pico", MESL[pico], `${mi(tot[pico])} pagos no mês`], ["Tendência", `${incl >= 0 ? "+" : "−"}${miC(Math.abs(incl))} por mês`, "inclinação da reta de mínimos quadrados"],
+    ["Variação", fmt(100 * P.dp / P.media) + "%", "coeficiente de variação entre os meses"], ["Peso militar", fmt(100 * mil) + "%", "das diárias pagas no Executivo"]].map(([r, b, s]) => `<div class="p stat"><div class="rot">${r}</div><b>${b}</b><span>${s}</span></div>`).join("");
+  const err = MES.map((_, i) => i < M.length ? null : [P.media - 1.96 * P.dp, P.media + 1.96 * P.dp]);
+  g("g-meses", { grid: { left: 58, right: 18, top: 46, bottom: 28 }, legend: { top: 4, textStyle: { color: "#333d4a", fontSize: 13 }, itemWidth: 12, itemHeight: 12, itemGap: 18 },
+    tooltip: { trigger: "axis", axisPointer: { type: "shadow", shadowStyle: { color: "rgba(19,81,180,.06)" } }, formatter: ps => { const i = ps[0].dataIndex; return i >= M.length ? `<b>${MESL[i]} (projeção)</b><br>Mais provável: <b>${mi(P.media)}</b><br>95%: ${mi(err[i][0])} a ${mi(err[i][1])}` : `<b>${MESL[i]}</b><br>Civis: ${mi(M[i].civil)}<br>Militares: ${mi(M[i].militar)}<br>Total: <b>${mi(tot[i])}</b><br><span style="color:#c1121f">Portal detalha: ${mi(D.portal.por_mes[i])}</span>`; } },
+    xAxis: { type: "category", data: MESL.map(m => m[0].toUpperCase() + m.slice(1, 3)), ...EIXO }, yAxis: { type: "value", max: Math.ceil(Math.max(...tot, P.media + 1.96 * P.dp) / 5e6) * 5e6, ...EIXO, axisLabel: { color: "#56606d", formatter: v => fmt(v / 1e6) + " mi" } },
+    series: [{ name: "Civis", type: "bar", stack: "t", barMaxWidth: 44, data: MES.map((_, i) => M[i]?.civil ?? null), itemStyle: { color: CIVIL, borderColor: "#fff", borderWidth: 1 } },
+      { name: "Militares", type: "bar", stack: "t", data: MES.map((_, i) => M[i]?.militar ?? null), itemStyle: { color: MILITAR, borderRadius: [4, 4, 0, 0], borderColor: "#fff", borderWidth: 1 }, label: { show: true, position: "top", color: "#111827", fontFamily: "JetBrains Mono", fontSize: 12, formatter: p => fmt(tot[p.dataIndex] / 1e6, 1) } },
+      { name: "Projeção", type: "bar", stack: "t", data: MES.map((_, i) => i < M.length ? null : P.media), itemStyle: { color: "rgba(42,120,214,.1)", borderColor: "#2a78d6", borderType: [5, 4], borderWidth: 1.5, borderRadius: 4 }, label: { show: true, position: "insideTop", color: "#1351b4", fontFamily: "JetBrains Mono", fontSize: 12, formatter: p => p.value ? fmt(p.value / 1e6, 1) : "" } },
+      { name: "Faixa de 95%", type: "custom", z: 5, tooltip: { show: false }, data: err.map((e, i) => e ? [i, e[0], e[1]] : null).filter(Boolean), itemStyle: { color: "#1351b4" },
+        renderItem: (pr, api) => { const x = api.coord([api.value(0), 0])[0], a = api.coord([api.value(0), api.value(1)])[1], b = api.coord([api.value(0), api.value(2)])[1], st = { stroke: "#1351b4", lineWidth: 2 };
+          return { type: "group", children: [{ type: "line", shape: { x1: x, y1: a, x2: x, y2: b }, style: st }, { type: "line", shape: { x1: x - 9, y1: a, x2: x + 9, y2: a }, style: st }, { type: "line", shape: { x1: x - 9, y1: b, x2: x + 9, y2: b }, style: st }] }; } },
+      { name: "Detalhado no Portal", type: "line", z: 6, data: D.portal.por_mes.map((v, i) => i < 11 ? v : null), smooth: .3, symbolSize: 7, lineStyle: { width: 2.5, color: "#c1121f" }, itemStyle: { color: "#c1121f", borderColor: "#fff", borderWidth: 2 } }] });
 }
 
 /* VIAGENS */
 function viagens() {
   const totV = E.duracao.reduce((s, d) => s + d[1], 0);
-  document.getElementById("stats-viagens").innerHTML = [
-    ["Deslocamentos", fmt(totV), `de ${fmt(D.portal.pessoas)} servidores`],
-    ["Mediana por servidor", "R$ " + fmt(E.mediana_valor), "metade recebeu até isso no ano"],
-    ["Percentil 90", "R$ " + fmt(E.p90_valor), "a partir daqui estão os 10% que mais receberam"],
-    ["Mais de 100 diárias", fmt(E.mais_de_100_dias), `servidores · ${fmt(E.mais_de_60_dias)} passam de 60`],
-    ["Fim de semana", fmt(E.fim_de_semana, 1) + "%", "das viagens começam no sábado ou domingo"],
-  ].map(([r, b, s]) => `<div class="p stat"><div class="rot">${r}</div><b>${b}</b><span>${s}</span></div>`).join("");
-  const DIAS = ["Seg", "Ter", "Qua", "Qui", "Sex", "Sáb", "Dom"], maxC = Math.max(...E.calor.map(c => c[2]));
-  g("g-calor", { grid: { left: 44, right: 14, top: 10, bottom: 46 }, tooltip: { formatter: i => `<b>${DIAS[i.value[1]]} · ${MESES_L[i.value[0]]}</b><br>${fmt(i.value[2])} viagens começaram` },
-    xAxis: { type: "category", data: MESES.map(m => m[0].toUpperCase() + m.slice(1)), ...EIXO, splitArea: { show: false } }, yAxis: { type: "category", data: DIAS, inverse: true, ...EIXO },
-    visualMap: { min: 0, max: maxC, calculable: false, orient: "horizontal", left: "center", bottom: 0, itemWidth: 12, itemHeight: 140, textStyle: { color: "#8496ad" }, inRange: { color: ["#122640", "#184f95", "#2a78d6", "#6da7ec", "#cde2fb"] }, text: ["mais", "menos"] },
-    series: [{ type: "heatmap", data: E.calor, itemStyle: { borderColor: "#101c30", borderWidth: 3, borderRadius: 5 }, emphasis: { itemStyle: { borderColor: "#fff", borderWidth: 2 } } }] });
-  document.getElementById("lorenz-titulo").innerHTML = `10% dos servidores ficam com <span style="color:#86b6ef">${fmt(E.top10)}%</span> do valor · Gini ${fmt(E.gini, 2)}`;
-  g("g-lorenz", { grid: { left: 48, right: 18, top: 14, bottom: 42 }, tooltip: { trigger: "axis", formatter: ps => { const p = ps.find(x => x.seriesName === "Lorenz"); return p ? `Os ${fmt(p.value[0])}% que menos recebem<br>ficam com <b>${fmt(p.value[1], 1)}%</b> do valor` : ""; } },
-    xAxis: { type: "value", max: 100, name: "% dos servidores (do que menos recebe ao que mais recebe)", nameLocation: "middle", nameGap: 28, nameTextStyle: { color: "#8496ad" }, ...EIXO, axisLabel: { color: "#8496ad", formatter: "{value}%" } },
-    yAxis: { type: "value", max: 100, ...EIXO, axisLabel: { color: "#8496ad", formatter: "{value}%" } },
-    series: [{ name: "Igualdade", type: "line", data: [[0, 0], [100, 100]], symbol: "none", lineStyle: { type: [6, 5], color: "#8496ad", width: 1.5 } },
-      { name: "Lorenz", type: "line", data: E.lorenz, smooth: .2, symbol: "none", lineStyle: { color: "#3987e5", width: 2.5 }, areaStyle: { color: "rgba(57,135,229,.18)" },
-        markPoint: { symbol: "circle", symbolSize: 10, itemStyle: { color: "#d95926", borderColor: "#101c30", borderWidth: 2 }, label: { show: true, position: "left", color: "#eef3fa", fontSize: 12, formatter: `90% ficam com ${fmt(100 - E.top10)}%` }, data: [{ coord: [90, 100 - E.top10] }] } }] });
-  const barras = (id, dados, destaque, unidade) => g(id, { grid: { left: 52, right: 12, top: 26, bottom: 30 }, tooltip: { trigger: "axis", axisPointer: { type: "shadow", shadowStyle: { color: "rgba(148,178,220,.06)" } }, valueFormatter: v => `${fmt(v)} ${unidade}` },
-    xAxis: { type: "category", data: dados.map(d => d[0]), ...EIXO, axisLabel: { color: "#b9c6d8", fontSize: 12.5, interval: 0 } }, yAxis: { type: "value", ...EIXO, axisLabel: { color: "#8496ad", formatter: v => fmt(v) } },
-    series: [{ type: "bar", barMaxWidth: 54, data: dados.map(d => ({ value: d[1], itemStyle: { color: destaque(d) ? "#d95926" : "#3987e5", borderRadius: [4, 4, 0, 0] } })),
-      label: { show: true, position: "top", color: "#eef3fa", fontFamily: "JetBrains Mono", fontSize: 12, formatter: p => fmt(p.value) } }] });
+  $("stats-viagens").innerHTML = [["Deslocamentos", fmt(totV), `de ${fmt(D.portal.pessoas)} servidores`], ["Mediana por servidor", "R$ " + fmt(E.mediana_valor), "metade recebeu até isso no ano"], ["Percentil 90", "R$ " + fmt(E.p90_valor), "daqui para cima estão os 10% que mais receberam"],
+    ["Mais de 100 diárias", fmt(E.mais_de_100_dias), `servidores · ${fmt(E.mais_de_60_dias)} passam de 60`], ["Fim de semana", fmt(E.fim_de_semana, 1) + "%", "das viagens começam no sábado ou domingo"]].map(([r, b, s]) => `<div class="p stat"><div class="rot">${r}</div><b>${b}</b><span>${s}</span></div>`).join("");
+  const DIAS = ["Seg", "Ter", "Qua", "Qui", "Sex", "Sáb", "Dom"];
+  g("g-calor", { grid: { left: 42, right: 12, top: 8, bottom: 44 }, tooltip: { formatter: i => `<b>${DIAS[i.value[1]]} · ${MESL[i.value[0]]}</b><br>${fmt(i.value[2])} viagens começaram` },
+    xAxis: { type: "category", data: MES.map(m => m[0].toUpperCase() + m.slice(1)), ...EIXO }, yAxis: { type: "category", data: DIAS, inverse: true, ...EIXO },
+    visualMap: { min: 0, max: Math.max(...E.calor.map(c => c[2])), orient: "horizontal", left: "center", bottom: 0, itemWidth: 12, itemHeight: 160, text: ["mais", "menos"], textStyle: { color: "#56606d" }, inRange: { color: ["#f3f7fd", "#b7d3f6", "#5598e7", "#1c5cab", "#0d366b"] } },
+    series: [{ type: "heatmap", data: E.calor, itemStyle: { borderColor: "#fff", borderWidth: 3, borderRadius: 4 } }] });
+  $("lorenz-tit").innerHTML = `10% dos servidores ficam com <span style="color:var(--azul)">${fmt(E.top10)}%</span> do valor · Gini ${fmt(E.gini, 2)}`;
+  g("g-lorenz", { grid: { left: 46, right: 16, top: 12, bottom: 40 }, tooltip: { trigger: "axis", formatter: ps => { const p = ps.find(x => x.seriesName === "Lorenz"); return p ? `Os ${fmt(p.value[0])}% que menos recebem<br>ficam com <b>${fmt(p.value[1], 1)}%</b> do valor` : ""; } },
+    xAxis: { type: "value", max: 100, name: "% dos servidores (de quem menos recebe a quem mais recebe)", nameLocation: "middle", nameGap: 26, nameTextStyle: { color: "#56606d" }, ...EIXO, axisLabel: { color: "#56606d", formatter: "{value}%" } }, yAxis: { type: "value", max: 100, ...EIXO, axisLabel: { color: "#56606d", formatter: "{value}%" } },
+    series: [{ name: "Igualdade", type: "line", data: [[0, 0], [100, 100]], symbol: "none", lineStyle: { type: [6, 5], color: "#8a94a3", width: 1.5 } },
+      { name: "Lorenz", type: "line", data: E.lorenz, smooth: .2, symbol: "none", lineStyle: { color: "#1351b4", width: 2.5 }, areaStyle: { color: "rgba(19,81,180,.12)" },
+        markPoint: { symbol: "circle", symbolSize: 10, itemStyle: { color: "#c1121f", borderColor: "#fff", borderWidth: 2 }, label: { show: true, position: "left", color: "#111827", fontSize: 12.5, fontWeight: 600, formatter: `90% ficam com ${fmt(100 - E.top10)}%` }, data: [{ coord: [90, 100 - E.top10] }] } }] });
+  const barras = (id, ds, dest, un) => g(id, { grid: { left: 50, right: 10, top: 24, bottom: 28 }, tooltip: { trigger: "axis", axisPointer: { type: "shadow", shadowStyle: { color: "rgba(19,81,180,.06)" } }, valueFormatter: v => `${fmt(v)} ${un}` },
+    xAxis: { type: "category", data: ds.map(d => d[0]), ...EIXO, axisLabel: { color: "#333d4a", fontSize: 12.5, interval: 0 } }, yAxis: { type: "value", ...EIXO, axisLabel: { color: "#56606d", formatter: v => fmt(v) } },
+    series: [{ type: "bar", barMaxWidth: 52, data: ds.map(d => ({ value: d[1], itemStyle: { color: dest(d) ? "#0d366b" : "#5598e7", borderRadius: [4, 4, 0, 0] } })), label: { show: true, position: "top", color: "#111827", fontFamily: "JetBrains Mono", fontSize: 12, formatter: p => fmt(p.value) } }] });
   barras("g-duracao", E.duracao, d => d[0] === "mais de 15 dias", "viagens");
   barras("g-faixas", E.faixas_dias.map(f => [f.faixa + " diárias", f.pessoas]), d => /60 a 100|mais de 100/.test(d[0]), "servidores");
-}
-
-/* TABELA */
-const COLS = [["sigla", "Órgão do servidor", false], ["valor", "Valor", true], ["diarias", "Diárias", true], ["viagens", "Viagens", true], ["pessoas", "Servidores", true], ["por_pessoa", "R$ por servidor", true], ["dias_pessoa", "Diárias por servidor", true], ["perfil", "Perfil", false], ["prova", "Prova", false]];
-const linhasT = D.viajou.map(v => ({ ...v, por_pessoa: v.pessoas ? v.valor / v.pessoas : 0, dias_pessoa: v.pessoas ? v.diarias / v.pessoas : 0 }));
-const medPP = (() => { const s = linhasT.filter(v => v.pessoas >= 20).map(v => v.por_pessoa).sort((a, b) => a - b); return s[Math.floor(s.length / 2)]; })();
-const maxV = Math.max(...linhasT.map(v => v.valor));
-let ord = "valor", asc = false, pag2 = 0; const POR_PAG2 = 14;
-document.getElementById("busca2").oninput = () => { pag2 = 0; tabela(); };
-document.getElementById("ant2").onclick = () => { pag2--; tabela(); };
-document.getElementById("prox2").onclick = () => { pag2++; tabela(); };
-function tabela() {
-  document.getElementById("cab").innerHTML = COLS.map(([k, t, n]) => `<th class="${n ? "n" : ""} ${k === ord ? "ord" + (asc ? " asc" : "") : ""}" data-k="${k}">${t}</th>`).join("");
-  document.querySelectorAll("#cab th").forEach(th => th.onclick = () => { const k = th.dataset.k; if (k === "prova" || k === "perfil") return; asc = ord === k ? !asc : k === "sigla"; ord = k; pag2 = 0; tabela(); });
-  const q = semAc(document.getElementById("busca2").value);
-  const l = linhasT.filter(v => !q || semAc(v.sigla + " " + v.nome).includes(q)).sort((a, b) => (asc ? 1 : -1) * (typeof a[ord] === "string" ? a[ord].localeCompare(b[ord]) : a[ord] - b[ord]));
-  const paginas = Math.max(1, Math.ceil(l.length / POR_PAG2)); pag2 = Math.max(0, Math.min(pag2, paginas - 1));
-  document.getElementById("corpo").innerHTML = l.slice(pag2 * POR_PAG2, (pag2 + 1) * POR_PAG2).map(v => {
-    const alto = v.pessoas >= 20 && v.por_pessoa > 1.6 * medPP;
-    return `<tr><td><span class="o"><b>${v.sigla}</b><span>${v.nome}</span></span></td>
-      <td class="n"><div class="inline"><div class="tr"><div style="width:${100 * v.valor / maxV}%"></div></div>${miC(v.valor)}</div></td>
-      <td class="n">${fmt(v.diarias)}</td><td class="n">${fmt(v.viagens)}</td><td class="n">${fmt(v.pessoas)}</td><td class="n">R$ ${fmt(v.por_pessoa)}</td><td class="n">${fmt(v.dias_pessoa, 1)}</td>
-      <td>${alto ? `<span class="selo alto" title="R$ por servidor acima de 1,6 vez a mediana dos órgãos (R$ ${fmt(medPP)})">▲ acima da mediana</span>` : `<span class="selo normal">na faixa</span>`}</td>
-      <td><a href="${PORTAL}/diarias?Exercicio=${D.ano}&MesInicial=1&MesFinal=12&Orgao=${encodeURIComponent(v.codigo_portal)}" target="_blank" rel="noopener">Portal ↗</a></td></tr>`; }).join("");
-  document.getElementById("pag2").textContent = `Página ${pag2 + 1} de ${paginas} · ${l.length} órgãos · mediana de R$ ${fmt(medPP)} por servidor`;
-  document.getElementById("ant2").disabled = pag2 === 0; document.getElementById("prox2").disabled = pag2 >= paginas - 1;
 }
 
 /* ACHADOS */
 const ICONE = { critico: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg>', serio: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>',
   atencao: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16h.01"/></svg>', info: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/></svg>', bom: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 12l5 5L20 6"/></svg>' };
-const NOME_CURTO = { CBOMB: "Corpo de Bombeiros", PM: "Polícia Militar", DER: "DER", DETRAN: "Detran", SEJUS: "Sejus", PC: "Polícia Civil", SESDEC: "Sesdec" };
-const EUA = E.fora_do_padrao.filter(f => !f.erro_de_digitacao), ERROS = E.fora_do_padrao.filter(f => f.erro_de_digitacao), totV = E.duracao.reduce((s, d) => s + d[1], 0);
-const pagoDe = s => D.pagadores.find(p => p.sigla === s)?.pago || 0, detDe = s => D.lacunas.find(l => l.sigla === s)?.detalhado || 0;
 function achados() {
+  const NC = { CBOMB: "Corpo de Bombeiros", PM: "Polícia Militar", DER: "DER", DETRAN: "Detran", SEJUS: "Sejus", PC: "Polícia Civil", SESDEC: "Sesdec" };
+  const EUA = E.fora_do_padrao.filter(f => !f.erro_de_digitacao), ERR = E.fora_do_padrao.filter(f => f.erro_de_digitacao), totV = E.duracao.reduce((s, d) => s + d[1], 0);
+  const pagoDe = s => D.pagadores.find(p => p.sigla === s)?.pago || 0, detDe = s => D.lacunas.find(l => l.sigla === s)?.detalhado || 0;
   const A = [
-    ["critico", "Transparência", `O Portal detalha só ${fmt(100 * D.portal.valor / D.executivo)}% das diárias do Executivo`, mi(D.executivo - D.portal.valor), `foram pagos sem a viagem aparecer na consulta pública de diárias.`, D.lacunas.slice(0, 4).map(l => `<li><b style="color:#fff">${NOME_CURTO[l.sigla] || l.sigla}</b>: pagou ${miC(l.pago)}, detalha ${miC(l.detalhado)}</li>`).join(""), "tempo", "Ver mês a mês"],
-    ...(EUA.length ? [["serio", "Pede conferência", `SEDUC: viagem a Brasília e Roswell (EUA)`, mi(EUA.reduce((s, f) => s + f.total, 0)), `${EUA.length} servidores, ${EUA[0].periodo}, diária publicada de até R$ ${fmt(EUA[0].valor_diaria)} (a comum é R$ ${fmt(E.valores_diaria[0][0])}). Pode ser erro de conversão de moeda.`, EUA.map(f => `<li>${f.cargo}: ${miC(f.total)} · <a href="${f.link}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Portal ↗</a></li>`).join(""), "tabela", "Ver órgãos"]] : []),
-    ["atencao", "Militares", `${fmt(100 * D.militar / D.pago)}% das diárias são de militares`, mi(D.militar), `PM e Bombeiros pagaram ${mi(pagoDe("PM") + pagoDe("CBOMB"))}; o Portal detalha ${mi(detDe("PM") + detDe("CBOMB"))}.`, "", "orgaos", "Ver quem paga"],
+    ["critico", "Transparência", `O Portal detalha só ${fmt(100 * D.portal.valor / D.executivo)}% das diárias do Executivo`, mi(D.executivo - D.portal.valor), "foram pagos sem a viagem aparecer na consulta pública de diárias.", D.lacunas.slice(0, 4).map(l => `<li><b>${NC[l.sigla] || l.sigla}</b>: pagou ${miC(l.pago)}, detalha ${miC(l.detalhado)}</li>`).join(""), "tempo", "Ver mês a mês"],
+    ...(EUA.length ? [["serio", "Pede conferência", "SEDUC: viagem a Brasília e Roswell (EUA)", mi(EUA.reduce((s, f) => s + f.total, 0)), `${EUA.length} servidores, ${EUA[0].periodo}, diária publicada de até R$ ${fmt(EUA[0].valor_diaria)} (a comum é R$ ${fmt(E.valores_diaria[0][0])}). Pode ser erro de conversão de moeda.`, EUA.map(f => `<li>${f.cargo}: ${miC(f.total)} · <a href="${f.link}" target="_blank" rel="noopener" onclick="event.stopPropagation()">ver viagem ↗</a></li>`).join(""), "org:seduc", "Abrir a SEDUC"]] : []),
+    ["atencao", "Militares", `${fmt(100 * D.militar / D.pago)}% das diárias são de militares`, mi(D.militar), `PM e Bombeiros pagaram ${mi(pagoDe("PM") + pagoDe("CBOMB"))}; o Portal detalha ${mi(detDe("PM") + detDe("CBOMB"))}.`, "", "org:pm", "Abrir a Polícia Militar"],
     ["atencao", "Dias fora", `${fmt(E.mais_de_100_dias)} servidores passam de 100 diárias no ano`, `${fmt(E.mais_de_60_dias)} com mais de 60`, `A mediana é de ${fmt(E.mediana_dias, 1)} diárias por servidor no ano. Mais de 100 é tempo longe do posto e pede olhar o motivo.`, "", "viagens", "Ver as viagens"],
     ["info", "Concentração", `10% dos servidores ficam com ${fmt(E.top10)}% do valor`, `Gini ${fmt(E.gini, 2)}`, `A metade que menos recebe fica com ${fmt(E.metade_de_baixo)}% do valor; o 1% do topo, com ${fmt(E.top1)}%.`, "", "viagens", "Ver a curva"],
     ["bom", "Projeção", `O Executivo deve fechar ${D.ano} em ${mi(P.proj)}`, `${P.probabilidades[1][1]}% de chance`, `de passar de ${mi(P.probabilidades[1][0])}. Faixa de 95%: ${mi(P.min)} a ${mi(P.max)}.`, "", "geral", "Ver a trajetória"],
-    ["atencao", "Qualidade do dado", `${fmt(E.corrigidas)} registros com quantidade impossível`, "corrigidos", `Viagens de poucos dias com "1.101,50 diárias", período até 2029${ERROS.length ? ` e diária publicada de R$ ${fmt(ERROS[0].valor_diaria, 2)}` : ""}. O painel recalcula pelo valor pago.`, "", "fontes", "Ver o método"],
+    ["atencao", "Qualidade do dado", `${fmt(E.corrigidas)} registros com quantidade impossível`, "corrigidos", `Viagens de poucos dias com "1.101,50 diárias", período até 2029${ERR.length ? ` e diária publicada de R$ ${fmt(ERR[0].valor_diaria, 2)}` : ""}. O painel recalcula pelo valor pago e marca a linha como "corrigida".`, "", "dados", "Ver o método"],
     ["info", "Calendário", "Segunda é o dia em que mais viagens começam", `${fmt(100 * E.semana[0][1] / totV)}%`, `das viagens começam na segunda; ${fmt(100 * E.semana[6][1] / totV)}% no domingo, para chegar no começo da semana. Sábado é o dia com menos.`, "", "viagens", "Ver o calendário"],
-    ["info", "Valor da diária", `A diária mais comum é de R$ ${fmt(E.valores_diaria[0][0])}`, `${fmt(100 * E.valores_diaria[0][1] / totV)}% das viagens`, `Depois vêm R$ ${fmt(E.valores_diaria[1][0])}, R$ ${fmt(E.valores_diaria[2][0])} e R$ ${fmt(E.valores_diaria[3][0])}. O valor muda com o cargo e o destino.`, "", "tabela", "Ver órgãos"],
-  ];
+    ["info", "Valor da diária", `A diária mais comum é de R$ ${fmt(E.valores_diaria[0][0])}`, `${fmt(100 * E.valores_diaria[0][1] / totV)}% das viagens`, `Depois vêm R$ ${fmt(E.valores_diaria[1][0])}, R$ ${fmt(E.valores_diaria[2][0])} e R$ ${fmt(E.valores_diaria[3][0])}. O valor muda com o cargo e o destino.`, "", "dados", "Ver os dados"]];
   const ROT = { critico: "Crítico", serio: "Sério", atencao: "Atenção", info: "Informação", bom: "Projeção" };
-  document.getElementById("achados").innerHTML = A.map(([s, tag, h, grande, p, ul, aba, ir]) => `<div class="p achado" data-ir="${aba}"><div class="topo-a"><span class="rot">${tag}</span><span class="status ${s}">${ICONE[s]}${ROT[s]}</span></div><h3>${h}</h3><div class="grande">${grande}</div><p>${p}</p>${ul ? `<ul>${ul}</ul>` : ""}<span class="ir">${ir} →</span></div>`).join("");
-  document.querySelectorAll(".achado").forEach(el => el.onclick = () => abrir(el.dataset.ir));
+  $("achados").innerHTML = A.map(([s, t, h, gr, p, ul, ir, txt]) => `<div class="p achado ${s}" data-ir="${ir}"><div class="cab"><span class="rot">${t}</span><span class="status ${s}">${ICONE[s]}${ROT[s]}</span></div><h3>${h}</h3><div class="grande">${gr}</div><p>${p}</p>${ul ? `<ul>${ul}</ul>` : ""}<span class="ir">${txt} →</span></div>`).join("");
+  document.querySelectorAll(".achado").forEach(el => el.onclick = () => { const ir = el.dataset.ir; if (ir.startsWith("org:")) { orgAtual = null; abrir("orgaos"); detalhe(ir.slice(4)); } else abrir(ir); });
 }
 
-/* FONTES */
-function fontes() {
-  document.getElementById("fontes").innerHTML = [
-    ["Pago por órgão", `Todas as notas de empenho de ${D.ano} dos elementos 3.3.90.14 (diárias civis) e 3.3.90.15 (diárias militares), consultadas mês a mês no <a href="${PORTAL}/despesa/despesa-estadual" target="_blank" rel="noopener">Portal da Transparência de Rondônia</a> (Despesas por empenho, filtro Elemento de Despesa), em ${coleta.toLocaleDateString("pt-BR")}. Vale o pago, que inclui os reforços das notas estimativas. O Poder vem da Unidade Gestora.`],
-    ["Mês a mês", `Matriz de Saldos Contábeis (MSC) do Estado no <a href="https://siconfi.tesouro.gov.br/siconfi/pages/public/consulta_msc/consulta_msc.jsf" target="_blank" rel="noopener">Siconfi, do Tesouro Nacional</a>, conta 6.2.2.1.3.04 (pago), Poder Executivo, até ${MESES_L[C.ate.mes - 1]}: ${mi(C.ate.civil + C.ate.militar)}. A contabilidade conta o mês do pagamento.`],
-    ["Viagens e servidores", `<a href="${PORTAL}/diarias?Exercicio=${D.ano}&MesInicial=1&MesFinal=12" target="_blank" rel="noopener">Consulta de Diárias do Portal</a>, mês a mês, sem as linhas que a consulta repete. O Portal conta o mês de início da viagem. Nenhum nome de servidor aparece aqui. Os outros Poderes publicam as diárias nos próprios portais.`],
-    ["Correções", `Quando a quantidade de diárias não cabe no período da viagem, vale o valor pago dividido pelo valor da diária (${fmt(E.corrigidas)} registros).`],
-    ["Projeção e probabilidade", `Média e desvio-padrão dos meses de fevereiro a ${MESES_L[P.meses - 1]} (janeiro é atípico), somados aos meses que faltam; faixa de 95% e probabilidades pela distribuição normal. É estatística, não previsão oficial.`],
-    ["Desigualdade", "Curva de Lorenz e índice de Gini do valor recebido por servidor no ano (0 = todos iguais; 1 = um só recebe tudo). Perfil \"acima da mediana\": R$ por servidor maior que 1,6 vez a mediana dos órgãos com 20 servidores ou mais."],
-    ["O contador", "Parte do valor conferido na coleta e avança no ritmo médio do ano (pago ÷ segundos desde 1º de janeiro). Entre uma coleta e outra é estimativa."],
-  ].map(([t, x]) => `<div class="p"><div class="rot">${t}</div><p>${x}</p></div>`).join("");
+/* DADOS E FONTES */
+let tDados = "pagos", buscaD = "";
+const TAB = {
+  pagos: { cab: [["Órgão", "s"], ["Nome", "s"], ["Poder", "s"], ["Civis", "n"], ["Militares", "n"], ["Total pago", "n"], ["Notas", "n"], ["Fonte", ""]],
+    linhas: () => D.pagadores.map(p => [SIGLA(p.sigla), p.nome, p.poder, p.civil, p.militar, p.pago, p.notas]),
+    fonte: () => `<a href="${PORTAL_EMP}" target="_blank" rel="noopener" onclick="aviso('No Portal: Despesas por empenho › Unidade Gestora › Elemento 3.3.90.14 e 3.3.90.15 › ${D.ano}')">Portal ↗</a>` },
+  meses: { cab: [["Mês", "s"], ["Civis", "n"], ["Militares", "n"], ["Total", "n"], ["Detalhado no Portal", "n"], ["Fonte", ""]],
+    linhas: () => C.mensal.map((m, i) => [MESL[m.mes - 1], m.civil, m.militar, m.civil + m.militar, D.portal.por_mes[i]]),
+    fonte: () => `<a href="${SICONFI}" target="_blank" rel="noopener" onclick="aviso('No Siconfi: MSC de Rondônia › mês › conta 6.2.2.1.3.04 › naturezas 3.3.90.14 e 3.3.90.15')">Siconfi ↗</a>` },
+  viajou: { cab: [["Órgão", "s"], ["Nome", "s"], ["Valor", "n"], ["Diárias", "n"], ["Viagens", "n"], ["Servidores", "n"], ["R$ por servidor", "n"], ["Fonte", ""]],
+    linhas: () => D.viajou.map(v => [v.sigla, v.nome, v.valor, v.diarias, v.viagens, v.pessoas, v.pessoas ? v.valor / v.pessoas : 0]),
+    fonte: r => `<a href="#" onclick="event.preventDefault();abrirOrg('${r[0]}')">abrir viagens</a>` },
+};
+window.abrirOrg = sig => { const o = ORGS.find(x => x.orgao_portal === sig || x.sigla === sig); if (o) { abrir("orgaos"); detalhe(o.id); } };
+let ordD = null;
+function dados() {
+  const T = TAB[tDados];
+  let l = T.linhas().filter(r => !buscaD || semAc(r.join(" ")).includes(buscaD));
+  if (ordD) l.sort((a, b) => (ordD[1] ? 1 : -1) * (typeof a[ordD[0]] === "string" ? a[ordD[0]].localeCompare(b[ordD[0]]) : a[ordD[0]] - b[ordD[0]]));
+  $("cab-dados").innerHTML = T.cab.map(([t, k], i) => `<th class="${k === "n" ? "n" : ""} ${ordD && ordD[0] === i ? "ord" + (ordD[1] ? " asc" : "") : ""}" data-i="${i}">${t}</th>`).join("");
+  document.querySelectorAll("#cab-dados th").forEach(th => th.onclick = () => { const i = +th.dataset.i; if (!T.cab[i][1]) return; ordD = ordD && ordD[0] === i ? [i, !ordD[1]] : [i, T.cab[i][1] === "s"]; dados(); });
+  $("corpo-dados").innerHTML = l.map(r => `<tr>${r.map((v, i) => T.cab[i][1] === "n" ? `<td class="n">${[3, 4, 5].includes(i) && tDados === "viajou" ? fmt(v) : (tDados === "pagos" && i === 6) ? fmt(v) : rs(v)}</td>` : `<td class="${i === 1 ? "quebra" : ""}">${i === 0 ? `<a href="#" style="color:var(--azul)" onclick="event.preventDefault();abrirOrg('${tDados === "pagos" ? D.pagadores.find(p => SIGLA(p.sigla) === v)?.sigla : v}')">${v}</a>` : v}</td>`).join("")}<td>${T.fonte(r)}</td></tr>`).join("");
+  const soma = l.reduce((s, r) => s + (tDados === "meses" ? r[3] : tDados === "pagos" ? r[5] : r[2]), 0);
+  $("info-dados").textContent = `${fmt(l.length)} linhas · soma de ${rs(soma)}`;
+  $("metodo").innerHTML = [
+    ["Pago por órgão", `Todas as notas de empenho de ${D.ano} dos elementos 3.3.90.14 (diárias civis) e 3.3.90.15 (diárias militares), consultadas mês a mês no <a href="${PORTAL_EMP}" target="_blank" rel="noopener">Portal da Transparência</a> em ${coleta.toLocaleDateString("pt-BR")}. Vale o pago, que inclui os reforços das notas estimativas.`],
+    ["Por que a nota não tem link direto", "O Portal troca o endereço das notas do ano corrente toda vez que recarrega os dados. Um link guardado hoje poderia abrir outra nota amanhã. Por isso cada nota traz o número: o botão \"conferir\" copia o número e abre a consulta do Portal."],
+    ["Mês a mês", `Matriz de Saldos Contábeis no <a href="${SICONFI}" target="_blank" rel="noopener">Siconfi</a>, conta 6.2.2.1.3.04 (pago), Poder Executivo, até ${MESL[C.ate.mes - 1]}.`],
+    ["Viagens", `<a href="${PORTAL_DIA}" target="_blank" rel="noopener">Consulta de Diárias do Portal</a>, mês a mês, sem as linhas que a consulta repete. Cada viagem tem link para o detalhe no Portal (cargo, itinerário e motivo). Nenhum nome de servidor aparece no painel.`],
+    ["Correções", `Quando a quantidade de diárias não cabe no período da viagem, vale o valor pago dividido pelo valor da diária (${fmt(E.corrigidas)} viagens, marcadas como "corrigida").`],
+    ["Projeção e contador", `Média e desvio-padrão de fevereiro a ${MESL[P.meses - 1]}, faixa de 95% pela distribuição normal. O contador parte do valor conferido e avança no ritmo médio do ano.`],
+  ].map(([t, x]) => `<div><div class="rot">${t}</div><p style="margin-top:3px">${x}</p></div>`).join("");
 }
+document.querySelectorAll("#sub-dados button").forEach(b => b.onclick = () => { tDados = b.dataset.t; ordD = null; document.querySelectorAll("#sub-dados button").forEach(x => x.classList.toggle("on", x === b)); dados(); });
+$("busca-dados").oninput = e => { buscaD = semAc(e.target.value); dados(); };
+$("csv-dados").onclick = () => { const T = TAB[tDados]; csv(`diarometro-${tDados}-${D.ano}.csv`, T.cab.slice(0, -1).map(c => c[0]), T.linhas().map(r => r.map(v => typeof v === "number" ? fmt(v, 2) : v))); };
 
 /* navegação */
-const ABAS = { geral: ["Visão geral", "Quanto o Estado paga em diárias, em tempo real", geral], orgaos: ["Quem paga", "Cada Poder, órgão e fundo que pagou diárias", orgaos], tempo: ["Linha do tempo", "Mês a mês, tendência e projeção", tempo],
-  viagens: ["As viagens", "Calendário, duração, dias fora e desigualdade", viagens], tabela: ["Órgãos no Portal", "O que a consulta de diárias detalha, por órgão do servidor", tabela], achados: ["Achados", "O que os números mostram; clique para ver a prova", achados], fontes: ["Fontes e método", "Tudo é dado público, com data da coleta", fontes] };
+const ABAS = { geral, orgaos, tempo, viagens, achados, dados };
 function abrir(id) {
   if (!ABAS[id]) id = "geral";
   document.querySelectorAll("#nav button").forEach(b => b.classList.toggle("on", b.dataset.aba === id));
   document.querySelectorAll(".aba").forEach(s => s.classList.toggle("on", s.id === id));
-  document.getElementById("titulo").textContent = ABAS[id][0]; document.getElementById("descricao").textContent = ABAS[id][1];
-  document.getElementById("escopo").style.visibility = id === "geral" ? "visible" : "hidden";
   history.replaceState(null, "", "#" + id);
-  requestAnimationFrame(() => { ABAS[id][2](); Object.values(graficos).forEach(c => c.resize()); });
+  requestAnimationFrame(() => { ABAS[id](); Object.entries(graficos).forEach(([k, c]) => { if ($(k)?.offsetWidth) c.resize(); }); });
 }
 document.querySelectorAll("#nav button").forEach(b => b.onclick = () => abrir(b.dataset.aba));
-document.addEventListener("keydown", e => { if (e.target.tagName === "INPUT") return; const k = Object.keys(ABAS)[+e.key - 1]; if (k) abrir(k); if (e.key === "Escape") document.getElementById("fechar").click(); });
 abrir(location.hash.slice(1) || "geral");
 </script>
 </body>

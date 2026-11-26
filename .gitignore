@@ -23,3 +23,7 @@ dados-fonte/der/
 
 # notas de empenho de diárias (o credor pode ser o servidor; refazer com diarometro/coleta_empenhos.py)
 dados-fonte/s9_empenhos_diarias_*.json
+
+# saída do build do Diarômetro (vai para site/)
+diarometro/publicar/
+diarometro/orgaos/
