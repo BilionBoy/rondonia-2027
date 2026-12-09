@@ -369,6 +369,20 @@ h1.tit{font-size:38px;color:var(--navy);letter-spacing:-.015em}
 .ficha .kicker::before{display:none}.ficha .kicker{color:var(--laranja)}.lin b{color:var(--navy)}
 .mapa path.m.sel{stroke:var(--laranja)}
 .rot3 .r3.sel{border-color:var(--laranja)}.rot3 .r3.sel b{color:var(--laranja)}
+/* Municípios: mapa nunca empurra a ficha; mapa plano cabe no quadro; ficha compacta com rolagem fina */
+.mun{grid-template-columns:minmax(0,1fr) 600px}
+.mun-mapa{min-width:0;overflow:hidden}
+.mun-mapa .svgw{overflow:hidden;align-items:center}
+.mun-mapa .svgw:not(.w3d) svg{height:100%;width:auto;max-width:100%;max-height:100%}
+.svgw.w3d canvas{position:absolute;left:0;top:0}
+.ficha{padding:20px 24px;scrollbar-width:thin;scrollbar-color:#c5cedb transparent}
+.ficha .lin{padding:8px 4px}.ficha .lin b{font-size:22px}.ficha .lin span{font-size:16px}
+.ficha .pp{font-size:15px;line-height:1.4;margin-top:8px}
+/* tela mais alta que 16:9 (MacBook em tela cheia): capa desce ao centro e o mapa cresce */
+#palco{--extra:0px}
+.capa-esq{padding-top:calc(52px + var(--extra) / 2)}
+.capa-ciclo{top:calc(44px + var(--extra) / 2)}
+.hero-mapa{max-height:calc(720px + var(--extra) * .7)}
 
 </style>
 </head>
@@ -504,7 +518,7 @@ const MAPA3D = (() => {
   }
   function seleciona(c) { sel = c; pintaSel(); }
   function vistaInicial() { vista = {az: 0, el: 57, dist: 235, alvoX: 0, alvoZ: 6}; sujo = 2; }
-  addEventListener("resize", () => { if (ren && host) tamanho(); });
+  addEventListener("resize", () => requestAnimationFrame(() => { if (ren && host) tamanho(); }));
   return {ok, monta, atualiza, seleciona, vistaInicial};
 })();
 
@@ -670,7 +684,7 @@ function montaGraficos() {
 document.addEventListener("DOMContentLoaded", () => {});
 (function liga() { const m = document.getElementById("main"); if (!m) return setTimeout(liga, 30);
   new MutationObserver(() => requestAnimationFrame(montaGraficos)).observe(m, {childList: true, subtree: true});
-  window.addEventListener("resize", () => { document.querySelectorAll(".graf.ok").forEach(e => e.classList.remove("ok")); montaGraficos(); }); })();
+  window.addEventListener("resize", () => requestAnimationFrame(() => { document.querySelectorAll(".graf.ok").forEach(e => e.classList.remove("ok")); montaGraficos(); })); })();
 
 // Fichas dos órgãos. Cada número traz a prova; selo "org" = documento entregue pelo órgão à transição,
 // "pub" = fonte pública com link, "calc" = cálculo da equipe de transição.
@@ -1001,17 +1015,25 @@ const SELO_T = {pub: "Fonte pública", org: "Documento do órgão", calc: "Cálc
 const seloH = s => `<span class="selo s-${s}">${SELO_T[s]}</span>`;
 
 // ---------- palco do telão: 1920×1080 escalado para caber
-function escala() { const s = Math.min(innerWidth / 1920, innerHeight / 1080); $("#palco").style.transform = `translate(-50%,-50%) scale(${s})`; }
+// o palco acompanha a proporção da tela (sem faixas pretas): altura-base 1080, largura ajustada
+let PW = 1920, PH = 1080;
+function escala() {
+  const a = Math.max(4 / 3, Math.min(21 / 9, innerWidth / innerHeight));
+  if (a >= 16 / 9) { PH = 1080; PW = Math.round(1080 * a); } else { PW = 1920; PH = Math.round(1920 / a); }
+  const p = $("#palco"), s = Math.min(innerWidth / PW, innerHeight / PH);
+  p.style.width = PW + "px"; p.style.height = PH + "px"; p.style.setProperty("--extra", (PH - 1080) + "px");
+  p.style.transform = `translate(-50%,-50%) scale(${s})`;
+}
 addEventListener("resize", escala); escala();
 $("#btn-tela").onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.();
 
 // ---------- dica
 const dica = $("#dica");
 function mostraDica(e, html) {
-  const r = $("#palco").getBoundingClientRect(), s = r.width / 1920;
+  const r = $("#palco").getBoundingClientRect(), s = r.width / PW;
   dica.innerHTML = html; dica.style.display = "block";
   let x = (e.clientX - r.left) / s + 16, y = (e.clientY - r.top) / s + 16;
-  if (x + 430 > 1920) x -= 450; dica.style.left = x + "px"; dica.style.top = y + "px";
+  if (x + 430 > PW) x -= 450; dica.style.left = x + "px"; dica.style.top = y + "px";
 }
 const someDica = () => dica.style.display = "none";
 
