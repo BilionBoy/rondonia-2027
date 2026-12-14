@@ -1458,6 +1458,12 @@ $("#share-view").onclick = async event => {
   }
 };
 $("#close-detail").onclick = () => $("#detail").close();
+$(".brand").onclick = event => {
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  current.screens.visao = "painel";
+  navigate("visao");
+};
 $("#detail").addEventListener("close", () => { activeInsight = ""; });
 $("#detail-back").onclick = () => showInsight(activeInsight);
 $("#print").onclick = () => window.print();

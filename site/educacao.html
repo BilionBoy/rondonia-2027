@@ -363,7 +363,7 @@ body.inner #view {padding-top:4px}
   <a class="skip" href="#conteudo">Ir para o conteúdo</a>
   <header class="mast">
     <div class="frame mast-inner">
-      <a class="brand" href="painel.html"><span>Rondônia <b>2027</b><small>Gabinete do Governador</small></span></a>
+      <a class="brand" href="educacao.html" aria-label="Rondônia 2027 · Visão executiva da Educação"><span>Rondônia <b>2027</b><small>Gabinete do Governador</small></span></a>
       <div class="mast-actions">
         <button id="theme" class="quiet" aria-pressed="false">Modo escuro</button>
         <button id="print" class="quiet">Imprimir / PDF</button>
@@ -2110,6 +2110,12 @@ $("#share-view").onclick = async event => {
   }
 };
 $("#close-detail").onclick = () => $("#detail").close();
+$(".brand").onclick = event => {
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  current.screens.visao = "painel";
+  navigate("visao");
+};
 $("#detail").addEventListener("close", () => { activeInsight = ""; });
 $("#detail-back").onclick = () => showInsight(activeInsight);
 $("#print").onclick = () => window.print();
