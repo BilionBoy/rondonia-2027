@@ -97,7 +97,7 @@ def geography():
         polygons = [shape["coordinates"]] if shape["type"] == "Polygon" else shape["coordinates"]
         paths = [[[round(x, 4), round(y, 4)] for x, y in ring]
                  for polygon in polygons for ring in polygon]
-        maps.append([code, names[code], paths])
+        maps.append([code, names[code], paths, [len(polygon) for polygon in polygons]])
     return lookup, sorted(maps, key=lambda item: normalize(item[1]))
 
 
@@ -203,6 +203,8 @@ def main():
     css = (HERE / "painel.css").read_text().replace("__FONT_INTER__", inter)
     for marker, content in [
         ("/*__ESTILO__*/", css),
+        ("/*__THREE__*/", (ROOT / "vendor" / "three.min.js").read_text().replace("</script", "<\\/script")),
+        ("/*__MAPA3D__*/", (HERE / "mapa3d.js").read_text()),
         ("/*__APP__*/", (HERE / "painel.js").read_text()),
         ("__DADOS_JSON__", payload),
     ]:

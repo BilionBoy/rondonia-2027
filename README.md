@@ -25,6 +25,8 @@ Painel sobre o orçamento de Rondônia e a transição de governo, em seis abas.
 
 No menu do portal, **Educação** abre a página `educacao.html` com navegação própria. Para gerar a versão local, rode `python3 educacao/build.py /caminho/da/Educacao_RO_Final.xlsx`. Sem argumento, o script usa a planilha na cópia vizinha `estado-ro 2/rondonia-2027`. O resultado `esbocos/educacao.html` abre diretamente no navegador. A opção `--publicar` gera `site/educacao.html` para a Vercel, com e-mails institucionais da rede `ro.gov.br` nos contatos.
 
+O mapa municipal usa a mesma biblioteca 3D do painel principal. A opção 2D funciona sem WebGL e é a usada na impressão. **Copiar recorte** inclui a tela, o ano, os filtros e a camada do mapa no endereço.
+
 ## Moldes de documento (propostas e planos em PDF)
 
 Para fazer um documento novo no padrão do plano SISPAC-RO, escreve-se só um `conteudo.yaml`, sem HTML nem CSS.
