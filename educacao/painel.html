@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="color-scheme" content="light dark">
+  <title>Inteligência Educacional · Rondônia 2027</title>
+  <style>/*__ESTILO__*/</style>
+</head>
+<body>
+  <a class="skip" href="#conteudo">Ir para o conteúdo</a>
+  <header class="mast">
+    <div class="frame mast-inner">
+      <a class="brand" href="painel.html"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>Rondônia <b>2027</b><small>Gabinete do Governador</small></span></a>
+      <div class="mast-actions">
+        <button id="theme" class="quiet" aria-pressed="false">Modo escuro</button>
+        <button id="print" class="quiet">Imprimir / PDF</button>
+        <button id="presentation" class="primary" aria-pressed="false">Apresentar</button>
+      </div>
+    </div>
+  </header>
+  <nav class="nav" aria-label="Seções de Educação"><div id="navigation" class="frame nav-inner"></div></nav>
+  <main class="frame" id="conteudo" tabindex="-1">
+    <section class="hero" aria-labelledby="title">
+      <div><div class="eyebrow"><span></span> Centro de Inteligência Estratégica</div>
+      <h1 id="title">Inteligência Educacional<span>.</span></h1></div>
+      <div class="hero-aside"><strong id="coverage"></strong><span id="map-coverage"></span><small id="snapshot"></small></div>
+    </section>
+    <button id="toggle-filters" class="quiet" aria-expanded="false" aria-controls="filters">Filtros</button>
+    <section class="filter" id="filters" aria-label="Filtros do painel">
+      <label>Ano das turmas<select id="year"></select></label>
+      <label>Regional de ensino<select id="cre"></select></label>
+      <label>Município<select id="city"></select></label>
+      <label>Modalidade de turma<select id="mode"></select></label>
+      <button id="reset" class="quiet">Limpar filtros</button>
+    </section>
+    <div id="view"></div>
+    <footer><span id="source"></span><div class="edition-controls">
+      <button id="previous-screen" class="quiet">Anterior</button>
+      <button id="next-screen" class="quiet">Próxima</button>
+    </div></footer>
+  </main>
+  <dialog id="detail" aria-labelledby="detail-title">
+    <div class="dialog-top"><div><div class="eyebrow" id="detail-kicker"></div><h2 id="detail-title"></h2></div><button class="quiet" id="close-detail" autofocus>Fechar</button></div>
+    <div id="detail-body"></div>
+  </dialog>
+  <div id="tip" role="tooltip" hidden></div>
+  <script id="dataset" type="application/json">__DADOS_JSON__</script>
+  <script>/*__APP__*/</script>
+</body>
+</html>

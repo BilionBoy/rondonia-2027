@@ -15,6 +15,12 @@ python3 -m http.server 8765        # e abrir http://127.0.0.1:8765/esbocos/paine
 
 Só precisa de Python 3, sem bibliotecas extras. Para coletar uma parte só: `python3 coleta_s3.py empenhos|detalhes|diarias|orgaos|rreo|msc|msc_mensal`.
 
+## Educação · SDE
+
+O painel usa a planilha `Educacao_RO_Final.xlsx` fornecida para o projeto, com consulta de 14/12/2026. O cadastro Escolar reúne 401 unidades, das quais 398 ativas no Censo e 153.683 estudantes nessas unidades. O cadastro não identifica ano letivo. As abas Turmas e Vagas contam vínculos de 2025 e 2026. Pressão nos indicadores executivos é o saldo negativo de uma turma principal na capacidade cadastrada, não uma medição de capacidade física. O abandono é um total estadual de 2026 sem outra matrícula ativa.
+
+Os municípios usam a malha IBGE em `dados-fonte/ibge/`; os distritos do cadastro foram associados conforme as referências municipais da aba Auditoria. As funções, ambientes e disciplinas de lotação da planilha são consolidados estaduais; lotação por unidade está ligada por INEP. O cenário de 2027 usa vínculos principais de 2026 agrupados por escola, série, modalidade e turno, aplica o crescimento informado e permite remanejamento de vagas compatíveis dentro de cada município. As estimativas de custo usam valores fornecidos no próprio cenário.
+
 ## 1. Tesouro Nacional · Siconfi (contabilidade oficial enviada pelo Estado)
 
 API pública: `https://apidatalake.tesouro.gov.br/ords/siconfi/tt` · documentação: https://apidatalake.tesouro.gov.br/docs/siconfi/ · Rondônia é `id_ente=11`.

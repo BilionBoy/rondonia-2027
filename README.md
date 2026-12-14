@@ -21,6 +21,10 @@ Painel sobre o orçamento de Rondônia e a transição de governo, em seis abas.
 
 **Nenhum link abre JSON ou API.** Quem lê é o governador. Todo dado abre o painel de dados de origem, com busca, fonte, data da coleta e CSV. Links para a API do Tesouro (`apidatalake.tesouro.gov.br`) viram botão que abre a tabela correspondente no painel, já filtrada pelo ano quando o link é de um ano. O "Conferir na fonte" dessas tabelas leva ao Siconfi, não à API; o endereço da API aparece só como texto em "Consulta usada" (regra de 15/10/2026).
 
+## Educação (painel do Gabinete)
+
+No menu do portal, **Educação** abre a página `educacao.html` com navegação própria. Para gerar a versão local, rode `python3 educacao/build.py /caminho/da/Educacao_RO_Final.xlsx`. Sem argumento, o script usa a planilha na cópia vizinha `estado-ro 2/rondonia-2027`. O resultado `esbocos/educacao.html` abre diretamente no navegador. A opção `--publicar` gera `site/educacao.html` para a Vercel, com e-mails institucionais da rede `ro.gov.br` nos contatos.
+
 ## Moldes de documento (propostas e planos em PDF)
 
 Para fazer um documento novo no padrão do plano SISPAC-RO, escreve-se só um `conteudo.yaml`, sem HTML nem CSS.
