@@ -19,6 +19,11 @@ const staffById = new Map(D.staff.escolas.map(([id, , count]) => [id, count]));
 const modes = [...new Set(D.classes.map(row => row[5]).filter(Boolean))].sort(order);
 const creNames = [...new Set(D.schools.filter(school => school.active !== null).map(school => school.cre).filter(Boolean))].sort(order);
 const shifts = { M: "Manhã", T: "Tarde", N: "Noite", I: "Integral", "": "Sem turno inferido" };
+const mapScale = {
+  blue: ["#2c5895", "#4080cb", "#69adf4", "#a9d8ff"],
+  red: ["#813946", "#ac5160", "#d4767b", "#ffb0a5"],
+  zero: "#526985", missing: "#233d61",
+};
 const sections = {
   visao: "Visão executiva", territorio: "Território", vagas: "Turmas e vagas",
   alertas: "Alertas", inclusao: "Pessoas e inclusão", historico: "Histórico",
@@ -34,12 +39,14 @@ const current = {
   section: sections[location.hash.slice(1)] ? location.hash.slice(1) : "visao",
   year: 2026, cre: "", city: "", mode: "", layer: "pressure",
   tab: "escolas", shift: "*", kind: "", extension: "", risk: "", search: "", page: 1,
-  ranking: "pressure", personnel: "funções", history: "capacity",
+  ranking: "pressure", personnel: "funções", history: "capacity", historyYear: 2026,
   growth: 5, size: 30, extra: 0, reach: 0, invest: "", seatCost: "", hours: "",
   screens: {}, alert: "turmas",
 };
 let observer;
 let editions = [];
+let activeInsight = "";
+const insights = new Map();
 
 function storage(key, fallback) {
   try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; }
@@ -100,8 +107,10 @@ function context() {
   };
 }
 
-function stat(label, value, detail = "", tone = "") {
-  return `<article class="stat"><b>${escape(label)}</b><strong class="${tone}">${escape(value)}</strong><small>${escape(detail)}</small></article>`;
+function stat(label, value, detail = "", tone = "", insight = "") {
+  const content = `<b>${escape(label)}</b><strong class="${tone}">${escape(value)}</strong><small>${escape(detail)}</small>`;
+  return insight ? `<button class="stat" data-insight="${escape(insight)}" aria-haspopup="dialog">${content}</button>`
+    : `<article class="stat">${content}</article>`;
 }
 
 function heading(title, summary = "") {
@@ -139,9 +148,75 @@ function list(items) {
 
 function bars(entries) {
   const max = Math.max(1, ...entries.map(([, value]) => Math.abs(value)));
-  return entries.length ? `<div class="bars">${entries.map(([label, value, formatted]) => `
-    <div><div class="bar-meta"><span>${escape(label)}</span><b>${escape(formatted ?? n(value))}</b></div><div class="bar-track" aria-hidden="true"><i class="${value < 0 ? "red" : ""}" style="width:${100 * Math.abs(value) / max}%"></i></div></div>`
-  ).join("")}</div>` : '<p class="empty">Nenhum registro para este recorte.</p>';
+  return entries.length ? `<div class="bars">${entries.map(([label, value, formatted, insight]) => {
+    const content = `<span class="bar-meta"><span>${escape(label)}</span><b>${escape(formatted ?? n(value))}</b></span>
+      <span class="bar-track" aria-hidden="true"><i class="${value < 0 ? "red" : ""}" style="width:${100 * Math.abs(value) / max}%"></i></span>`;
+    return insight ? `<button class="bar-action" data-insight="${escape(insight)}" aria-haspopup="dialog">${content}</button>` : `<div>${content}</div>`;
+  }).join("")}</div>` : '<p class="empty">Nenhum registro para este recorte.</p>';
+}
+
+const stages = [[1, "Infantil"], [2, "Fundamental"], [3, "Anos iniciais"], [4, "Anos finais"], [5, "Médio"]];
+
+function studentInsight(schools, index, title) {
+  const groups = new Map();
+  for (const school of schools) {
+    groups.set(school.cre, (groups.get(school.cre) || 0) + (index < 0 ? 1 : school.counts[index]));
+  }
+  const rows = [...groups].sort((a, b) => b[1] - a[1]).map(([cre, value]) => [
+    `<button class="link-button" data-cre="${escape(cre)}">${escape(cre)}</button>`, n(value),
+  ]);
+  return {
+    title, description: `Cadastro do SDE em ${D.date}, no recorte de escolas ativas. Selecione uma regional para abrir o mapa.`,
+    body: table(["Regional de ensino", index < 0 ? "Escolas ativas" : "Estudantes"], rows),
+  };
+}
+
+function capacityInsight(classes, year, title, sortColumn) {
+  const groups = new Map();
+  for (const row of classes) {
+    const cre = schoolById.get(row[1]).cre;
+    if (!groups.has(cre)) groups.set(cre, emptyTotals());
+    addClass(groups.get(cre), row);
+  }
+  const rows = [...groups].sort((a, b) => sortColumn === "balance"
+    ? a[1].balance - b[1].balance : b[1][sortColumn] - a[1][sortColumn]).map(([cre, totals]) => [
+    `<button class="link-button" data-cre="${escape(cre)}" data-year="${year}">${escape(cre)}</button>`,
+    n(totals.count), n(totals.mainCount), n(totals.offered), n(totals.enrolled), colorBalance(totals.balance),
+  ]);
+  return {
+    title, description: `Turmas de ${year}. Oferta, preenchimento e saldo se referem a turmas principais. Vagas preenchidas contam vínculos.`,
+    body: table(["Regional", "Turmas", "Principais", "Oferta", "Preenchidas", "Saldo"], rows),
+    actions: `<button class="quiet" data-nav="vagas" data-year="${year}">Abrir turmas e vagas</button>`,
+  };
+}
+
+function enrollmentInsight(ctx, year) {
+  const records = [...ctx.pressure].sort((a, b) => b[1].mainPressure - a[1].mainPressure);
+  return { title: "Escolas com pressão", description: `Recorte de ${year}. Confira os dados de cada escola pelo INEP.`,
+    body: table(["Escola", "CRE", "Turmas principais sob pressão", "Saldo principal"], records.map(([id, counts]) => [
+      schoolLink(id, schoolById.get(id).name), escape(schoolById.get(id).cre), n(counts.mainPressure), colorBalance(counts.balance),
+    ])),
+    actions: '<button class="quiet" data-nav="alertas">Abrir central de alertas</button>',
+  };
+}
+
+function staffingInsight() {
+  const [allocations, teachers, people, other, schools] = D.staff.resumo;
+  return { title: "Pessoas e lotações da rede", description: "Consulta estadual. Uma pessoa pode ocupar mais de uma lotação.",
+    body: table(["Indicador", "Total"], [
+      ["Pessoas", n(people)], ["Lotações", n(allocations)], ["Lotações docentes", n(teachers)],
+      ["Outras lotações", n(other)], ["Códigos INEP", n(schools)],
+    ]), actions: '<button class="quiet" data-nav="inclusao" data-edition="lotacoes">Abrir lotações</button>',
+  };
+}
+
+function retentionInsight() {
+  return { title: "Permanência escolar", description: "Consulta estadual do SDE em 2026.",
+    body: table(["Indicador", "Estudantes", "Cobertura"], [
+      ["Deixaram de frequentar e ficaram sem outra matrícula ativa", n(D.dropout[1]), "Rede estadual"],
+    ]) + '<p class="note">A planilha não informa a escola ou o município desse grupo.</p>',
+    actions: '<button class="quiet" data-nav="inclusao" data-edition="inclusao">Abrir inclusão e permanência</button>',
+  };
 }
 
 function paged(headers, rows, renderRow, page = current.page, action = "page", size = 8) {
@@ -159,12 +234,13 @@ function colorBalance(value) {
 
 function territorial() {
   const areas = new Map(D.map.map(([id, name]) => [id, {
-    id, name, ...emptyTotals(), students: 0, special: 0, staff: 0, rural: 0, indigenous: 0, schools: 0,
+    id, name, ...emptyTotals(), students: 0, special: 0, staff: 0, staffSource: 0, rural: 0, indigenous: 0, schools: 0,
   }]));
   for (const school of D.schools.filter(school => schoolMatches(school, ""))) {
     const area = areas.get(school.city);
     if (!area) continue;
     area.staff += staffById.get(school.id) || 0;
+    if (staffById.has(school.id)) area.staffSource++;
     if (!school.active) continue;
     area.schools++;
     area.students += school.counts[0];
@@ -181,13 +257,15 @@ function territorial() {
 
 function mapCard(layer = current.layer, plan = false) {
   const select = plan ? "" : `<select data-control="layer" aria-label="Camada do mapa">${options(Object.entries(layers))}</select>`;
-  const legend = plan || layer === "pressure"
-    ? `<i style="background:#75352e"></i><i style="background:#a94b41"></i><i style="background:#d97967"></i><i style="background:#ffac91"></i><span>${plan ? "Déficit estimado crescente" : "Mais turmas sob pressão"}</span>`
-    : '<i style="background:#246054"></i><i style="background:#35836a"></i><i style="background:#60ad8a"></i><i style="background:#9de2b5"></i><span>Intensidade crescente</span>';
+  const risk = plan || layer === "pressure";
+  const swatch = color => `<i style="background:${color}" aria-hidden="true"></i>`;
+  const legend = (risk ? mapScale.red : mapScale.blue).map(swatch).join("")
+    + `<span>${plan ? "Déficit estimado crescente" : layer === "pressure" ? "Mais turmas sob pressão" : "Intensidade crescente"}</span>`;
   return `<article class="card map-card"><div class="card-head"><div><h2>${plan ? "Pressão projetada por município" : "Mapa da rede"}</h2>
     <p class="sub">${plan ? "Hipóteses do cenário atual" : "Selecione no mapa ou no filtro Município."}</p></div>${select}</div>
     <div class="map-stage"><canvas id="municipal-map" role="img" aria-label="${escape(plan ? "Mapa de pressão projetada" : layers[layer])} por município. Use o filtro Município para selecionar pelo teclado."></canvas></div>
-    <div class="legend">${!plan && layer === "balance" ? '<i style="background:#d97967"></i><span>Saldo negativo</span><span class="key-gap"></span>' : ""}${legend}<span class="key-gap"></span><i style="background:#244653"></i><span>Sem valor no recorte</span></div></article>`;
+    <div class="legend">${!plan && layer === "balance" ? `${swatch(mapScale.red[2])}<span>Saldo negativo</span><span class="key-gap"></span>` : ""}${legend}
+    <span class="key-gap"></span>${swatch(mapScale.zero)}<span>Zero</span>${swatch(mapScale.missing)}<span>Sem dado no recorte</span></div></article>`;
 }
 
 function executive(ctx) {
@@ -197,30 +275,47 @@ function executive(ctx) {
   const netNegative = ctx.pressure.filter(([, total]) => total.mainCount && total.balance < 0);
   const most = [...ctx.pressure].sort((a, b) => b[1].mainPressure - a[1].mainPressure).slice(0, 3);
   const networkReading = `Há ${n(totals.mainPressure)} turmas principais acima da oferta cadastrada e ${n(netNegative.length)} escolas com saldo principal negativo no recorte.`;
+  insights.set("students", () => studentInsight(ctx.active, 0, "Estudantes nas escolas ativas"));
+  insights.set("schools", () => studentInsight(ctx.active, -1, "Escolas ativas por regional"));
+  insights.set("classes", () => capacityInsight(ctx.classes, current.year, "Turmas por regional", "count"));
+  insights.set("balance", () => capacityInsight(ctx.classes, current.year, "Saldo de vagas por regional", "balance"));
+  insights.set("pressure", () => enrollmentInsight(ctx, current.year));
+  insights.set("staff", staffingInsight);
+  insights.set("dropout", retentionInsight);
+  insights.set("special", () => studentInsight(ctx.active, 6, "Educação especial por regional"));
+  for (const year of [current.year, priorYear]) {
+    for (const [metric, title] of [["offered", "Oferta de vagas"], ["enrolled", "Vagas preenchidas"]]) {
+      insights.set(`${metric}-${year}`, () => capacityInsight(year === current.year ? ctx.classes : matchingClasses(year), year, title, metric));
+    }
+  }
+  for (const [index, label] of stages) {
+    insights.set(`stage-${index}`, () => studentInsight(ctx.active, index, label + " por regional"));
+  }
   const overview = `<div class="stats">
-    ${stat("Estudantes", n(ctx.students), "Escolas ativas · cadastro de 14/12/2026")}
-    ${stat("Escolas ativas", n(ctx.active.length), `${n(ctx.schools.filter(school => school.active !== null).length)} unidades no cadastro`)}
-    ${stat("Turmas", n(totals.count), `${n(totals.mainCount)} principais em ${current.year}`)}
-    ${stat("Saldo de vagas principais", n(totals.balance), `${pct(totals.enrolled, totals.offered)} de ocupação cadastrada`, totals.balance < 0 ? "negative" : "positive")}
+    ${stat("Estudantes", n(ctx.students), "Escolas ativas · cadastro de 14/12/2026", "", "students")}
+    ${stat("Escolas ativas", n(ctx.active.length), `${n(ctx.schools.filter(school => school.active !== null).length)} unidades no cadastro`, "", "schools")}
+    ${stat("Turmas", n(totals.count), `${n(totals.mainCount)} principais em ${current.year}`, "", "classes")}
+    ${stat("Saldo de vagas principais", n(totals.balance), `${pct(totals.enrolled, totals.offered)} de ocupação cadastrada`, totals.balance < 0 ? "negative" : "positive", "balance")}
   </div>
   <div class="grid two executive-priorities">${mapCard()}${card("Onde olhar primeiro", "Pressão de vagas por escola", `
     <p class="reading">${escape(networkReading)}</p>
     ${list(most.map(([id, counts]) => [schoolLink(id, schoolById.get(id).name), schoolById.get(id).place, `${n(counts.mainPressure)} turmas`, true]))}`,
     '<button class="quiet" data-nav="alertas">Ver alertas</button>')}</div>`;
   const indicators = `<div class="stats">
-    ${stat("Escolas com pressão", n(ctx.pressure.length), "Ao menos uma turma principal com saldo negativo", "negative")}
-    ${stat("Pessoas na lotação", n(D.staff.resumo[2]), "Contagem estadual · consulta sem filtro de ano")}
-    ${stat("Deixaram de frequentar", n(D.dropout[1]), "Total estadual de 2026 · sem outra matrícula ativa", "negative")}
-    ${stat("Educação especial", n(ctx.special), "Cadastro de escolas ativas · pode sobrepor etapas")}
+    ${stat("Escolas com pressão", n(ctx.pressure.length), "Ao menos uma turma principal com saldo negativo", "negative", "pressure")}
+    ${stat("Pessoas na lotação", n(D.staff.resumo[2]), "Contagem estadual · consulta sem filtro de ano", "", "staff")}
+    ${stat("Deixaram de frequentar", n(D.dropout[1]), "Total estadual de 2026 · sem outra matrícula ativa", "negative", "dropout")}
+    ${stat("Educação especial", n(ctx.special), "Cadastro de escolas ativas · pode sobrepor etapas", "", "special")}
   </div>
   <div class="grid equal">
     ${card("Vagas principais por ano", "Vagas preenchidas são vínculos com turmas.", bars([
-      [`Oferta · ${current.year}`, totals.offered], [`Preenchidas · ${current.year}`, totals.enrolled],
-      [`Oferta · ${priorYear}`, prior.offered], [`Preenchidas · ${priorYear}`, prior.enrolled],
+      [`Oferta · ${current.year}`, totals.offered, null, `offered-${current.year}`],
+      [`Preenchidas · ${current.year}`, totals.enrolled, null, `enrolled-${current.year}`],
+      [`Oferta · ${priorYear}`, prior.offered, null, `offered-${priorYear}`],
+      [`Preenchidas · ${priorYear}`, prior.enrolled, null, `enrolled-${priorYear}`],
     ]))}
     ${card("Estudantes por etapa", "Cadastro atual das escolas ativas. As etapas podem se sobrepor.", bars(
-      [[1, "Infantil"], [2, "Fundamental"], [3, "Anos iniciais"], [4, "Anos finais"], [5, "Médio"]]
-        .map(([index, label]) => [label, ctx.active.reduce((total, school) => total + school.counts[index], 0)])
+      stages.map(([index, label]) => [label, ctx.active.reduce((total, school) => total + school.counts[index], 0), null, `stage-${index}`])
     ))}
   </div>`;
   return screens([["painel", "Painel executivo", overview], ["indicadores", "Indicadores e gráficos", indicators]]);
@@ -262,15 +357,25 @@ function territory(ctx) {
     <button class="quiet" data-nav="vagas">Ver catálogo e turmas</button>` : `
     <p class="reading">Selecione um município para abrir os indicadores e as escolas. O mapa agrupa escolas pelo município da localidade cadastrada.</p>`;
   const map = `<div class="grid two">${mapCard()}${card(current.city ? selected.name : "Consulta municipal", "Dados do recorte atual", cityBody)}</div>`;
+  const regionalBars = creNames.map(cre => {
+    const schools = D.schools.filter(school => school.active && school.cre === cre && (!current.city || school.city === current.city));
+    const insight = `regional-${cre}`;
+    insights.set(insight, () => ({
+      title: `Escolas ativas · ${cre}`,
+      description: `Cadastro do SDE em ${D.date}. Abra uma unidade para consultar sua ficha.`,
+      body: table(["INEP", "Escola", "Localidade", "Estudantes"], schools.map(school => [
+        escape(school.id), schoolLink(school.id, school.name), escape(school.place), n(school.counts[0]),
+      ])),
+      actions: `<button class="quiet" data-cre="${escape(cre)}">Abrir mapa da regional</button>`,
+    }));
+    return [cre, schools.reduce((sum, school) => sum + school.counts[0], 0), null, insight];
+  }).filter(([, value]) => value > 0).sort((a, b) => b[1] - a[1]);
   const ranking = `<div class="grid equal">${card("Ranking municipal", rankings[current.ranking], list(entries.map(item => [
       `<button class="link-button" data-city="${item.id}">${escape(item.name)}</button>`,
       `${n(item.schools)} escolas ativas · ${n(item.count)} turmas no recorte`,
       ratio ? pct(metric(item), 1) : n(metric(item)), current.ranking === "pressure" && item.mainPressure > 0,
     ])), `<select data-control="ranking" aria-label="Indicador do ranking">${options(Object.entries(rankings))}</select>`)}
-    ${card("Regionais de ensino", "Estudantes em escolas ativas no cadastro de dezembro de 2026.", bars(creNames.map(cre => [
-      cre, D.schools.filter(school => school.active && school.cre === cre && (!current.city || school.city === current.city))
-        .reduce((sum, school) => sum + school.counts[0], 0),
-    ]).filter(([, value]) => value > 0).sort((a, b) => b[1] - a[1])))}</div>`;
+    ${card("Regionais de ensino", "Estudantes em escolas ativas no cadastro de dezembro de 2026.", bars(regionalBars))}</div>`;
   return heading("Território e regionais", "Compare os municípios e abra a ficha de cada escola por INEP.")
     + screens([["mapa", "Mapa municipal", map], ["ranking", "Municípios e CREs", ranking]]);
 }
@@ -399,11 +504,23 @@ function people(ctx) {
     || (schoolById.has(row[0]) && schoolMatches(schoolById.get(row[0])))).sort((a, b) => b[2] - a[2]);
   const listed = [...D.staff[current.personnel]].sort((a, b) => b[1] - a[1]);
   const linkIfKnown = (id, name) => schoolById.has(id) ? schoolLink(id, name) : escape(name);
+  insights.set("staff", staffingInsight);
+  insights.set("dropout", retentionInsight);
+  insights.set("aee", () => ({
+    title: "Atendimento Educacional Especializado",
+    description: "Totais estaduais de alunos únicos no SDE. Nos totais por escola, um mesmo aluno pode aparecer em duas unidades.",
+    body: table(["Ano", "Turmas AEE", "Alunos únicos", "Escolas"], D.specialYears.map(row => row.map(n))),
+  }));
+  listed.slice(0, 10).forEach(([label, count], index) => insights.set(`staff-category-${index}`, () => ({
+    title: label, description: `Distribuição por ${current.personnel} de toda a rede. A planilha informa apenas o agregado desta categoria.`,
+    body: table(["Categoria", "Registros"], [[escape(label), n(count)]]),
+  })));
   const staffing = `<div class="stats pair">
-      ${stat("Pessoas na lotação", n(people), "Rede estadual · consulta sem filtro de ano")}
-      ${stat("Lotações docentes", n(teachers), `${n(allocations)} lotações em todas as funções`)}
+      ${stat("Pessoas na lotação", n(people), "Rede estadual · consulta sem filtro de ano", "", "staff")}
+      ${stat("Lotações docentes", n(teachers), `${n(allocations)} lotações em todas as funções`, "", "staff")}
     </div><div class="grid equal">
-      ${card("Distribuição de lotações", "Consulta estadual. Disciplinas contam ocorrências nos campos do relatório.", bars(listed.slice(0, 10))
+      ${card("Distribuição de lotações", "Consulta estadual. Disciplinas contam ocorrências nos campos do relatório.", bars(
+        listed.slice(0, 10).map(([label, value], index) => [label, value, null, `staff-category-${index}`]))
         + `<details class="reading"><summary>Ver todos os registros de ${escape(current.personnel)}</summary>${table(
           ["Categoria", "Registros"], listed.map(([label, count]) => [escape(label), n(count)])
         )}</details>`, `<select data-control="personnel" aria-label="Distribuição de lotações">${options([["funções", "Função"], ["ambientes", "Ambiente"], ["disciplinas", "Disciplina"]])}</select>`)}
@@ -413,8 +530,8 @@ function people(ctx) {
         ["INEP", "Unidade", "Lotações"], localStaff.map(([id, name, count]) => [escape(id), linkIfKnown(id, name), n(count)])
       )}</details>`)}</div>`;
   const inclusion = `<div class="stats pair">
-      ${stat("Alunos únicos no AEE", n(year?.[2]), `Rede · ${n(year?.[1])} turmas AEE em ${current.year}`)}
-      ${stat("Deixaram de frequentar", n(D.dropout[1]), "Rede · 2026 · sem outra matrícula ativa", "negative")}
+      ${stat("Alunos únicos no AEE", n(year?.[2]), `Rede · ${n(year?.[1])} turmas AEE em ${current.year}`, "", "aee")}
+      ${stat("Deixaram de frequentar", n(D.dropout[1]), "Rede · 2026 · sem outra matrícula ativa", "negative", "dropout")}
     </div><div class="grid equal">
       ${card("Atendimento Educacional Especializado", "Alunos por escola. Uma pessoa pode aparecer em mais de uma unidade.", list(
         schools.slice(0, 8).map(row => [linkIfKnown(row[1], row[2]), `${n(row[3])} turmas AEE`, n(row[4]), false])
@@ -440,10 +557,13 @@ const historicalMetrics = {
 function historyPanel() {
   const config = historicalMetrics[current.history];
   const compared = D.history.filter(row => row[0] >= 2025);
-  const chart = card(config[0], "Passe o cursor sobre um ano para consultar os valores. A série completa está na aba Tabela anual.",
-      `<div class="history-stage"><canvas class="history-chart" id="history-chart" role="img" aria-label="${escape(config[0])} de 2013 a 2026. Dados na aba Tabela anual."></canvas></div>
-       <div class="legend"><i style="background:var(--plot)"></i>${config[2][0]}${config[2][1] ? `<i class="key-gap" style="background:var(--blue)"></i>${config[2][1]}` : ""}</div>`,
-      `<select data-control="history" aria-label="Indicador histórico">${options(Object.entries(historicalMetrics).map(([id, values]) => [id, values[0]]))}</select>`);
+  const point = D.history.find(row => row[0] === current.historyYear);
+  const chart = card(config[0], "Toque no gráfico ou escolha um ano para ver os valores.",
+      `<div class="history-stage"><canvas class="history-chart" id="history-chart" role="img" aria-label="${escape(config[0])} de 2013 a 2026. Selecione um ano no campo Ano do gráfico."></canvas></div>
+       <div class="history-readout"><b>${point[0]}</b>${config[1].map((column, index) => `<span>
+          <i style="background:var(${index ? "--series-alt" : "--plot"})" aria-hidden="true"></i>${escape(config[2][index])} <strong>${n(point[column])}</strong></span>`).join("")}</div>`,
+      `<div class="history-controls"><select data-control="history" aria-label="Indicador histórico">${options(Object.entries(historicalMetrics).map(([id, values]) => [id, values[0]]))}</select>
+       <select data-control="historyYear" aria-label="Ano do gráfico">${options(D.history.map(row => [row[0], row[0]]))}</select></div>`);
   const comparison = `<div class="grid equal">${card("2025 × 2026", "Comparação estadual das turmas principais.", table(
       ["Indicador", "2025", "2026", "Diferença"], [[3, "Turmas principais"], [4, "Oferta"], [5, "Preenchidas"], [6, "Saldo líquido"]]
         .map(([index, label]) => [label, ...compared.map(row => n(row[index])), colorBalance(compared[1][index] - compared[0][index])])
@@ -507,10 +627,13 @@ function projections() {
     rooms -= Math.ceil(covered / current.size);
   }
   const remaining = row => row.deficit - row.moved - row.added;
-  const areas = new Map(D.map.map(([id, name]) => [id, { id, name, estimate: 0 }]));
+  const areas = new Map(D.map.map(([id, name]) => [id, { id, name, estimate: 0, count: 0 }]));
   for (const row of ranked) {
     const area = areas.get(row.school.city);
-    if (area) area.estimate += remaining(row);
+    if (area) {
+      area.estimate += remaining(row);
+      area.count++;
+    }
   }
   return { selected, areas, remaining, used: current.extra - rooms };
 }
@@ -525,6 +648,17 @@ function planPanel(plan) {
   const budget = Number(current.invest);
   const unit = Number(current.seatCost);
   const affordability = budget > 0 && unit > 0 ? Math.floor(budget / unit) : null;
+  const scenario = (title, metric, value) => ({
+    title, description: `Base de 2026 · crescimento de ${current.growth}% · ${n(used)} novas turmas aplicadas. Selecione uma unidade para abrir a ficha.`,
+    body: table(["Escola", "Município ou localidade", metric], selected.map(row => [row, value(row)])
+      .filter(([, count]) => count > 0).sort((a, b) => b[1] - a[1]).map(([row, count]) => [
+        schoolLink(row.school.id, row.school.name), escape(row.school.place), n(count),
+      ])),
+  });
+  insights.set("plan-demand", () => scenario("Demanda simulada por escola", "Vínculos", row => row.expected));
+  insights.set("plan-deficit", () => scenario("Déficit após cenário", "Vagas", remaining));
+  insights.set("plan-movement", () => scenario("Redistribuição simulada", "Vínculos", row => row.moved));
+  insights.set("plan-classes", () => scenario("Turmas ainda necessárias", "Turmas", row => Math.ceil(remaining(row) / current.size)));
   const parameters = `<div class="chips" aria-label="Crescimento da demanda">
     ${[0, 5, 10, 15].map(value => `<button class="chip" data-growth="${value}" aria-pressed="${current.growth === value}">${value}%</button>`).join("")}</div>
     <label class="plan-label">Crescimento da demanda (%)<input data-control="growth" type="number" min="0" max="100" value="${current.growth}"></label>
@@ -540,10 +674,10 @@ function planPanel(plan) {
       : `O orçamento cobre até ${n(affordability)} vagas pelo custo informado, antes de considerar restrições de execução.`, []],
   ];
   const capacityMap = `<div class="stats">
-      ${stat("Demanda simulada", n(expected), "Vínculos estimados · cenário informado")}
-      ${stat("Déficit após cenário", n(deficit), "Vagas estimadas por agrupamento", "negative")}
-      ${stat("Vínculos redistribuídos", n(moved), "Compatibilidade no mesmo município")}
-      ${stat("Turmas ainda necessárias", n(minimum), `Mínimo por escola · ${n(used)} turmas aplicadas no cenário`)}
+      ${stat("Demanda simulada", n(expected), "Vínculos estimados · cenário informado", "", "plan-demand")}
+      ${stat("Déficit após cenário", n(deficit), "Vagas estimadas por agrupamento", "negative", "plan-deficit")}
+      ${stat("Vínculos redistribuídos", n(moved), "Compatibilidade no mesmo município", "", "plan-movement")}
+      ${stat("Turmas ainda necessárias", n(minimum), `Mínimo por escola · ${n(used)} turmas aplicadas no cenário`, "", "plan-classes")}
     </div>
     <div class="grid two">${mapCard("estimate", true)}${card("Hipóteses de planejamento", "Base fixa em 2026. CRE, município e modalidade seguem os filtros.", parameters)}</div>`;
   const investment = `<div class="grid equal">
@@ -648,8 +782,6 @@ function drawMap(canvas, areas, plan) {
   const top = (height - scale * (bounds.top - bounds.bottom)) / 2;
   const measure = plan ? "estimate" : current.layer === "pressure" ? "mainPressure" : current.layer;
   const max = Math.max(1, ...[...areas.values()].map(item => Math.abs(item[measure] || 0)));
-  const layersGreen = ["#246054", "#35836a", "#60ad8a", "#9de2b5"];
-  const layersRed = ["#75352e", "#a94b41", "#d97967", "#ffac91"];
   const paths = D.map.map(([id, name, rings]) => {
     const path = new Path2D();
     for (const ring of rings) {
@@ -658,23 +790,27 @@ function drawMap(canvas, areas, plan) {
       ));
       path.closePath();
     }
-    return { id, name, path, value: areas.get(id)?.[measure] || 0 };
+    const area = areas.get(id);
+    const basis = {
+      estimate: area?.count, mainPressure: area?.mainCount, balance: area?.mainCount, staff: area?.staffSource,
+    };
+    return { id, name, path, value: area?.[measure] || 0, hasData: Boolean(basis[measure] ?? area?.schools) };
   });
   let hover;
   const paint = () => {
     ctx.clearRect(0, 0, width, height);
     for (const item of paths) {
-      const tone = ["estimate", "mainPressure"].includes(measure) || item.value < 0 ? layersRed : layersGreen;
+      const tone = ["estimate", "mainPressure"].includes(measure) || item.value < 0 ? mapScale.red : mapScale.blue;
       const bin = Math.min(3, Math.floor(4 * Math.sqrt(Math.abs(item.value) / max)));
-      ctx.fillStyle = item.value === 0 ? "#244653" : tone[bin];
+      ctx.fillStyle = !item.hasData ? mapScale.missing : item.value === 0 ? mapScale.zero : tone[bin];
       ctx.fill(item.path, "evenodd");
       ctx.lineWidth = .85;
-      ctx.strokeStyle = "#112b35";
+      ctx.strokeStyle = "#0d2240";
       ctx.stroke(item.path);
     }
     for (const selected of paths.filter(item => item.id === current.city || item === hover)) {
       ctx.lineWidth = 2.4;
-      ctx.strokeStyle = selected.id === current.city ? "#f2d58a" : "#edfef3";
+      ctx.strokeStyle = selected.id === current.city ? "#ffd581" : "#f2f7ff";
       ctx.stroke(selected.path);
     }
   };
@@ -686,7 +822,7 @@ function drawMap(canvas, areas, plan) {
   canvas.onpointermove = event => {
     hover = hit(event);
     canvas.style.cursor = hover ? "pointer" : "";
-    tooltip(event, hover ? `${hover.name} · ${n(hover.value)}` : "");
+    tooltip(event, hover ? `${hover.name} · ${hover.hasData ? n(hover.value) : "sem dado no recorte"}` : "");
     paint();
   };
   canvas.onpointerleave = event => { hover = null; tooltip(event, ""); paint(); };
@@ -708,6 +844,11 @@ function drawHistory(canvas) {
   const increment = Math.ceil(peak / (4 * magnitude)) * magnitude;
   const max = increment * 4;
   const point = (value, index) => [left + (right - left) * index / (D.history.length - 1), bottom - value / max * (bottom - top)];
+  const selected = D.history.findIndex(row => row[0] === current.historyYear);
+  const indexAt = event => {
+    const x = event.clientX - canvas.getBoundingClientRect().left;
+    return Math.min(D.history.length - 1, Math.max(0, Math.round((x - left) * (D.history.length - 1) / (right - left))));
+  };
   let hovered = -1;
   const paint = () => {
     ctx.clearRect(0, 0, width, height);
@@ -727,30 +868,54 @@ function drawHistory(canvas) {
         ctx.fillText(row[0], point(0, index)[0], bottom + 21);
       }
     });
+    const selectedX = point(0, selected)[0];
+    ctx.strokeStyle = color("--accent");
+    ctx.lineWidth = 1.25;
+    ctx.setLineDash([4, 3]);
+    ctx.beginPath(); ctx.moveTo(selectedX, top); ctx.lineTo(selectedX, bottom); ctx.stroke();
+    ctx.setLineDash([]);
     config[1].forEach((column, series) => {
-      ctx.strokeStyle = color(series ? "--blue" : "--plot");
+      ctx.strokeStyle = color(series ? "--series-alt" : "--plot");
       ctx.fillStyle = ctx.strokeStyle;
       ctx.lineWidth = 2.5;
       ctx.beginPath();
       D.history.forEach((row, index) => ctx[index === 0 ? "moveTo" : "lineTo"](...point(row[column], index)));
       ctx.stroke();
       D.history.forEach((row, index) => {
-        ctx.beginPath(); ctx.arc(...point(row[column], index), index === hovered ? 5 : 2.4, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(...point(row[column], index), index === hovered || index === selected ? 5 : 2.4, 0, Math.PI * 2); ctx.fill();
       });
     });
   };
+  canvas.style.cursor = "crosshair";
   canvas.onpointermove = event => {
-    const x = event.clientX - canvas.getBoundingClientRect().left;
-    hovered = Math.min(D.history.length - 1, Math.max(0, Math.round((x - left) * (D.history.length - 1) / (right - left))));
+    hovered = indexAt(event);
     const row = D.history[hovered];
     tooltip(event, [row[0], ...config[1].map((column, series) => config[2][series] + ": " + n(row[column]))].join(" · "));
     paint();
+  };
+  canvas.onclick = event => {
+    current.historyYear = D.history[indexAt(event)][0];
+    render();
   };
   canvas.onpointerleave = event => { hovered = -1; tooltip(event, ""); paint(); };
   paint();
 }
 
 const detail = { school: null, page: 1, year: 2026 };
+function showInsight(id) {
+  const lookup = insights.get(id);
+  if (!lookup) return;
+  const result = lookup();
+  activeInsight = id;
+  $("#detail-back").hidden = true;
+  $("#detail-kicker").textContent = "Dados do indicador";
+  $("#detail-title").textContent = result.title;
+  $("#detail-body").innerHTML = `<p class="reading">${escape(result.description)}</p>${result.body}
+    ${result.actions ? `<div class="insight-nav">${result.actions}</div>` : ""}<p class="note">Fonte: SDE · ${escape(D.date)}</p>`;
+  if (!$("#detail").open) $("#detail").showModal();
+  else $("#close-detail").focus();
+}
+
 function showDetail() {
   const school = detail.school;
   const row = calendarById.get(school.id);
@@ -759,6 +924,7 @@ function showDetail() {
   const totals = classes.reduce(addClass, emptyTotals());
   $("#detail-kicker").textContent = (school.cre || "Unidade escolar") + " · INEP " + school.id;
   $("#detail-title").textContent = school.name;
+  $("#detail-back").hidden = !activeInsight;
   $("#detail-body").innerHTML = `
     <p class="sub">${escape(school.place)} · ${school.active === null ? "Fora do relatório de cadastro de escolas" : school.active ? "Ativa no Censo" : "Fora do filtro de ativas no Censo"}</p>
     <div class="stats" style="margin-top:12px">
@@ -820,6 +986,7 @@ function render() {
     `<button data-nav="${id}" ${current.section === id ? 'aria-current="page"' : ""}>${label}</button>`).join("");
   filters();
   const ctx = context();
+  insights.clear();
   let output;
   let csv;
   let plan;
@@ -872,14 +1039,17 @@ function navigate(id) {
   window.scrollTo(0, 0);
 }
 
-function chooseCity(id) {
-  current.city = current.city === id ? "" : id;
+function chooseCity(id, toggle = true) {
+  current.city = toggle && current.city === id ? "" : id;
   current.page = 1;
   if (current.section === "visao" && current.city) {
     current.screens.territorio = "mapa";
     navigate("territorio");
   }
-  else render();
+  else {
+    if (current.section === "territorio" && !toggle) current.screens.territorio = "mapa";
+    render();
+  }
 }
 
 function chooseScreen(id, focus = false) {
@@ -918,7 +1088,7 @@ document.addEventListener("change", event => {
     const [min, max] = numeric[key];
     current[key] = Math.max(min, Math.min(max, Math.round(Number(input.value) || 0)));
   } else {
-    current[key] = key === "year" ? Number(input.value) : input.value;
+    current[key] = ["year", "historyYear"].includes(key) ? Number(input.value) : input.value;
   }
   current.page = 1;
   render();
@@ -930,11 +1100,23 @@ document.addEventListener("click", event => {
   const action = button.dataset;
   if (action.screen) {
     chooseScreen(action.screen, true);
+  } else if (action.insight) {
+    showInsight(action.insight);
+  } else if (action.cre) {
+    current.cre = action.cre;
+    current.city = "";
+    if (action.year) current.year = Number(action.year);
+    current.screens.territorio = "mapa";
+    $("#detail").close();
+    navigate("territorio");
   } else if (action.openAlert) {
     current.alert = action.openAlert;
     render();
     $("#view [data-open-alert][aria-pressed='true']")?.focus({ preventScroll: true });
   } else if (action.nav) {
+    if ($("#detail").open) $("#detail").close();
+    if (action.year) current.year = Number(action.year);
+    if (action.edition) current.screens[action.nav] = action.edition;
     if (action.evidence === "turmas" || action.evidence === "escolas") {
       current.tab = action.evidence;
       current.risk = "risk";
@@ -955,7 +1137,7 @@ document.addEventListener("click", event => {
     detail.page = 1;
     showDetail();
   } else if (action.city) {
-    chooseCity(action.city);
+    chooseCity(action.city, false);
   } else if (action.tab) {
     current.tab = action.tab;
     current.page = 1;
@@ -982,6 +1164,8 @@ $("#reset").onclick = () => {
   render();
 };
 $("#close-detail").onclick = () => $("#detail").close();
+$("#detail").addEventListener("close", () => { activeInsight = ""; });
+$("#detail-back").onclick = () => showInsight(activeInsight);
 $("#print").onclick = () => window.print();
 $("#toggle-filters").onclick = event => {
   const button = event.currentTarget;

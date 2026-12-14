@@ -199,10 +199,8 @@ def main():
             school["zone"] = " · ".join(dict.fromkeys([zone.group() if zone else "", *emails])).strip(" ·")
     payload = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
     html = (HERE / "painel.html").read_text()
-    css = (HERE / "painel.css").read_text()
-    for font in ("instrument-serif", "inter-var"):
-        encoded = b64encode((ROOT / "vendor" / "fontes" / f"{font}.woff2").read_bytes()).decode()
-        css = css.replace(f"__FONT_{font}__", encoded)
+    inter = b64encode((ROOT / "vendor" / "fontes" / "inter-var.woff2").read_bytes()).decode()
+    css = (HERE / "painel.css").read_text().replace("__FONT_INTER__", inter)
     for marker, content in [
         ("/*__ESTILO__*/", css),
         ("/*__APP__*/", (HERE / "painel.js").read_text()),
